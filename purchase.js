@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
-  const PRICES = Object.freeze({ tubestock: 400, '14cm': 2000 });
-  const POSTAGE_CENTS = 1695;
+  // Consumer totals include 10% GST; Checkout separately itemises that tax.
+  const PRICES = Object.freeze({ tubestock: 440, '14cm': 2200 });
+  const POSTAGE_CENTS = 1865;
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const OFFER_ID = /^pop-[0-9a-f]{24}$/;
   const key = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -123,7 +124,7 @@
     id('plant-fulfilment').disabled = state.busy;
     id('plant-fulfilment').querySelector('[value="post"]').disabled = state.size === '14cm';
     id('fulfilment-note').textContent = state.fulfilment === 'pickup' ? 'Collect from 140 Auburn Road, Hawthorn.' :
-      'Postage: ' + money(POSTAGE_CENTS) + ' per order. Delivery details are collected securely at checkout.';
+      'Postage: ' + money(POSTAGE_CENTS) + ' per order, including GST. Delivery details are collected securely at checkout.';
     let status = 'Online preorders are being prepared.';
     if (state.status === 'loading') status = 'Checking preorder options…';
     if (state.status === 'unavailable' || (state.status === 'ready' && !offer)) status = 'Preordering this size is temporarily unavailable.';
@@ -137,7 +138,7 @@
     id('purchase-button').disabled = !order;
     id('purchase-button').textContent = state.busy ? 'Opening payment…' : 'Continue to payment';
     id('purchase-total').hidden = !order;
-    if (order) id('purchase-total').textContent = 'Total ' + money(orderTotalCents(state));
+    if (order) id('purchase-total').textContent = 'Total ' + money(orderTotalCents(state)) + ' incl. GST';
     id('availability-retry').hidden = !controller.endpoint || !['error', 'unavailable', 'ready'].includes(state.status) || state.busy;
   }
   const controller = new PurchaseController({

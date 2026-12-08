@@ -8,7 +8,7 @@ const plant = { scientificName: 'Themeda triandra' };
 const tube = productionOffers.find(offer => offer.scientificName === plant.scientificName && offer.size === 'tubestock');
 const pot = productionOffers.find(offer => offer.scientificName === plant.scientificName && offer.size === '14cm');
 const id = tube.itemId, potId = pot.itemId;
-const payload = { enabled: true, offers: [tube, pot], postageCents: 1695 };
+const payload = { enabled: true, offers: [tube, pot], postageCents: 1865 };
 const stripeURL = 'https://checkout.stripe.com/c/pay/cs_test_a123#fid=example';
 const response = value => ({ ok: true, json: async () => value });
 const deferred = () => { let resolve, reject; const promise = new Promise((yes, no) => { resolve = yes; reject = no; }); return { promise, resolve, reject }; };
@@ -24,7 +24,7 @@ test('all 680 real backend offers are accepted for their exact catalogue plant',
   const accepted = [];
   for (const taxon of taxa) {
     const offers = productionOffers.filter(offer => offer.scientificName === taxon.scientificName);
-    const ui = controller(async () => response({ enabled: true, offers, postageCents: 1695 }));
+    const ui = controller(async () => response({ enabled: true, offers, postageCents: 1865 }));
     await ui.selectPlant(taxon);
     assert.equal(ui.state.status, 'ready', taxon.scientificName);
     assert.equal(ui.state.offers.length, 2, taxon.scientificName);
@@ -38,11 +38,11 @@ test('approved preorder totals include flat postage only for posted tubestock', 
   const ui = controller(async () => response(payload));
   await ui.selectPlant(plant);
   ui.choose('quantity', '3');
-  assert.equal(orderTotalCents(ui.state), 2895);
+  assert.equal(orderTotalCents(ui.state), 3185);
   ui.choose('fulfilment', 'pickup');
-  assert.equal(orderTotalCents(ui.state), 1200);
+  assert.equal(orderTotalCents(ui.state), 1320);
   ui.choose('size', '14cm'); ui.choose('quantity', '2');
-  assert.equal(orderTotalCents(ui.state), 4000);
+  assert.equal(orderTotalCents(ui.state), 4400);
   assert.equal(ui.state.fulfilment, 'pickup');
   ui.choose('fulfilment', 'post');
   assert.equal(orderTotalCents(ui.state), null);

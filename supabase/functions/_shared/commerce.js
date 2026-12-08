@@ -94,6 +94,7 @@ export function checkoutUrlDiagnostic(value) {
     const u = new URL(value), parts = u.pathname.split('/').filter(Boolean);
     const sessionPart = parts.find(part => part.startsWith('cs_')) || '';
     return { protocol: u.protocol, hostname: u.hostname,
+      routeSegments: parts.slice(0,-1).map(part => /^[a-z]{1,16}$/.test(part) ? part : 'other'),
       pathPrefix: u.pathname.startsWith('/c/pay/') ? '/c/pay/' : u.pathname.startsWith('/pay/') ? '/pay/' : 'other',
       pathSegments: parts.length, sessionSegmentLength: sessionPart.length,
       sessionSegmentUnderscores: (sessionPart.match(/_/g) || []).length,

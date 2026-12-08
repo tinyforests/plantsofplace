@@ -1,57 +1,85 @@
 # Online plant purchases
 
-The business selected online payment and preorders for all plants on 9 December
-2026. Tubestock is AUD4 with AUD16.95 flat postage per order; 14cm pots are AUD20
-and pickup only at Auburn (140 Auburn Road, Hawthorn). Payment collection stays
-disabled until the server and signed payment-event handler have been verified.
+The catalogue contains all 340 production plant/taxon names from FMEG, with two
+preorder formats per name. Exact botanical qualifiers are preserved. An email
+link opens `catalogue.html?plant=<encoded scientificName>`; unknown names show a
+no-match state and cannot silently purchase a different species.
 
-## Existing data checked
+## Confirmed prices and fulfilment
 
-- FMEG: 340 production plant/taxon names across 44 EVCs.
-- Stripe Gardener & Son live account: two tees and a forest kit, no individual
-  plant products or prices.
-- Counter: 388 items; one apparent plant, Bulbine Lily 14cm at AUD20. Its common
-  name alone is not authority to map it to a botanical taxon.
-- The original homepage's 22 sample plants, prices and simulated reservations
-  are prototype data. They must not seed live charges or stock promises.
+The business confirmed these prices **plus 10% GST** on 9 December 2026:
 
-## Purchase interface
+| Item | Before GST | GST | Customer pays |
+| --- | ---: | ---: | ---: |
+| Tubestock | AUD4.00 | AUD0.40 | AUD4.40 |
+| 14cm pot | AUD20.00 | AUD2.00 | AUD22.00 |
+| Flat tubestock postage per order | AUD16.95 | AUD1.70 | AUD18.65 |
 
-`catalogue.html?plant=<encoded scientificName>` selects the exact taxon. The
-page dispatches `plantsofplace:selection` with `{plant, catalogueURL}` and exposes
-`#plant-purchase` for the actual offer/checkout UI. Unknown plants have a no-match
-state. Separate subspecies and qualifiers do not inherit a species-level offer.
+All 340 taxa can be preordered. Tubestock supports Australian postage or pickup
+at 140 Auburn Road, Hawthorn. 14cm pots are pickup only there (Counter studio
+`hawthorn`). One checkout contains one taxon and size, quantity 1–100. Postage is
+charged once per posted checkout. Lead times are confirmed after ordering.
+Online preorders do not reserve or decrement Counter's on-hand stock.
 
-## Accepted payment architecture
+The catalogue and Counter display GST-inclusive prices. Stripe separately
+itemises 10% GST using an exclusive manual AU GST TaxRate on the plant line and,
+for posted orders, the postage line. Do not also add a shipping option or enable
+automatic tax: either would change this explicitly verified calculation.
+Examples: three posted tubes cost AUD31.85; two collected pots cost AUD44.00.
 
-The Stripe implementation planner accepted hosted Checkout for one-time web
-payments (guide `iguide_61VtspV72tUZDFfXu41HkmfFdSmGl`). Keep the existing Counter
-in-person payment methods. Each sellable offer needs an exact botanical name,
-pot size, business-approved AUD price, availability/fulfilment rule and a stable
-identity shared with Counter. Existing customer/staff tables stay private.
+## Implementation
 
-The server must derive prices from trusted offers, never browser-submitted
-amounts. It creates a fresh hosted Checkout Session; emails keep the permanent
-catalogue link, not an expiring Checkout URL. Store restricted API keys and the
-webhook secret in the server's secret store, never in this static repository.
+- `catalogue.html` and `purchase.js`: exact-name lookup, size/quantity/fulfilment,
+  total price and redirect to hosted Stripe Checkout. No payment credentials in
+  the browser. `commerce-config.js` remains disabled until launch checks pass.
+- `supabase/functions/plant-commerce`: trusted server offers, immutable requests,
+  rate limits, Stripe idempotency and validated Checkout redirects. Browser
+  payloads contain only item ID, quantity, fulfilment and a request UUID.
+- `supabase/functions/plant-checkout-webhook`: raw-body signature verification,
+  retrieval of current session state, amount/currency/GST checks and idempotent
+  order updates. A return-page URL never marks an order paid.
+- `supabase/migrations/20261208202948_plant_online_preorders.sql`: private orders,
+  event deduplication and rate-limit tables. Only the service role writes;
+  authenticated Counter stewards can read orders. Anonymous access is denied.
+- Companion Counter PR: exact species/size picker and a read-only list of paid
+  live preorders. Existing staff pricing and in-person payment methods remain.
 
-Verify Stripe signatures and process `checkout.session.completed` and
-`checkout.session.async_payment_succeeded` idempotently, recording payment only
-after checking `payment_status`; handle failed asynchronous payments as well.
-The return page is not proof of payment. Do not change tax settings or imply tax
-collection without checking the business configuration.
+The Stripe implementation planner accepted one-time hosted web Checkout under
+guide `iguide_61VtspV72tUZDFfXu41HkmfFdSmGl`. SDK/API versions are pinned in the
+Edge Functions. Generated offers are reproducible with
+`node supabase/scripts/build-offers.mjs`.
 
-## Required before implementation can be completed
+## Coordinated release
 
-1. Apply the confirmed sizes, prices and fulfilment rules above. All online
-   orders are preorders and must be labelled as such; they do not reserve or
-   decrement Counter's on-hand stock. Do not promise a lead time not supplied
-   by the business.
-2. Configure the server credentials, signed payment-event endpoint and sandbox
-   tests before activating live charges. No live financial changes have been
-   made during catalogue preparation.
-3. Deploy and verify the working catalogue/checkout before releasing the FMEG
-   email backend. Its Apps Script authentication needs renewal.
+No live charges, database migrations or deployment have been made during code
+preparation. Configure and verify a separate Stripe sandbox first.
 
-Reference: [Stripe hosted Checkout](https://docs.stripe.com/payments/accept-a-payment?payment-ui=checkout&ui=stripe-hosted)
-and [fulfilment](https://docs.stripe.com/checkout/fulfillment).
+1. Apply the reviewed additive Counter identity migration and online preorder
+   migration to the intended Counter project `etusezzqkjvbyackadag`.
+2. Configure server secrets using `supabase/.env.example` as a name-only guide.
+   A restricted Stripe key needs Checkout Sessions read/write and Tax Rates
+   read. Verify permissions for inline prices/products in the sandbox. Never
+   commit real credentials or paste them into chat.
+3. Provision an active TaxRate separately for sandbox and live: `country=AU`,
+   `display_name=GST`, `tax_type=gst`, `percentage=10`, `inclusive=false`. Set its
+   ID in `STRIPE_GST_TAX_RATE_ID`; set `TAX_MODE=au_gst_exclusive`.
+4. Deploy `plant-commerce` and `plant-checkout-webhook` with JWT verification
+   disabled as specified in `supabase/config.toml`. Checkout validates public
+   requests; the webhook authenticates Stripe signatures. Leave commerce off
+   until Stripe credentials, webhook signing secret and rate-limit salt exist.
+5. Register the webhook for `checkout.session.completed`,
+   `checkout.session.async_payment_succeeded`,
+   `checkout.session.async_payment_failed` and `checkout.session.expired`.
+   Verify sandbox posted/pickup totals, retries, webhook delivery and private
+   Counter access. Confirm a paid event cannot be downgraded by a late expiry.
+6. Configure live credentials/rate/webhook, set `STRIPE_LIVE_MODE=true` and
+   `COMMERCE_ENABLED=true`, then set the public endpoint in `commerce-config.js`
+   to `https://etusezzqkjvbyackadag.supabase.co/functions/v1/plant-commerce`.
+   Publish the catalogue and Counter; check exact email links on the live site.
+7. Release the FMEG Apps Script email template last. Its deployment access was
+   verified and existing web-app deployment version is 8. GitHub Pages alone
+   does not update the sender. Send a real test email only to an explicitly
+   authorised recipient.
+
+Useful references: [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment)
+and [manual tax rates](https://docs.stripe.com/payments/checkout/use-manual-tax-rates).

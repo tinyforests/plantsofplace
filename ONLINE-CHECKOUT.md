@@ -45,7 +45,7 @@ Examples: three posted tubes cost AUD31.85; two collected pots cost AUD44.00.
 - `supabase/functions/plant-checkout-webhook`: raw-body signature verification,
   retrieval of current session state, amount/currency/GST checks and idempotent
   order updates. A return-page URL never marks an order paid.
-- `supabase/migrations/20261208202948_plant_online_preorders.sql`: private orders,
+- `supabase/migrations/20261208205753_plant_online_preorders.sql`: private orders,
   event deduplication and rate-limit tables. Only the service role writes;
   authenticated Counter stewards can read orders. Anonymous access is denied.
 - Companion Counter PR: exact species/size picker and a read-only list of paid
@@ -58,11 +58,20 @@ Edge Functions. Generated offers are reproducible with
 
 ## Coordinated release
 
+Deployment checkpoint, 9 December 2026: the Counter identity migration
+`20261208205538_fmeg_plant_identity` and online preorder migration
+`20261208205753_plant_online_preorders` have been applied to project
+`etusezzqkjvbyackadag`. Both Edge Functions are deployed, with commerce still
+disabled. The public offer endpoint returns no offers with `enabled: false`;
+checkout and webhook requests fail closed until their configuration is ready.
+No orders, events or charges have been created. Stripe sandbox verification and
+the public catalogue release remain pending.
+
 Keep commerce disabled until the following deployment checks pass. Configure
 and verify a separate Stripe sandbox before enabling live payments.
 
-1. Apply the reviewed additive Counter identity migration and online preorder
-   migration to the intended Counter project `etusezzqkjvbyackadag`.
+1. Verify the applied Counter identity and online preorder migrations match the
+   reviewed repository schema in project `etusezzqkjvbyackadag`.
 2. Configure server secrets using `supabase/.env.example` as a name-only guide.
    Use `SITE_URL=https://plantsofplace.com` for the existing Pages host.
    A restricted Stripe key needs Checkout Sessions read/write and Tax Rates
@@ -85,9 +94,13 @@ and verify a separate Stripe sandbox before enabling live payments.
    to `https://etusezzqkjvbyackadag.supabase.co/functions/v1/plant-commerce`.
    Publish the catalogue and Counter; check exact email links on the live site.
 7. Release the FMEG Apps Script email template last. Its deployment access was
-   verified and existing web-app deployment version is 8. GitHub Pages alone
-   does not update the sender. Send a real test email only to an explicitly
-   authorised recipient.
+   reverified on 9 December 2026: the existing web app is version 8, and fresh
+   pulls of HEAD and version 8 match the original repository baseline
+   `2a47c9a7c8218b6a99910695172511d42d4ad33e` byte for byte. PR 13 at `663f4ab`
+   contains the canonical `.com` purchase links. Preserve the current web-app
+   execution and access settings when updating the existing deployment.
+   GitHub Pages alone does not update the sender. Send a real test email only
+   to an explicitly authorised recipient.
 
 Useful references: [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment)
 and [manual tax rates](https://docs.stripe.com/payments/checkout/use-manual-tax-rates).

@@ -1,13 +1,13 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validEndpoint, checkoutURL, validateOffers, orderFor, PurchaseController } = require('../purchase.js');
+const { validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController } = require('../purchase.js');
+const productionOffers = require('../supabase/functions/_shared/offers.json');
 const endpoint = 'https://testproject.supabase.co/functions/v1/plant-commerce';
 const plant = { scientificName: 'Themeda triandra' };
-const id = 'b95cde17-7790-5cd5-80a6-fba9c38bb4b1';
-const potId = 'a95cde17-7790-5cd5-80a6-fba9c38bb4b1';
-const tube = { itemId: id, scientificName: plant.scientificName, size: 'tubestock', priceCents: 400, fulfilment: ['pickup', 'post'], preorder: true };
-const pot = { ...tube, itemId: potId, size: '14cm', priceCents: 2000, fulfilment: ['pickup'] };
+const tube = productionOffers.find(offer => offer.scientificName === plant.scientificName && offer.size === 'tubestock');
+const pot = productionOffers.find(offer => offer.scientificName === plant.scientificName && offer.size === '14cm');
+const id = tube.itemId, potId = pot.itemId;
 const payload = { enabled: true, offers: [tube, pot], postageCents: 1695 };
 const stripeURL = 'https://checkout.stripe.com/c/pay/cs_test_a123#fid=example';
 const response = value => ({ ok: true, json: async () => value });
@@ -16,6 +16,37 @@ function controller(fetcher, extras = {}) {
   let sequence = 0;
   return new PurchaseController({ endpoint, fetcher, makeId: () => '00000000-0000-4000-8000-' + String(++sequence).padStart(12, '0'), ...extras });
 }
+
+test('all 680 real backend offers are accepted for their exact catalogue plant', async () => {
+  const { taxa } = require('../data/email-species.json');
+  assert.equal(productionOffers.length, 680);
+  assert.equal(taxa.length, 340);
+  const accepted = [];
+  for (const taxon of taxa) {
+    const offers = productionOffers.filter(offer => offer.scientificName === taxon.scientificName);
+    const ui = controller(async () => response({ enabled: true, offers, postageCents: 1695 }));
+    await ui.selectPlant(taxon);
+    assert.equal(ui.state.status, 'ready', taxon.scientificName);
+    assert.equal(ui.state.offers.length, 2, taxon.scientificName);
+    assert.deepEqual(ui.state.offers.map(offer => offer.itemId).sort(), offers.map(offer => offer.itemId).sort());
+    accepted.push(...ui.state.offers.map(offer => offer.itemId));
+  }
+  assert.equal(new Set(accepted).size, 680);
+});
+
+test('approved preorder totals include flat postage only for posted tubestock', async () => {
+  const ui = controller(async () => response(payload));
+  await ui.selectPlant(plant);
+  ui.choose('quantity', '3');
+  assert.equal(orderTotalCents(ui.state), 2895);
+  ui.choose('fulfilment', 'pickup');
+  assert.equal(orderTotalCents(ui.state), 1200);
+  ui.choose('size', '14cm'); ui.choose('quantity', '2');
+  assert.equal(orderTotalCents(ui.state), 4000);
+  assert.equal(ui.state.fulfilment, 'pickup');
+  ui.choose('fulfilment', 'post');
+  assert.equal(orderTotalCents(ui.state), null);
+});
 
 test('unconfigured or invalid endpoints make no external request', async () => {
   for (const value of ['', 'http://testproject.supabase.co/functions/v1/plant-commerce', endpoint + '?plant=x', 'https://evil.example/plant-commerce']) {

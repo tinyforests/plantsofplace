@@ -3,6 +3,7 @@
   const PRICES = Object.freeze({ tubestock: 400, '14cm': 2000 });
   const POSTAGE_CENTS = 1695;
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  const OFFER_ID = /^pop-[0-9a-f]{24}$/;
   const key = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
   const money = cents => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(cents / 100);
   function validEndpoint(value) {
@@ -21,7 +22,7 @@
   }
   function validateOffers(data, scientificName) {
     if (!data || data.enabled === false || !Array.isArray(data.offers)) return [];
-    const valid = data.offers.filter(offer => offer && UUID.test(offer.itemId) && key(offer.scientificName) === key(scientificName) &&
+    const valid = data.offers.filter(offer => offer && OFFER_ID.test(offer.itemId) && key(offer.scientificName) === key(scientificName) &&
       Object.hasOwn(PRICES, offer.size) && offer.priceCents === PRICES[offer.size] &&
       offer.preorder === true &&
       Array.isArray(offer.fulfilment) && offer.fulfilment.length > 0 &&
@@ -36,6 +37,12 @@
     if (!offer || !Number.isInteger(quantity) || quantity < 1 || quantity > 100 || !offer.fulfilment.includes(state.fulfilment)) return null;
     if (state.fulfilment === 'post' && state.postageCents !== POSTAGE_CENTS) return null;
     return { itemId: offer.itemId, quantity, fulfilment: state.fulfilment };
+  }
+  function orderTotalCents(state) {
+    const order = orderFor(state);
+    if (!order) return null;
+    const offer = state.offers.find(item => item.itemId === order.itemId);
+    return offer.priceCents * order.quantity + (order.fulfilment === 'post' ? state.postageCents : 0);
   }
 
   class PurchaseController {
@@ -102,7 +109,7 @@
     }
   }
 
-  const api = { PRICES, POSTAGE_CENTS, validEndpoint, checkoutURL, validateOffers, orderFor, PurchaseController };
+  const api = { PRICES, POSTAGE_CENTS, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
   const doc = root.document, id = value => doc.getElementById(value);
@@ -130,7 +137,7 @@
     id('purchase-button').disabled = !order;
     id('purchase-button').textContent = state.busy ? 'Opening payment…' : 'Continue to payment';
     id('purchase-total').hidden = !order;
-    if (order) id('purchase-total').textContent = 'Total ' + money(offer.priceCents * order.quantity + (order.fulfilment === 'post' ? state.postageCents : 0));
+    if (order) id('purchase-total').textContent = 'Total ' + money(orderTotalCents(state));
     id('availability-retry').hidden = !controller.endpoint || !['error', 'unavailable', 'ready'].includes(state.status) || state.busy;
   }
   const controller = new PurchaseController({

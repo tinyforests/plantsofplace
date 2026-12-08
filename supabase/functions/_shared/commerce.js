@@ -89,6 +89,19 @@ function allowedCheckoutUrl(value) {
       /^\/c\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(u.pathname);
   } catch { return false; }
 }
+export function checkoutUrlDiagnostic(value) {
+  try {
+    const u = new URL(value), parts = u.pathname.split('/').filter(Boolean);
+    const sessionPart = parts.find(part => part.startsWith('cs_')) || '';
+    return { protocol: u.protocol, hostname: u.hostname,
+      pathPrefix: u.pathname.startsWith('/c/pay/') ? '/c/pay/' : u.pathname.startsWith('/pay/') ? '/pay/' : 'other',
+      pathSegments: parts.length, sessionSegmentLength: sessionPart.length,
+      sessionSegmentUnderscores: (sessionPart.match(/_/g) || []).length,
+      sessionSegmentHyphens: (sessionPart.match(/-/g) || []).length,
+      sessionSegmentOtherCharacters: (sessionPart.match(/[^A-Za-z0-9_-]/g) || []).length,
+      trailingSlash: u.pathname.endsWith('/'), credentials: Boolean(u.username || u.password), port: Boolean(u.port) };
+  } catch { return { invalidUrl: true, valueType: typeof value }; }
+}
 async function requestBody(request, max = 8192) {
   if (Number(request.headers.get('content-length')) > max) throw new PublicError('request_too_large', 413);
   const text = await request.text();
@@ -139,7 +152,12 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
       }
       phase = 'validate_session';
       validateSession(session, order, config.liveMode);
-      if (session.status !== 'open' || !allowedCheckoutUrl(session.url)) throw new PublicError('checkout_expired', 409);
+      if (session.status !== 'open' || !allowedCheckoutUrl(session.url)) {
+        console.error('Plant checkout redirect rejected', JSON.stringify({ phase:'validate_redirect',
+          sessionStatus: ['open','complete','expired'].includes(session.status) ? session.status : 'other',
+          ...checkoutUrlDiagnostic(session.url) }));
+        throw new PublicError('checkout_expired', 409);
+      }
       phase = 'attach_session';
       await db.attachSession(order.id, session.id);
       return json({ url: session.url }, 200, cors);

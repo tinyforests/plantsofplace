@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { createCommerceHandler, createWebhookHandler, validatePurchase, validateGstTaxRate, checkoutParameters, sessionOutcome, safeDiagnostic } from '../functions/_shared/commerce.js';
+import { createCommerceHandler, createWebhookHandler, validatePurchase, validateGstTaxRate, checkoutParameters, sessionOutcome, safeDiagnostic, checkoutUrlDiagnostic } from '../functions/_shared/commerce.js';
 const { PurchaseController, orderTotalCents } = createRequire(import.meta.url)('../../purchase.js');
 const offers = JSON.parse(fs.readFileSync(new URL('../functions/_shared/offers.json', import.meta.url)));
 const catalogue = JSON.parse(fs.readFileSync(new URL('../../data/email-species.json', import.meta.url))).taxa;
@@ -65,6 +65,11 @@ test('checkout diagnostics retain only safe error classification, never raw mess
   assert.equal(safeDiagnostic({type:'rk_live_private',code:'customer@example.invalid',statusCode:999},'begin_order').code,undefined);
   assert.equal(safeDiagnostic({type:'rk_live_private'},'begin_order').type,undefined);
   assert.equal(safeDiagnostic({code:'23514'},'begin_order').code,'23514');
+});
+test('redirect diagnostics retain shape only, never session tokens, query values or fragments',()=>{
+  const data=checkoutUrlDiagnostic('https://checkout.stripe.com/pay/cs_test_privateToken?email=private@example.invalid#privateFragment');
+  assert.equal(data.hostname,'checkout.stripe.com');assert.equal(data.pathPrefix,'/pay/');assert.equal(data.pathSegments,2);
+  assert.equal(data.sessionSegmentUnderscores,2);assert.ok(!JSON.stringify(data).includes('private'));
 });
 
 test('trusted catalogue has 340 exact taxa and 680 stable priced preorder offers', () => {

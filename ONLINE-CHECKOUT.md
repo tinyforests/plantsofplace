@@ -38,7 +38,7 @@ Examples: three posted tubes cost AUD31.85; two collected pots cost AUD44.00.
 
 - `catalogue.html` and `purchase.js`: exact-name lookup, size/quantity/fulfilment,
   total price and redirect to hosted Stripe Checkout. No payment credentials in
-  the browser. `commerce-config.js` remains disabled until launch checks pass.
+  the browser. `commerce-config.js` points to the verified public checkout endpoint.
 - `supabase/functions/plant-commerce`: trusted server offers, immutable requests,
   rate limits, Stripe idempotency and validated Checkout redirects. Browser
   payloads contain only item ID, quantity, fulfilment and a request UUID.
@@ -58,17 +58,28 @@ Edge Functions. Generated offers are reproducible with
 
 ## Coordinated release
 
-Deployment checkpoint, 9 December 2026: the Counter identity migration
-`20261208205538_fmeg_plant_identity` and online preorder migration
-`20261208205753_plant_online_preorders` have been applied to project
-`etusezzqkjvbyackadag`. Both Edge Functions are deployed, with commerce still
-disabled. The public offer endpoint returns no offers with `enabled: false`;
-checkout and webhook requests fail closed until their configuration is ready.
-No orders, events or charges have been created. Stripe sandbox verification and
-the public catalogue release remain pending.
+Deployment checkpoint, 9 December 2026: both migrations are applied to
+`etusezzqkjvbyackadag`; Counter and the 340-taxon catalogue are published.
+Hosted sandbox payments succeeded for three posted tubes (AUD31.85, including
+AUD2.90 GST) and two collected pots (AUD44.00, including AUD4.00 GST). Each
+signed webhook produced exactly one paid test order with the expected contact
+and fulfilment fields. Identical checkout retries returned the same session;
+invalid prices, excessive quantities and posted 14cm pots were rejected.
 
-Keep commerce disabled until the following deployment checks pass. Configure
-and verify a separate Stripe sandbox before enabling live payments.
+The server now uses separate restricted live credentials, the live GST rate
+and live signed webhook. A live checkout was created successfully without
+submitting payment. The sandbox webhook is disabled after verification; future
+sandbox work should use a separate backend rather than switching production
+back to test mode. No real customer payment or test email was sent.
+
+Stripe dashboard-created manual rates have `tax_type=null`, which Stripe's API
+explicitly permits. The validator accepts null or `gst` while still requiring
+the exact configured rate, AU, 10%, exclusive GST, active status and correct
+mode. The current hosted Checkout route is `/g/pay/cs_...`; both frontend and
+server accept that and the older `/c/pay/` route on `checkout.stripe.com` only.
+
+For future deployments, keep commerce disabled until these checks pass.
+Configure and verify a separate Stripe sandbox before enabling live payments.
 
 1. Verify the applied Counter identity and online preorder migrations match the
    reviewed repository schema in project `etusezzqkjvbyackadag`.

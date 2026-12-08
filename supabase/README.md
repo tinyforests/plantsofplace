@@ -59,6 +59,6 @@ deno check --config supabase/functions/deno.json supabase/functions/plant-commer
 deno test --config supabase/functions/deno.json supabase/tests/stripe-signature.test.ts
 ```
 
-Tests use an isolated PGlite PostgreSQL instance and mocked Checkout sessions. The cryptographic test uses the real pinned Stripe SDK without calling its API. Hosted checkout, actual receipt appearance and deployment still require sandbox verification with configured Stripe credentials. Refunds and fulfilment updates are outside this initial read-only preorder queue.
+Tests use an isolated PGlite PostgreSQL instance and mocked Checkout sessions. The cryptographic test uses the real pinned Stripe SDK without calling its API. Hosted sandbox checkout and signed webhook verification passed on 9 December 2026 for posted tubestock and collected pots, including exact GST totals. Live credentials successfully created an unpaid checkout. Refunds and fulfilment updates are outside this initial read-only preorder queue.
 
 References: [Stripe manual TaxRates](https://docs.stripe.com/tax/tax-rates), [TaxRate creation](https://docs.stripe.com/api/tax_rates/create), [Checkout Session creation](https://docs.stripe.com/api/checkout/sessions/create), [Stripe webhook verification](https://docs.stripe.com/webhooks), [Supabase Stripe webhooks](https://supabase.com/docs/guides/functions/examples/stripe-webhooks).

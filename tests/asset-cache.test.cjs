@@ -1,0 +1,20 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'catalogue.html'), 'utf8');
+
+test('catalogue requests fresh reviewed assets while retaining ordered deferred startup', () => {
+  const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(match => match[1]);
+  assert.deepEqual(scripts.map(src => src.split('?')[0]), ['commerce-config.js', 'purchase.js', 'catalogue.js']);
+  const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(styles.map(src => src.split('?')[0]), ['catalogue.css', 'purchase.css']);
+  for (const src of [...styles, ...scripts]) {
+    const url = new URL(src, 'https://plantsofplace.com/');
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, url.pathname))).digest('hex').slice(0, 12);
+    assert.equal(url.searchParams.get('v'), hash, 'Run scripts/version-catalogue-assets.cjs after changing ' + url.pathname);
+  }
+});

@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="catalogue.css">
+  <link rel="stylesheet" href="purchase.css">
+  <script src="commerce-config.js" defer></script>
+  <script src="purchase.js" defer></script>
   <script src="catalogue.js" defer></script>
 </head>
 <body>
@@ -36,9 +39,24 @@
           <p id="selected-layer" class="plant-layer"></p>
         </div>
         <div class="plant-detail">
-          <div id="plant-purchase" class="availability" aria-live="polite">
-            <h3>Availability to be confirmed</h3>
-            <p>Plant sizes, prices and collection availability are still to be confirmed.</p>
+          <div id="plant-purchase" class="availability">
+            <h3>Preorder for your garden.</h3>
+            <p class="purchase-note">Preorders are paid in full. We’ll confirm availability and timing after you order.</p>
+            <form id="purchase-form">
+              <fieldset class="size-options"><legend>Choose your size</legend>
+                <label class="size-option"><input type="radio" name="plant-size" value="tubestock" checked><span><strong>Tubestock</strong><small>Collection or postage</small></span><b>$4</b></label>
+                <label class="size-option"><input type="radio" name="plant-size" value="14cm"><span><strong>14 cm pot</strong><small>Auburn collection only</small></span><b>$20</b></label>
+              </fieldset>
+              <div class="purchase-fields"><div><label for="plant-quantity">Quantity</label><input id="plant-quantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required></div>
+                <div><label for="plant-fulfilment">Getting your plants</label><select id="plant-fulfilment"><option value="post">Post tubestock</option><option value="pickup">Collect from Auburn</option></select></div></div>
+              <p id="fulfilment-note" class="purchase-note">Postage: $16.95 per order. Delivery details are collected securely at checkout.</p>
+              <p id="purchase-status" class="purchase-status" role="status">Online preorders are being prepared.</p>
+              <p id="purchase-error" class="purchase-error" role="alert" hidden></p>
+              <p id="purchase-total" class="purchase-total" hidden></p>
+              <button id="purchase-button" class="purchase-button" type="submit" disabled>Continue to payment</button>
+              <button id="availability-retry" class="availability-retry" type="button" hidden>Check availability again</button>
+              <p class="purchase-note currency-note">Prices in AUD. This checkout is for one plant species. Tubestock postage is a flat $16.95 per order.</p>
+            </form>
           </div>
           <div class="communities">
             <h3>In these plant communities</h3>

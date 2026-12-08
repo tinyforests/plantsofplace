@@ -1,0 +1,9 @@
+project_id = "plants-of-place-preorders"
+
+# Public catalogue checkout; handler validates all inputs and rate-limits writes.
+[functions.plant-commerce]
+verify_jwt = false
+
+# Stripe authenticates with the raw-body Stripe-Signature HMAC, not a JWT.
+[functions.plant-checkout-webhook]
+verify_jwt = false

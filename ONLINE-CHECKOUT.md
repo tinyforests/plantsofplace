@@ -1,0 +1,106 @@
+# Online plant purchases
+
+The catalogue contains all 340 production plant/taxon names from FMEG, with two
+preorder formats per name. Exact botanical qualifiers are preserved. An email
+link opens `https://plantsofplace.com/catalogue.html?plant=<encoded scientificName>`; unknown names show a
+no-match state and cannot silently purchase a different species.
+
+The existing GitHub Pages domain is `plantsofplace.com`, published from `main`
+at the repository root. Keep the `CNAME` unchanged. The `.com.au` homepage
+currently forwards to `.com`, but its forwarding does not preserve catalogue
+paths or query parameters. Email links, `SITE_URL`, Stripe return URLs and
+browser origins therefore use the canonical `.com` site. This release does not
+change DNS or depend on the `.com.au` forwarder.
+
+## Confirmed prices and fulfilment
+
+The business confirmed these prices **plus 10% GST** on 9 December 2026:
+
+| Item | Before GST | GST | Customer pays |
+| --- | ---: | ---: | ---: |
+| Tubestock | AUD4.00 | AUD0.40 | AUD4.40 |
+| 14cm pot | AUD20.00 | AUD2.00 | AUD22.00 |
+| Flat tubestock postage per order | AUD16.95 | AUD1.70 | AUD18.65 |
+
+All 340 taxa can be preordered. Tubestock supports Australian postage or pickup
+at 140 Auburn Road, Hawthorn. 14cm pots are pickup only there (Counter studio
+`hawthorn`). One checkout contains one taxon and size, quantity 1–100. Postage is
+charged once per posted checkout. Lead times are confirmed after ordering.
+Online preorders do not reserve or decrement Counter's on-hand stock.
+
+The catalogue and Counter display GST-inclusive prices. Stripe separately
+itemises 10% GST using an exclusive manual AU GST TaxRate on the plant line and,
+for posted orders, the postage line. Do not also add a shipping option or enable
+automatic tax: either would change this explicitly verified calculation.
+Examples: three posted tubes cost AUD31.85; two collected pots cost AUD44.00.
+
+## Implementation
+
+- `catalogue.html` and `purchase.js`: exact-name lookup, size/quantity/fulfilment,
+  total price and redirect to hosted Stripe Checkout. No payment credentials in
+  the browser. `commerce-config.js` remains disabled until launch checks pass.
+- `supabase/functions/plant-commerce`: trusted server offers, immutable requests,
+  rate limits, Stripe idempotency and validated Checkout redirects. Browser
+  payloads contain only item ID, quantity, fulfilment and a request UUID.
+- `supabase/functions/plant-checkout-webhook`: raw-body signature verification,
+  retrieval of current session state, amount/currency/GST checks and idempotent
+  order updates. A return-page URL never marks an order paid.
+- `supabase/migrations/20261208205753_plant_online_preorders.sql`: private orders,
+  event deduplication and rate-limit tables. Only the service role writes;
+  authenticated Counter stewards can read orders. Anonymous access is denied.
+- Companion Counter PR: exact species/size picker and a read-only list of paid
+  live preorders. Existing staff pricing and in-person payment methods remain.
+
+The Stripe implementation planner accepted one-time hosted web Checkout under
+guide `iguide_61VtspV72tUZDFfXu41HkmfFdSmGl`. SDK/API versions are pinned in the
+Edge Functions. Generated offers are reproducible with
+`node supabase/scripts/build-offers.mjs`.
+
+## Coordinated release
+
+Deployment checkpoint, 9 December 2026: the Counter identity migration
+`20261208205538_fmeg_plant_identity` and online preorder migration
+`20261208205753_plant_online_preorders` have been applied to project
+`etusezzqkjvbyackadag`. Both Edge Functions are deployed, with commerce still
+disabled. The public offer endpoint returns no offers with `enabled: false`;
+checkout and webhook requests fail closed until their configuration is ready.
+No orders, events or charges have been created. Stripe sandbox verification and
+the public catalogue release remain pending.
+
+Keep commerce disabled until the following deployment checks pass. Configure
+and verify a separate Stripe sandbox before enabling live payments.
+
+1. Verify the applied Counter identity and online preorder migrations match the
+   reviewed repository schema in project `etusezzqkjvbyackadag`.
+2. Configure server secrets using `supabase/.env.example` as a name-only guide.
+   Use `SITE_URL=https://plantsofplace.com` for the existing Pages host.
+   A restricted Stripe key needs Checkout Sessions read/write and Tax Rates
+   read. Verify permissions for inline prices/products in the sandbox. Never
+   commit real credentials or paste them into chat.
+3. Provision an active TaxRate separately for sandbox and live: `country=AU`,
+   `display_name=GST`, `tax_type=gst`, `percentage=10`, `inclusive=false`. Set its
+   ID in `STRIPE_GST_TAX_RATE_ID`; set `TAX_MODE=au_gst_exclusive`.
+4. Deploy `plant-commerce` and `plant-checkout-webhook` with JWT verification
+   disabled as specified in `supabase/config.toml`. Checkout validates public
+   requests; the webhook authenticates Stripe signatures. Leave commerce off
+   until Stripe credentials, webhook signing secret and rate-limit salt exist.
+5. Register the webhook for `checkout.session.completed`,
+   `checkout.session.async_payment_succeeded`,
+   `checkout.session.async_payment_failed` and `checkout.session.expired`.
+   Verify sandbox posted/pickup totals, retries, webhook delivery and private
+   Counter access. Confirm a paid event cannot be downgraded by a late expiry.
+6. Configure live credentials/rate/webhook, set `STRIPE_LIVE_MODE=true` and
+   `COMMERCE_ENABLED=true`, then set the public endpoint in `commerce-config.js`
+   to `https://etusezzqkjvbyackadag.supabase.co/functions/v1/plant-commerce`.
+   Publish the catalogue and Counter; check exact email links on the live site.
+7. Release the FMEG Apps Script email template last. Its deployment access was
+   reverified on 9 December 2026: the existing web app is version 8, and fresh
+   pulls of HEAD and version 8 match the original repository baseline
+   `2a47c9a7c8218b6a99910695172511d42d4ad33e` byte for byte. PR 13 at `663f4ab`
+   contains the canonical `.com` purchase links. Preserve the current web-app
+   execution and access settings when updating the existing deployment.
+   GitHub Pages alone does not update the sender. Send a real test email only
+   to an explicitly authorised recipient.
+
+Useful references: [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment)
+and [manual tax rates](https://docs.stripe.com/payments/checkout/use-manual-tax-rates).

@@ -64,6 +64,9 @@
   .brand{display:flex;align-items:baseline;gap:11px;text-decoration:none}
   .brand .mark{font-family:'Abril Fatface',serif;font-size:1.32rem;letter-spacing:-.01em}
   .brand .sub{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--growth)}
+  .catalogue-link{margin-left:auto;margin-right:20px;font-family:'IBM Plex Mono',monospace;font-size:.875rem;text-underline-offset:5px;color:var(--soil)}
+  nav.on-dark .catalogue-link{color:var(--paper)}
+  @media(max-width:640px){nav{flex-wrap:wrap;gap:14px}.catalogue-link{margin-left:0;margin-right:0}.patch-btn{margin-left:auto}}
   nav.on-dark .brand{color:var(--paper)}
   nav.on-dark .brand .sub{color:var(--leaf)}
   .patch-btn{
@@ -275,7 +278,7 @@
   .subtotal .l{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soil-45)}
   .subtotal .v{font-family:'Abril Fatface',serif;font-size:1.7rem}
   .foot-note{font-size:.78rem;color:var(--soil-45);margin-bottom:18px;line-height:1.5}
-  .checkout{width:100%;background:var(--soil);color:var(--paper);padding:16px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
+  .checkout{display:block;text-align:center;text-decoration:none;width:100%;background:var(--soil);color:var(--paper);padding:16px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
   .checkout:hover{background:var(--growth)}
   .checkout:disabled{background:var(--soil-15);color:var(--soil-45);cursor:not-allowed}
 
@@ -317,8 +320,9 @@
     <span class="mark">Plants of Place</span>
     <span class="sub">Gardener &amp; Son</span>
   </a>
+  <a class="catalogue-link" href="catalogue.html">Plant catalogue</a>
   <button class="patch-btn" onclick="openDrawer()">
-    Your Patch <span class="patch-count" id="navCount">0</span>
+    Your plant list <span class="patch-count" id="navCount">0</span>
   </button>
 </nav>
 
@@ -405,8 +409,7 @@
     <div>
       <h4>Collect from</h4>
       <ul>
-        <li><b>Mont Albert studio</b><br>2 Churchill Street</li>
-        <li><b>Hawthorn studio</b><br>140 Auburn Road</li>
+        <li><b>Auburn studio · Hawthorn</b><br>140 Auburn Road</li>
       </ul>
     </div>
     <div>
@@ -427,10 +430,10 @@
 
 <!-- PATCH DRAWER -->
 <div class="scrim" id="scrim" onclick="closeDrawer()"></div>
-<aside class="drawer" id="drawer" aria-label="Your patch">
+<aside class="drawer" id="drawer" aria-label="Your plant list">
   <div class="drawer-head">
     <div>
-      <div class="t">Your Patch</div>
+      <div class="t">Your plant list</div>
       <div class="s" id="drawerPlace">No place chosen yet</div>
     </div>
     <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">×</button>
@@ -470,34 +473,34 @@ const EVCS = {
     name:'Valley Grassy Forest',
     desc:'The moist, fertile forest of the eastern gully slopes — Hawthorn, Kew, Surrey Hills. A peppermint-and-stringybark canopy over a grassy, lily-rich floor. One of the leafiest communities Melbourne ever grew.',
     plants:[
-      {l:'canopy',bot:'Eucalyptus radiata',com:'Narrow-leaf Peppermint',note:'Fine-leaved, fragrant canopy tree — the backbone of the valley forest.',prov:'Local seed · Boroondara',t:4.5,a:16},
-      {l:'canopy',bot:'Eucalyptus obliqua',com:'Messmate Stringybark',note:'Rough-barked and long-lived; hollows for gliders and owls in time.',prov:'Local seed · Boroondara',t:4.5,a:16},
-      {l:'understorey',bot:'Acacia melanoxylon',com:'Blackwood',note:'Fast, shade-giving wattle that fixes nitrogen and lifts the soil.',prov:'Local seed · Yarra catchment',t:4.5,a:14},
-      {l:'understorey',bot:'Acacia mearnsii',com:'Black Wattle',note:'Feathery pioneer — cover and forage while the slow trees establish.',prov:'Local seed · Yarra catchment',t:4.5,a:14},
-      {l:'shrub',bot:'Bursaria spinosa',com:'Sweet Bursaria',note:'Cream summer flower, thorny shelter; host to the eltham copper butterfly.',prov:'Local seed',t:4,a:12},
-      {l:'shrub',bot:'Goodenia ovata',com:'Hop Goodenia',note:'Bright yellow, quick to fill gaps and soften a new planting.',prov:'Cutting-grown',t:4,a:12},
-      {l:'ground',bot:'Poa labillardierei',com:'Common Tussock-grass',note:'Big soft tussock for creek lines and shade — the meadow\'s workhorse.',prov:'Local seed',t:3.5,a:9},
-      {l:'ground',bot:'Microlaena stipoides',com:'Weeping Grass',note:'Soft, shade-tolerant lawn alternative that stays green through summer.',prov:'Local seed',t:3.5,a:9},
-      {l:'herb',bot:'Dianella admixta',com:'Black-anther Flax-lily',note:'Strappy, tough, blue-flowered; edible violet berries by late summer.',prov:'Division-grown',t:4,a:9},
-      {l:'herb',bot:'Arthropodium strictum',com:'Chocolate Lily',note:'Slender spring spike that genuinely smells of chocolate.',prov:'Local seed',t:4,a:9},
-      {l:'herb',bot:'Viola hederacea',com:'Ivy-leaf Violet',note:'Spreading groundcover for damp shade, flecked purple-and-white.',prov:'Division-grown',t:4,a:9}
+      {l:'canopy',bot:'Eucalyptus radiata',com:'Narrow-leaf Peppermint',note:'Fine-leaved, fragrant canopy tree — the backbone of the valley forest.',prov:'Local seed · Boroondara'},
+      {l:'canopy',bot:'Eucalyptus obliqua',com:'Messmate Stringybark',note:'Rough-barked and long-lived; hollows for gliders and owls in time.',prov:'Local seed · Boroondara'},
+      {l:'understorey',bot:'Acacia melanoxylon',com:'Blackwood',note:'Fast, shade-giving wattle that fixes nitrogen and lifts the soil.',prov:'Local seed · Yarra catchment'},
+      {l:'understorey',bot:'Acacia mearnsii',com:'Black Wattle',note:'Feathery pioneer — cover and forage while the slow trees establish.',prov:'Local seed · Yarra catchment'},
+      {l:'shrub',bot:'Bursaria spinosa',com:'Sweet Bursaria',note:'Cream summer flower, thorny shelter; host to the eltham copper butterfly.',prov:'Local seed'},
+      {l:'shrub',bot:'Goodenia ovata',com:'Hop Goodenia',note:'Bright yellow, quick to fill gaps and soften a new planting.',prov:'Cutting-grown'},
+      {l:'ground',bot:'Poa labillardierei',com:'Common Tussock-grass',note:'Big soft tussock for creek lines and shade — the meadow\'s workhorse.',prov:'Local seed'},
+      {l:'ground',bot:'Microlaena stipoides',com:'Weeping Grass',note:'Soft, shade-tolerant lawn alternative that stays green through summer.',prov:'Local seed'},
+      {l:'herb',bot:'Dianella admixta',com:'Black-anther Flax-lily',note:'Strappy, tough, blue-flowered; edible violet berries by late summer.',prov:'Division-grown'},
+      {l:'herb',bot:'Arthropodium strictum',com:'Chocolate Lily',note:'Slender spring spike that genuinely smells of chocolate.',prov:'Local seed'},
+      {l:'herb',bot:'Viola hederacea',com:'Ivy-leaf Violet',note:'Spreading groundcover for damp shade, flecked purple-and-white.',prov:'Division-grown'}
     ]
   },
   55:{
     name:'Plains Grassy Woodland',
     desc:'The open woodland of the volcanic plains — widely spaced Yellow Box and Grey Box over a sea of Kangaroo Grass and lilies. Drier, sunnier, and one of the most cleared communities in the state.',
     plants:[
-      {l:'canopy',bot:'Eucalyptus melliodora',com:'Yellow Box',note:'Golden-barked, drought-hardy and the finest of honey trees.',prov:'Local seed · Volcanic plains',t:4.5,a:16},
-      {l:'canopy',bot:'Eucalyptus microcarpa',com:'Grey Box',note:'Dense, slow, and long-lived — the plains woodland\'s anchor tree.',prov:'Local seed · Volcanic plains',t:4.5,a:16},
-      {l:'understorey',bot:'Allocasuarina verticillata',com:'Drooping Sheoak',note:'Weeping she-oak; the whispering canopy black cockatoos feed in.',prov:'Local seed',t:4.5,a:14},
-      {l:'understorey',bot:'Acacia implexa',com:'Lightwood',note:'Sickle-leaved wattle, tough and upright on dry open ground.',prov:'Local seed',t:4.5,a:14},
-      {l:'shrub',bot:'Acacia paradoxa',com:'Hedge Wattle',note:'Prickly, dense refuge for small birds; blazing gold in late winter.',prov:'Local seed',t:4,a:12},
-      {l:'shrub',bot:'Dodonaea viscosa',com:'Sticky Hop-bush',note:'Papery pink seed-capsules; fast, hardy screening in full sun.',prov:'Local seed',t:4,a:12},
-      {l:'ground',bot:'Themeda triandra',com:'Kangaroo Grass',note:'The signature grass of the plains — bronze in summer, deeply rooted.',prov:'Local seed',t:3.5,a:9},
-      {l:'ground',bot:'Rytidosperma caespitosum',com:'Common Wallaby-grass',note:'Fine fluffy-seeded tussock that self-sows through the meadow.',prov:'Local seed',t:3.5,a:9},
-      {l:'herb',bot:'Bulbine bulbosa',com:'Bulbine Lily',note:'Starry yellow spring lily from an edible corm — plains classic.',prov:'Local seed',t:4,a:9},
-      {l:'herb',bot:'Chrysocephalum apiculatum',com:'Common Everlasting',note:'Silver foliage, gold buttons all summer — a pollinator magnet.',prov:'Cutting-grown',t:4,a:9},
-      {l:'herb',bot:'Wahlenbergia stricta',com:'Tall Bluebell',note:'Nodding pale-blue bells on wiry stems through the warm months.',prov:'Local seed',t:4,a:9}
+      {l:'canopy',bot:'Eucalyptus melliodora',com:'Yellow Box',note:'Golden-barked, drought-hardy and the finest of honey trees.',prov:'Local seed · Volcanic plains'},
+      {l:'canopy',bot:'Eucalyptus microcarpa',com:'Grey Box',note:'Dense, slow, and long-lived — the plains woodland\'s anchor tree.',prov:'Local seed · Volcanic plains'},
+      {l:'understorey',bot:'Allocasuarina verticillata',com:'Drooping Sheoak',note:'Weeping she-oak; the whispering canopy black cockatoos feed in.',prov:'Local seed'},
+      {l:'understorey',bot:'Acacia implexa',com:'Lightwood',note:'Sickle-leaved wattle, tough and upright on dry open ground.',prov:'Local seed'},
+      {l:'shrub',bot:'Acacia paradoxa',com:'Hedge Wattle',note:'Prickly, dense refuge for small birds; blazing gold in late winter.',prov:'Local seed'},
+      {l:'shrub',bot:'Dodonaea viscosa',com:'Sticky Hop-bush',note:'Papery pink seed-capsules; fast, hardy screening in full sun.',prov:'Local seed'},
+      {l:'ground',bot:'Themeda triandra',com:'Kangaroo Grass',note:'The signature grass of the plains — bronze in summer, deeply rooted.',prov:'Local seed'},
+      {l:'ground',bot:'Rytidosperma caespitosum',com:'Common Wallaby-grass',note:'Fine fluffy-seeded tussock that self-sows through the meadow.',prov:'Local seed'},
+      {l:'herb',bot:'Bulbine bulbosa',com:'Bulbine Lily',note:'Starry yellow spring lily from an edible corm — plains classic.',prov:'Local seed'},
+      {l:'herb',bot:'Chrysocephalum apiculatum',com:'Common Everlasting',note:'Silver foliage, gold buttons all summer — a pollinator magnet.',prov:'Cutting-grown'},
+      {l:'herb',bot:'Wahlenbergia stricta',com:'Tall Bluebell',note:'Nodding pale-blue bells on wiry stems through the warm months.',prov:'Local seed'}
     ]
   }
 };
@@ -512,8 +515,7 @@ function resolveEVC(q){
 
 /* ---------------- STATE ---------------- */
 let currentEVC=null;
-let patch={}; // key -> {evc,l,bot,com,size,price,qty}
-let drawerView='cart'; // cart | reserve | confirm
+let patch={}; // Planning list for this page only; no orders or reservations.
 
 /* ---------------- PLACE + PALETTE ---------------- */
 function findPlace(preset){
@@ -564,46 +566,25 @@ function cardHTML(p){
     <div class="com">${p.com}</div>
     <p class="note">${p.note}</p>
     <div class="prov">${p.prov}</div>
-    <div class="buy">
-      <div class="size-sel">
-        <select onchange="onSize('${key}',this.value)">
-          <option value="t">Tube · forestry</option>
-          <option value="a">Advanced · 140mm</option>
-        </select>
-      </div>
-      <div class="price-line">
-        <span class="per" id="per-${key}">per tube</span>
-        <span class="price" id="price-${key}">$${p.t.toFixed(2)}</span>
-      </div>
-    </div>
     <div class="cardfoot">
-      <span class="per mono" style="color:var(--soil-45)">Plant 4–6 per m² in drifts</span>
-      <button class="add" onclick="addToPatch('${key}')" aria-label="Add ${p.com} to patch">+</button>
+      <a class="per mono" href="${plantCatalogueURL(p.bot)}">View in catalogue</a>
+      <button class="add" onclick="addToPatch('${key}')" aria-label="Add ${p.com} to plant list">+</button>
     </div>
   </article>`;
 }
 
-const sizeState={}; // key -> 't'|'a'
+function plantCatalogueURL(name){return 'catalogue.html?plant='+encodeURIComponent(name);}
 function cardKey(p){return (currentEVC+'-'+p.bot).replace(/[^a-z0-9]/gi,'');}
 function findPlantByKey(key){
   const evc=EVCS[currentEVC];
   return evc.plants.find(p=>cardKey(p)===key);
 }
-function onSize(key,val){
-  sizeState[key]=val;
-  const p=findPlantByKey(key);
-  document.getElementById('price-'+key).textContent='$'+(val==='a'?p.a:p.t).toFixed(2);
-  document.getElementById('per-'+key).textContent=(val==='a'?'per pot':'per tube');
-}
-
-/* ---------------- CART ---------------- */
+/* ---------------- LOCAL PLANNING LIST ---------------- */
 function addToPatch(key){
   const p=findPlantByKey(key);
-  const size=sizeState[key]||'t';
-  const price=size==='a'?p.a:p.t;
-  const id=key+'-'+size;
+  const id=key;
   if(patch[id]) patch[id].qty++;
-  else patch[id]={evc:currentEVC,l:p.l,bot:p.bot,com:p.com,size,price,qty:1};
+  else patch[id]={evc:currentEVC,l:p.l,bot:p.bot,com:p.com,qty:1};
   renderPatch();
   bumpCount();
 }
@@ -613,7 +594,6 @@ function bumpCount(){
   setTimeout(()=>el.classList.remove('bump'),260);
 }
 function patchCount(){return Object.values(patch).reduce((n,i)=>n+i.qty,0);}
-function patchTotal(){return Object.values(patch).reduce((s,i)=>s+i.price*i.qty,0);}
 
 function renderPatch(){
   document.getElementById('navCount').textContent=patchCount();
@@ -621,17 +601,13 @@ function renderPatch(){
   const body=document.getElementById('drawerBody');
   const foot=document.getElementById('drawerFoot');
 
-  if(drawerView==='confirm'){return;} // confirm view keeps its own markup
-
   if(!items.length){
     body.innerHTML=`<div class="empty">
       ${GLYPH.ground}
-      <p>Your patch is empty. Find your place, then add the plants that belong to it — layer by layer.</p></div>`;
+      <p>Your plant list is empty. Add plants from a palette to plan your garden.</p></div>`;
     foot.innerHTML='';
     return;
   }
-
-  if(drawerView==='reserve'){ renderReserve(); return; }
 
   body.innerHTML=items.map(([id,i])=>`
     <div class="line">
@@ -639,7 +615,7 @@ function renderPatch(){
       <div class="linfo">
         <div class="lcom">${i.com}</div>
         <div class="lbot mono">${i.bot}</div>
-        <div class="lsize">${i.size==='a'?'Advanced · 140mm':'Tube · forestry'}</div>
+        <a class="lsize" href="${plantCatalogueURL(i.bot)}">View in catalogue</a>
         <div class="qty">
           <button onclick="setQty('${id}',-1)" aria-label="Fewer">−</button>
           <span>${i.qty}</span>
@@ -647,15 +623,14 @@ function renderPatch(){
         </div>
       </div>
       <div class="lright">
-        <div class="lprice mono">$${(i.price*i.qty).toFixed(2)}</div>
         <button class="lremove" onclick="removeLine('${id}')">Remove</button>
       </div>
     </div>`).join('');
 
   foot.innerHTML=`
-    <div class="subtotal"><span class="l">${patchCount()} plants</span><span class="v mono">$${patchTotal().toFixed(2)}</span></div>
-    <p class="foot-note">Reserve your patch and pay on collection from Mont Albert or Hawthorn. We grow to order — larger drifts may take a season to raise.</p>
-    <button class="checkout" onclick="goReserve()">Reserve your patch →</button>`;
+    <div class="subtotal"><span class="l">${patchCount()} plants in your list</span></div>
+    <p class="foot-note">This is a planning list that stays on this page. To preorder, open each plant in the catalogue.</p>
+    <a class="checkout" href="catalogue.html">Open preorder catalogue</a>`;
 }
 function setQty(id,d){
   if(!patch[id])return;
@@ -665,53 +640,8 @@ function setQty(id,d){
 }
 function removeLine(id){delete patch[id];renderPatch();}
 
-/* ---------------- RESERVE + CONFIRM ---------------- */
-function goReserve(){drawerView='reserve';renderPatch();}
-function backToCart(){drawerView='cart';renderPatch();}
-function renderReserve(){
-  const body=document.getElementById('drawerBody');
-  const foot=document.getElementById('drawerFoot');
-  body.innerHTML=`
-    <div class="reserve">
-      <button class="back" onclick="backToCart()">← Back to patch</button>
-      <label>Your name</label><input id="rName" type="text" placeholder="Full name">
-      <label>Email</label><input id="rEmail" type="email" placeholder="you@email.com">
-      <label>Collect from</label>
-      <select id="rStudio">
-        <option>Mont Albert studio — 2 Churchill Street</option>
-        <option>Hawthorn studio — 140 Auburn Road</option>
-      </select>
-    </div>`;
-  foot.innerHTML=`
-    <div class="subtotal"><span class="l">${patchCount()} plants</span><span class="v mono">$${patchTotal().toFixed(2)}</span></div>
-    <p class="foot-note">No payment now — we'll confirm availability and a collection week by email.</p>
-    <button class="checkout" onclick="confirmReserve()">Confirm reservation</button>`;
-}
-function confirmReserve(){
-  const name=(document.getElementById('rName')||{}).value||'';
-  const email=(document.getElementById('rEmail')||{}).value||'';
-  if(!name.trim()||!email.trim()){
-    alert('Please add your name and email so we can confirm your patch.');return;
-  }
-  const ref='POP-'+currentEVC+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  drawerView='confirm';
-  document.getElementById('drawerBody').innerHTML=`
-    <div class="confirm">
-      <div class="ok">✓</div>
-      <h3>Your patch is reserved</h3>
-      <p>Thanks ${name.split(' ')[0]||''} — we've noted your ${patchCount()}-plant patch for ${EVCS[currentEVC].name}.</p>
-      <p>We'll email you at ${email} to confirm availability and a collection week.</p>
-      <div class="ref mono">${ref}</div>
-    </div>`;
-  document.getElementById('drawerFoot').innerHTML=`<button class="checkout" onclick="resetPatch()">Start a new patch</button>`;
-  patch={};
-  document.getElementById('navCount').textContent='0';
-}
-function resetPatch(){drawerView='cart';renderPatch();closeDrawer();}
-
 /* ---------------- DRAWER ---------------- */
 function openDrawer(){
-  if(drawerView!=='confirm')drawerView='cart';
   renderPatch();
   document.getElementById('drawer').classList.add('open');
   document.getElementById('scrim').classList.add('open');

@@ -86,7 +86,7 @@ function allowedCheckoutUrl(value) {
   try {
     const u = new URL(value);
     return u.protocol === 'https:' && u.hostname === 'checkout.stripe.com' && !u.port && !u.username && !u.password &&
-      /^\/c\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(u.pathname);
+      /^\/[cg]\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(u.pathname);
   } catch { return false; }
 }
 export function checkoutUrlDiagnostic(value) {
@@ -95,7 +95,7 @@ export function checkoutUrlDiagnostic(value) {
     const sessionPart = parts.find(part => part.startsWith('cs_')) || '';
     return { protocol: u.protocol, hostname: u.hostname,
       routeSegments: parts.slice(0,-1).map(part => /^[a-z]{1,16}$/.test(part) ? part : 'other'),
-      pathPrefix: u.pathname.startsWith('/c/pay/') ? '/c/pay/' : u.pathname.startsWith('/pay/') ? '/pay/' : 'other',
+      pathPrefix: u.pathname.startsWith('/c/pay/') ? '/c/pay/' : u.pathname.startsWith('/g/pay/') ? '/g/pay/' : u.pathname.startsWith('/pay/') ? '/pay/' : 'other',
       pathSegments: parts.length, sessionSegmentLength: sessionPart.length,
       sessionSegmentUnderscores: (sessionPart.match(/_/g) || []).length,
       sessionSegmentHyphens: (sessionPart.match(/-/g) || []).length,

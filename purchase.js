@@ -25,7 +25,7 @@
     try {
       const url = new URL(value);
       return url.protocol === 'https:' && url.hostname === 'checkout.stripe.com' && !url.port && !url.username && !url.password &&
-        /^\/c\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(url.pathname) ? url.href : null;
+        /^\/[cg]\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(url.pathname) ? url.href : null;
     } catch (_) { return null; }
   }
   function validateOffers(data, scientificName) {

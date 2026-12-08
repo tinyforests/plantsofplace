@@ -46,7 +46,7 @@ function fixture() {
       const tax=params.line_items.reduce((sum,line)=>sum+Math.round(line.quantity*line.price_data.unit_amount/10),0);
       const session = { id, mode: 'payment', currency: 'aud', livemode: false, client_reference_id: params.client_reference_id,
         metadata: params.metadata, amount_total: subtotal+tax,amount_subtotal:subtotal,total_details:{amount_tax:tax,amount_discount:0,amount_shipping:0},
-        payment_status: 'unpaid', status: 'open', url: 'https://checkout.stripe.com/c/pay/' + id };
+        payment_status: 'unpaid', status: 'open', url: 'https://checkout.stripe.com/g/pay/' + id };
       sessions.set(id, session); return session;
     },
     async retrieveSession(id) { return sessions.get(id); },
@@ -94,7 +94,7 @@ test('GET exact match exposes only preorder offers; disabled configuration fails
 test('server prices postage once and pickup at zero, then reuses the same session on retry', async () => {
   for(const [offer,mode,total] of [[tube,'post',2745],[tube,'pickup',880],[pot,'pickup',4400]]){
     const f=fixture(),body=purchase(offer,mode);const response=await f.handler(post(body));assert.equal(response.status,200);
-    const data=await response.json();assert.match(data.url,/^https:\/\/checkout.stripe.com\/c\/pay\/cs_/);
+    const data=await response.json();assert.match(data.url,/^https:\/\/checkout.stripe.com\/[cg]\/pay\/cs_/);
     assert.deepEqual(Object.keys(data),['url']);const order=[...f.orders.values()][0];assert.equal(order.total_cents,total);
     const parameters=checkoutParameters(order,config.siteUrl,config.integrationIdentifier);
     assert.ok(parameters.line_items[0].price_data.product_data.name.includes('(preorder)'));
@@ -164,6 +164,13 @@ test('old unmatched request cannot bypass Stripe idempotency retention; foreign 
   const order=[...f.orders.values()][0];order.created_at='2020-01-01T00:00:00Z';assert.equal((await f.handler(post(body))).status,409);assert.equal(f.calls.created,0);
   const g=fixture();const original=g.stripe.createSession;g.stripe.createSession=async(...args)=>({...await original(...args),url:'https://attacker.invalid/'});
   assert.equal((await g.handler(post(purchase()))).status,409);
+});
+test('hosted checkout accepts observed g and legacy c routes, while rejecting arbitrary Stripe paths',async()=>{
+  for(const [prefix,status] of [['c',200],['g',200],['x',409]]) {
+    const f=fixture(),original=f.stripe.createSession;
+    f.stripe.createSession=async(...args)=>{const session=await original(...args);return {...session,url:session.url.replace('/g/pay/','/'+prefix+'/pay/')};};
+    assert.equal((await f.handler(post(purchase()))).status,status);
+  }
 });
 test('webhook verifies signature, ignores foreign app, waits for actual paid status, and deduplicates', async () => {
   const f=fixture();await f.handler(post(purchase()));const order=[...f.orders.values()][0],session=[...f.sessions.values()][0];

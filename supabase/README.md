@@ -20,14 +20,16 @@ The server sends the base amounts to Stripe with a fixed exclusive 10% GST TaxRa
 
 Keep `COMMERCE_ENABLED=false` until the migration, secrets, registered webhook and sandbox checkout have been verified. Actual values belong in Supabase Edge Function Secrets, not source control. See `.env.example`.
 
-- `STRIPE_API_KEY`: prefer a restricted key with Checkout Sessions read/write and Tax Rates read. Verify any inline Product/Price permission requirements in a separate sandbox before launch.
+- `STRIPE_TEST_API_KEY` and `STRIPE_LIVE_API_KEY`: prefer a restricted key with Checkout Sessions read/write and Tax Rates read. Verify any inline Product/Price permission requirements in a separate sandbox before launch.
 - `STRIPE_LIVE_MODE`: `false` for sandbox, explicitly `true` for production. Key and TaxRate modes must match. Counter's paid queue filters live orders only.
-- `STRIPE_WEBHOOK_SECRET`: signing secret for this exact endpoint and Stripe environment.
-- `STRIPE_GST_TAX_RATE_ID`: an existing manual TaxRate configured with `display_name=GST`, `country=AU`, `tax_type=gst`, `percentage=10`, `inclusive=false`, and `active=true`. Provision a separate rate in sandbox and live mode. The backend retrieves and verifies it before creating an order.
+- `STRIPE_TEST_WEBHOOK_SECRET` and `STRIPE_LIVE_WEBHOOK_SECRET`: signing secrets for this exact endpoint and Stripe environment.
+- `STRIPE_TEST_GST_TAX_RATE_ID` and `STRIPE_LIVE_GST_TAX_RATE_ID`: an existing manual TaxRate configured with `display_name=GST`, `country=AU`, `tax_type=gst`, `percentage=10`, `inclusive=false`, and `active=true`. Provision a separate rate in sandbox and live mode. The backend retrieves and verifies it before creating an order.
 - `TAX_MODE=au_gst_exclusive`.
 - `RATE_LIMIT_SALT`: a random secret of at least 32 characters.
 - `SITE_URL=https://plantsofplace.com` (the `www` hostname is also permitted).
 - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: provided by Supabase Edge runtime. Never expose the service key to the website.
+
+`STRIPE_LIVE_MODE` selects the complete test or live configuration without replacing stored credentials. The selected mode’s API key must match that mode. The legacy `STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET` and `STRIPE_GST_TAX_RATE_ID` are fallback-only when the respective mode-specific setting is absent. A wrong-mode explicit key fails closed instead of falling back. Keep both environments’ webhook secrets and tax rates separate.
 
 Provisioning a manual TaxRate does not register the business with the ATO or configure Stripe Tax registrations. This implementation applies the user's confirmed fixed GST treatment to Australian delivery/collection. It does not alter account Tax Settings or activate automatic tax.
 

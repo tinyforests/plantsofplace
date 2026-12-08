@@ -1,25 +1,11 @@
 import StripeClient from 'npm:stripe@23.2.0';
 import { PublicError } from './commerce.js';
+import { readRuntimeConfiguration } from './configuration.js';
 
 const env = (key: string) => Deno.env.get(key) || '';
-const siteUrl = (env('SITE_URL') || 'https://plantsofplace.com').replace(/\/$/, '');
-const liveMode = env('STRIPE_LIVE_MODE') === 'true';
-const stripeKey = env('STRIPE_API_KEY');
-const webhookSecret = env('STRIPE_WEBHOOK_SECRET');
-const serviceKey = env('SUPABASE_SERVICE_ROLE_KEY');
-const databaseUrl = env('SUPABASE_URL');
-const rateSalt = env('RATE_LIMIT_SALT');
-const gstTaxRateId = env('STRIPE_GST_TAX_RATE_ID');
-const keyMatchesMode = new RegExp('^[rs]k_' + (liveMode ? 'live' : 'test') + '_').test(stripeKey);
-const validSite = /^https:\/\/(?:www\.)?plantsofplace\.com$/.test(siteUrl);
-const configured = keyMatchesMode && Boolean(webhookSecret && serviceKey && databaseUrl && rateSalt.length >= 32) && validSite;
-export const config = {
-  enabled: env('COMMERCE_ENABLED') === 'true' && configured && env('TAX_MODE') === 'au_gst_exclusive' && /^txr_[A-Za-z0-9]+$/.test(gstTaxRateId),
-  webhookReady: Boolean(keyMatchesMode && webhookSecret && serviceKey && databaseUrl),
-  liveMode, siteUrl, gstTaxRateId,
-  origins: [siteUrl, 'https://www.plantsofplace.com', 'https://plantsofplace.com'],
-  integrationIdentifier: 'plants-of-place-jygixrma'
-};
+const settings = readRuntimeConfiguration(env);
+const { stripeKey, webhookSecret, serviceKey, databaseUrl, rateSalt } = settings;
+export const config = settings.config;
 
 // A harmless placeholder permits disabled endpoints to respond without secrets.
 // No Stripe call is reachable until configuration checks pass.

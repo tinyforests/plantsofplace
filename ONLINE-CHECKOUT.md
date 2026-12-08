@@ -67,10 +67,25 @@ and fulfilment fields. Identical checkout retries returned the same session;
 invalid prices, excessive quantities and posted 14cm pots were rejected.
 
 The server now uses separate restricted live credentials, the live GST rate
-and live signed webhook. A live checkout was created successfully without
-submitting payment. The sandbox webhook is disabled after verification; future
+and live signed webhook. The published catalogue's payment button was verified
+through live Stripe Checkout: a 14cm pot showed AUD20 plus AUD2 GST, with
+collection only. Returning without paying displayed the cancelled notice.
+The two unpaid live smoke-test sessions expire naturally; neither charged a
+card or appears in Counter's paid queue. Signed payment processing was tested
+in the sandbox; no live payment was submitted. The sandbox webhook is disabled
+after verification; future
 sandbox work should use a separate backend rather than switching production
 back to test mode. No real customer payment or test email was sent.
+
+The catalogue versions its local JS/CSS URLs by content hash because Pages can
+cache files for ten minutes. Update those hashes when their contents change;
+the optional return notice tolerates an older cached HTML document.
+
+FMEG's existing email web app was updated to immutable version 9 after the
+catalogue passed its browser checkout check. Repository PR 13 is merged at
+`40e79273c574fdb0da12ac9c7e9a9cec2428f339`. The sender keeps its existing URL,
+execution identity and access settings. Future plant-list emails include the
+exact-name purchase links; already-delivered messages are unchanged.
 
 Stripe dashboard-created manual rates have `tax_type=null`, which Stripe's API
 explicitly permits. The validator accepts null or `gst` while still requiring
@@ -106,12 +121,11 @@ Configure and verify a separate Stripe sandbox before enabling live payments.
    `COMMERCE_ENABLED=true`, then set the public endpoint in `commerce-config.js`
    to `https://etusezzqkjvbyackadag.supabase.co/functions/v1/plant-commerce`.
    Publish the catalogue and Counter; check exact email links on the live site.
-7. Release the FMEG Apps Script email template last. Its deployment access was
-   reverified on 9 December 2026: the existing web app is version 8, and fresh
-   pulls of HEAD and version 8 match the original repository baseline
-   `2a47c9a7c8218b6a99910695172511d42d4ad33e` byte for byte. PR 13 at `663f4ab`
-   contains the canonical `.com` purchase links. Preserve the current web-app
-   execution and access settings when updating the existing deployment.
+7. Release the FMEG Apps Script email template last. Check remote HEAD against
+   the currently deployed immutable version before pushing reviewed source.
+   Verify the new immutable version's source and manifest, then check the
+   existing web-app health endpoint. Preserve its deployment URL, execution
+   identity and access settings; version 8 is the pre-purchase-link rollback.
    GitHub Pages alone does not update the sender. Send a real test email only
    to an explicitly authorised recipient.
 

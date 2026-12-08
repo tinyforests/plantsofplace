@@ -51,9 +51,18 @@ export function checkoutParameters(order, siteUrl, integrationIdentifier) {
   return params;
 }
 export function validateGstTaxRate(rate, expectedId, liveMode) {
-  if (!rate || rate.id !== expectedId || rate.object !== 'tax_rate' || rate.active !== true ||
-      rate.country !== 'AU' || rate.tax_type !== 'gst' || rate.percentage !== 10 || rate.inclusive !== false ||
-      rate.display_name !== 'GST' || rate.livemode !== liveMode) throw new Error('Invalid GST tax rate');
+  const checks = { identity: rate?.id === expectedId && rate?.object === 'tax_rate', active: rate?.active === true,
+    country: rate?.country === 'AU', type: rate?.tax_type === 'gst', percentage: rate?.percentage === 10,
+    exclusive: rate?.inclusive === false, display: rate?.display_name === 'GST', mode: rate?.livemode === liveMode };
+  for (const [check, valid] of Object.entries(checks)) {
+    if (!valid) throw Object.assign(new Error('Invalid GST tax rate'), { code: 'invalid_gst_' + check });
+  }
+}
+export function safeDiagnostic(error, phase) {
+  const token = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9_]{0,63}$/.test(value) &&
+    !/^(?:sk_|rk_|whsec_)/.test(value) ? value : undefined;
+  return { phase, type: token(error?.type || error?.name), code: token(error?.code),
+    status: Number.isInteger(error?.statusCode) && error.statusCode >= 100 && error.statusCode <= 599 ? error.statusCode : undefined };
 }
 export function validateSession(session, order, liveMode) {
   if (!session || session.mode !== 'payment' || session.currency !== 'aud' || session.livemode !== liveMode || order.stripe_livemode !== liveMode ||
@@ -85,6 +94,7 @@ async function requestBody(request, max = 8192) {
 }
 export function createCommerceHandler({ offers, db, stripe, config, hashClient }) {
   return async request => {
+    let phase = 'validate_request';
     const origin = request.headers.get('origin');
     const cors = origin && config.origins.includes(origin)
       ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type', Vary: 'Origin' } : {};
@@ -106,27 +116,34 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
       let body;
       try { body = JSON.parse(await requestBody(request)); } catch (error) { if (error instanceof PublicError) throw error; throw new PublicError('invalid_json'); }
       const purchase = validatePurchase(body, offers);
-      validateGstTaxRate(await stripe.retrieveTaxRate(config.gstTaxRateId), config.gstTaxRateId, config.liveMode);
+      phase = 'retrieve_tax_rate';
+      const rate = await stripe.retrieveTaxRate(config.gstTaxRateId);
+      phase = 'validate_tax_rate';
+      validateGstTaxRate(rate, config.gstTaxRateId, config.liveMode);
+      phase = 'begin_order';
       const order = await db.beginOrder(purchase, await hashClient(request), config.liveMode, config.gstTaxRateId);
       if (order.status !== 'pending') throw new PublicError('checkout_already_finished', 409);
       // A request ID creates at most one Checkout Session. Retrying after a
       // network failure reuses both the immutable DB order and Stripe key.
       let session;
-      if (order.stripe_session_id) session = await stripe.retrieveSession(order.stripe_session_id);
+      if (order.stripe_session_id) { phase = 'retrieve_session'; session = await stripe.retrieveSession(order.stripe_session_id); }
       else {
         // Stripe may prune idempotency keys after 24h. Never reuse an old request
         // for a new charge if the first response was lost before attachment.
         if (Date.now() - Date.parse(order.created_at) > 23 * 60 * 60 * 1000) throw new PublicError('checkout_expired', 409);
+        phase = 'create_session';
         session = await stripe.createSession(checkoutParameters(order, config.siteUrl, config.integrationIdentifier), 'pop-preorder-' + order.id);
       }
+      phase = 'validate_session';
       validateSession(session, order, config.liveMode);
       if (session.status !== 'open' || !allowedCheckoutUrl(session.url)) throw new PublicError('checkout_expired', 409);
+      phase = 'attach_session';
       await db.attachSession(order.id, session.id);
       return json({ url: session.url }, 200, cors);
     } catch (error) {
       if (error instanceof PublicError) return json({ error: error.code }, error.status, cors);
       // Never return raw Stripe/DB responses or secrets to public callers.
-      console.error('Plant checkout failed');
+      console.error('Plant checkout failed', JSON.stringify(safeDiagnostic(error, phase)));
       return json({ error: 'checkout_unavailable' }, 503, cors);
     }
   };

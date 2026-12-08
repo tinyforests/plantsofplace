@@ -32,7 +32,7 @@ async function api(path: string, body?: Record<string, unknown>) {
     const error = await response.json().catch(() => ({}));
     if (error.message === 'rate_limited') throw new PublicError('too_many_requests', 429);
     if (error.message === 'request_id_conflict') throw new PublicError('request_id_conflict', 409);
-    throw new Error('Database operation failed');
+    throw Object.assign(new Error('Database operation failed'), { type: 'DatabaseError', code: error.code, statusCode: response.status });
   }
   const text = await response.text();
   return text ? JSON.parse(text) : null;

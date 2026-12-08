@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { createCommerceHandler, createWebhookHandler, validatePurchase, validateGstTaxRate, checkoutParameters, sessionOutcome } from '../functions/_shared/commerce.js';
+import { createCommerceHandler, createWebhookHandler, validatePurchase, validateGstTaxRate, checkoutParameters, sessionOutcome, safeDiagnostic } from '../functions/_shared/commerce.js';
 const { PurchaseController, orderTotalCents } = createRequire(import.meta.url)('../../purchase.js');
 const offers = JSON.parse(fs.readFileSync(new URL('../functions/_shared/offers.json', import.meta.url)));
 const catalogue = JSON.parse(fs.readFileSync(new URL('../../data/email-species.json', import.meta.url))).taxa;
@@ -57,6 +57,15 @@ function fixture() {
 }
 const post = body => new Request('https://example.supabase.co/functions/v1/plant-commerce', { method:'POST', headers:{ origin:config.siteUrl,'content-type':'application/json'}, body:JSON.stringify(body) });
 const purchase = (offer=tube, fulfilment='post') => ({ itemId:offer.itemId, quantity:2, fulfilment, requestId:randomUUID() });
+
+test('checkout diagnostics retain only safe error classification, never raw messages, bodies or credentials', () => {
+  const result=safeDiagnostic({type:'StripePermissionError',code:'permission_denied',statusCode:403,
+    message:'customer@example.invalid rk_live_private',raw:{secret:'whsec_private'},headers:{Authorization:'private'}},'retrieve_tax_rate');
+  assert.deepEqual(result,{phase:'retrieve_tax_rate',type:'StripePermissionError',code:'permission_denied',status:403});
+  assert.equal(safeDiagnostic({type:'rk_live_private',code:'customer@example.invalid',statusCode:999},'begin_order').code,undefined);
+  assert.equal(safeDiagnostic({type:'rk_live_private'},'begin_order').type,undefined);
+  assert.equal(safeDiagnostic({code:'23514'},'begin_order').code,'23514');
+});
 
 test('trusted catalogue has 340 exact taxa and 680 stable priced preorder offers', () => {
   assert.equal(offers.length,680);assert.equal(new Set(offers.map(o=>o.itemId)).size,680);

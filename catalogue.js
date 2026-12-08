@@ -1,0 +1,131 @@
+(function (root) {
+  'use strict';
+
+  const CATALOGUE_URL = 'https://plantsofplace.com.au/catalogue.html';
+  // Case and whitespace are presentation differences. Taxonomic qualifiers,
+  // subspecies, varieties and punctuation remain part of the exact match.
+  function nameKey(value) {
+    return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+  function catalogueURL(scientificName) {
+    return CATALOGUE_URL + '?plant=' + encodeURIComponent(scientificName);
+  }
+  function plantParameter(search) {
+    const params = new URLSearchParams(search);
+    const values = params.getAll('plant');
+    if (values.length !== 1) return { name: '', invalid: values.length > 1 };
+    return { name: values[0], invalid: !nameKey(values[0]) };
+  }
+  function findPlant(taxa, scientificName) {
+    const key = nameKey(scientificName);
+    return key ? taxa.find(taxon => nameKey(taxon.scientificName) === key) || null : null;
+  }
+  function filterPlants(taxa, query) {
+    const words = nameKey(query).split(' ').filter(Boolean);
+    if (!words.length) return taxa;
+    return taxa.filter(taxon => {
+      const fields = [
+        taxon.scientificName, ...taxon.commonNames,
+        ...taxon.evcs.map(evc => 'EVC ' + evc.code + ' ' + evc.name)
+      ].map(nameKey);
+      return fields.some(field => words.every(word => field.includes(word)));
+    });
+  }
+  const api = { nameKey, catalogueURL, plantParameter, findPlant, filterPlants };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (!root.document) return;
+
+  const doc = root.document;
+  let taxa = [];
+  let selected = null;
+  const byId = id => doc.getElementById(id);
+  function element(tag, className, value) {
+    const node = doc.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function renderList() {
+    const visible = filterPlants(taxa, byId('plant-search').value);
+    const fragment = doc.createDocumentFragment();
+    visible.forEach(taxon => {
+      const card = element('a', 'plant-card');
+      card.href = 'catalogue.html?plant=' + encodeURIComponent(taxon.scientificName);
+      card.dataset.plant = taxon.scientificName;
+      if (selected && nameKey(selected.scientificName) === nameKey(taxon.scientificName)) card.setAttribute('aria-current', 'true');
+      card.append(element('h3', '', taxon.scientificName));
+      if (taxon.commonNames.length) card.append(element('p', 'plant-common', taxon.commonNames.join(' · ')));
+      card.append(element('p', 'plant-meta', taxon.layers.join(' · ') + '\n' + taxon.evcs.length + (taxon.evcs.length === 1 ? ' plant community' : ' plant communities')));
+      fragment.append(card);
+    });
+    byId('plant-list').replaceChildren(fragment);
+    byId('plant-list').hidden = visible.length === 0;
+    byId('no-results').hidden = visible.length !== 0;
+    byId('catalogue-count').textContent = visible.length === taxa.length ? taxa.length + ' plants' : visible.length + ' of ' + taxa.length + ' plants';
+    byId('clear-search').hidden = !byId('plant-search').value;
+  }
+
+  function selectFromURL(focus) {
+    const route = plantParameter(root.location.search);
+    selected = route.invalid ? null : findPlant(taxa, route.name);
+    byId('selected-plant').hidden = !selected;
+    byId('plant-not-found').hidden = !!selected || (!route.name && !route.invalid);
+    if (selected) {
+      byId('selected-name').textContent = selected.scientificName;
+      byId('selected-common').textContent = selected.commonNames.join(' · ');
+      byId('selected-common').hidden = selected.commonNames.length === 0;
+      byId('selected-layer').textContent = selected.layers.join(' · ');
+      const list = doc.createDocumentFragment();
+      selected.evcs.forEach(evc => {
+        const item = element('li');
+        item.append(element('span', 'evc-code', 'EVC ' + evc.code), element('span', '', evc.name));
+        list.append(item);
+      });
+      byId('selected-evcs').replaceChildren(list);
+      doc.title = selected.scientificName + ' — Plants of Place';
+      if (focus) {
+        byId('selected-plant').scrollIntoView({ behavior: root.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        byId('selected-name').focus({ preventScroll: true });
+      }
+    } else {
+      byId('missing-name').textContent = route.invalid ? 'This plant link is incomplete. Please choose a plant below.' : route.name;
+      doc.title = 'Plant catalogue — Plants of Place';
+    }
+    renderList();
+    // Buyer-flow integration: render a real request/purchase form into
+    // #plant-purchase. Never infer stock or show a success state locally.
+    root.dispatchEvent(new CustomEvent('plantsofplace:selection', {
+      detail: { plant: selected, catalogueURL: selected ? catalogueURL(selected.scientificName) : null }
+    }));
+  }
+
+  byId('search-form').addEventListener('submit', event => event.preventDefault());
+  byId('plant-search').addEventListener('input', renderList);
+  byId('clear-search').addEventListener('click', () => {
+    byId('plant-search').value = '';
+    renderList();
+    byId('plant-search').focus();
+  });
+  byId('plant-list').addEventListener('click', event => {
+    const card = event.target.closest('a[data-plant]');
+    if (!card || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    // Only the botanical name travels in the link. No address or recipient data.
+    root.history.pushState(null, '', 'catalogue.html?plant=' + encodeURIComponent(card.dataset.plant));
+    selectFromURL(true);
+  });
+  root.addEventListener('popstate', () => selectFromURL(false));
+  root.fetch('data/email-species.json', { credentials: 'omit' }).then(response => {
+    if (!response.ok) throw new Error('Catalogue unavailable');
+    return response.json();
+  }).then(data => {
+    if (!Array.isArray(data.taxa) || !data.taxa.length) throw new Error('Empty catalogue');
+    taxa = data.taxa;
+    byId('plant-search').disabled = false;
+    selectFromURL(false);
+  }).catch(() => {
+    byId('catalogue-error').hidden = false;
+    byId('catalogue-count').textContent = 'Catalogue unavailable';
+  });
+})(typeof window === 'undefined' ? globalThis : window);

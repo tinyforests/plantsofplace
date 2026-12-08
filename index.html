@@ -64,6 +64,9 @@
   .brand{display:flex;align-items:baseline;gap:11px;text-decoration:none}
   .brand .mark{font-family:'Abril Fatface',serif;font-size:1.32rem;letter-spacing:-.01em}
   .brand .sub{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--growth)}
+  .catalogue-link{margin-left:auto;margin-right:20px;font-family:'IBM Plex Mono',monospace;font-size:.875rem;text-underline-offset:5px;color:var(--soil)}
+  nav.on-dark .catalogue-link{color:var(--paper)}
+  @media(max-width:640px){nav{flex-wrap:wrap;gap:14px}.catalogue-link{margin-left:0;margin-right:0}.patch-btn{margin-left:auto}}
   nav.on-dark .brand{color:var(--paper)}
   nav.on-dark .brand .sub{color:var(--leaf)}
   .patch-btn{
@@ -317,6 +320,7 @@
     <span class="mark">Plants of Place</span>
     <span class="sub">Gardener &amp; Son</span>
   </a>
+  <a class="catalogue-link" href="catalogue.html">Plant catalogue</a>
   <button class="patch-btn" onclick="openDrawer()">
     Your Patch <span class="patch-count" id="navCount">0</span>
   </button>

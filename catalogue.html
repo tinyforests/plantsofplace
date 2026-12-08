@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant catalogue — Plants of Place</title>
+  <meta name="description" content="Explore the indigenous plants in your Find My Ecological Garden list. Find each plant, its common names and the ecological communities it belongs to.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="catalogue.css">
+  <script src="catalogue.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogue">Skip to plant catalogue</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Plants of Place home"><span>Plants of Place</span><small>Gardener &amp; Son</small></a>
+    <a class="nav-link" href="#catalogue">Plant catalogue</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-inner">
+        <p class="eyebrow">Plants for your ecological garden</p>
+        <h1 id="page-title">A place to <em>begin.</em></h1>
+        <p class="intro-copy">Find the plants from your list. Get to know the community they belong to, then begin with a few that suit your garden.</p>
+      </div>
+      <svg class="rings" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle cx="200" cy="200" r="65"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="155"/><circle cx="200" cy="200" r="199"/></svg>
+    </section>
+
+    <section id="selected-plant" class="selected-section" aria-labelledby="selected-name" hidden>
+      <div class="selected-inner">
+        <div class="plant-heading">
+          <p class="eyebrow">From your plant list</p>
+          <h2 id="selected-name" tabindex="-1"></h2>
+          <p id="selected-common" class="common-name"></p>
+          <p id="selected-layer" class="plant-layer"></p>
+        </div>
+        <div class="plant-detail">
+          <div id="plant-purchase" class="availability" aria-live="polite">
+            <h3>Availability to be confirmed</h3>
+            <p>Plant sizes, prices and collection availability are still to be confirmed.</p>
+          </div>
+          <div class="communities">
+            <h3>In these plant communities</h3>
+            <p class="detail-note">Listed in the Find My Ecological Garden palettes for:</p>
+            <ul id="selected-evcs"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plant-not-found" class="not-found content-width" role="status" hidden>
+      <h2>We couldn’t find that exact plant.</h2>
+      <p id="missing-name"></p>
+      <p>Search the catalogue below using the botanical or common name from your email.</p>
+    </section>
+
+    <section id="catalogue" class="catalogue content-width" aria-labelledby="catalogue-title">
+      <div class="catalogue-heading">
+        <div><p class="eyebrow">The plant catalogue</p><h2 id="catalogue-title">Find your plants.</h2></div>
+        <p id="catalogue-count" class="count" aria-live="polite">Loading plants…</p>
+      </div>
+      <form id="search-form" role="search" class="search-form">
+        <label for="plant-search">Search by botanical name, common name or plant community</label>
+        <div class="search-row"><input id="plant-search" name="search" type="search" placeholder="Try Kangaroo Grass or Themeda" autocomplete="off" disabled><button type="button" id="clear-search" hidden>Clear</button></div>
+      </form>
+      <div id="catalogue-error" class="load-error" role="alert" hidden><h3>The plant catalogue couldn’t load.</h3><p>Please refresh this page to try again.</p></div>
+      <p id="no-results" class="no-results" hidden>No plants match this search. Try a shorter botanical or common name.</p>
+      <div id="plant-list" class="plant-list"></div>
+      <noscript><p class="load-error">Please enable JavaScript to browse the plant catalogue.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="content-width footer-inner"><div><a class="footer-brand" href="./">Plants of Place</a><p>An ecological studio project by Gardener &amp; Son</p></div><p>Indigenous plants of place.<br>From community to garden.</p></div>
+  </footer>
+</body>
+</html>

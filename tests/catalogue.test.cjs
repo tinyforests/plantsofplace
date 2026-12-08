@@ -1,0 +1,44 @@
+'use strict';
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { taxa } = require('../data/email-species.json');
+const { nameKey, catalogueURL, plantParameter, findPlant, filterPlants } = require('../catalogue.js');
+
+test('every production taxon has an exact unique route that round-trips', () => {
+  assert.equal(taxa.length, 340);
+  assert.equal(new Set(taxa.map(taxon => nameKey(taxon.scientificName))).size, taxa.length);
+  taxa.forEach(taxon => {
+    const url = new URL(catalogueURL(taxon.scientificName));
+    assert.equal(url.origin, 'https://plantsofplace.com.au');
+    assert.equal(url.pathname, '/catalogue.html');
+    assert.deepEqual([...url.searchParams.keys()], ['plant']);
+    assert.equal(findPlant(taxa, plantParameter(url.search).name), taxon);
+    assert.ok(taxon.evcs.length);
+  });
+});
+
+test('taxonomic qualifiers are retained and never mapped to a broader species', () => {
+  const generic = findPlant(taxa, 'Eucalyptus radiata');
+  const subspecies = findPlant(taxa, 'Eucalyptus radiata ssp. radiata');
+  const aggregate = findPlant(taxa, 'Eucalyptus radiata s.l.');
+  assert.ok(generic && subspecies && aggregate);
+  assert.notEqual(generic, subspecies);
+  assert.notEqual(subspecies, aggregate);
+  assert.equal(findPlant(taxa, 'Eucalyptus radiata unknown'), null);
+  assert.equal(findPlant(taxa, '  EUCALYPTUS   RADIATA '), generic);
+});
+
+test('unrecognized and ambiguous routes never select an unrelated plant', () => {
+  assert.deepEqual(plantParameter('?plant=Acacia&plant=Eucalyptus'), { name: '', invalid: true });
+  assert.deepEqual(plantParameter('?plant='), { name: '', invalid: true });
+  assert.equal(findPlant(taxa, '<img src=x onerror=alert(1)>'), null);
+  assert.equal(findPlant(taxa, 'Dianella admixta'), null);
+});
+
+test('common names, botanical names and EVCs can be searched', () => {
+  assert.deepEqual(filterPlants(taxa, 'Kangaroo Grass').map(taxon => taxon.scientificName), ['Themeda triandra']);
+  assert.ok(filterPlants(taxa, 'EVC 55').some(taxon => taxon.evcs.some(evc => evc.code === '55')));
+  assert.ok(filterPlants(taxa, 'Plains Grassy Woodland').length);
+  assert.equal(filterPlants(taxa, '').length, 340);
+  assert.equal(filterPlants(taxa, 'zzzz-no-such-plant').length, 0);
+});

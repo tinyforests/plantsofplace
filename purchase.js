@@ -123,9 +123,12 @@
   const doc = root.document, id = value => doc.getElementById(value);
   function renderReturnNotice() {
     // A return URL is only a navigation hint; it never verifies payment.
+    // Older cached HTML may not yet have this optional acknowledgement.
+    const notice = id('checkout-return');
+    if (!notice) return;
     const message = checkoutReturnMessage(root.location.search);
-    id('checkout-return').textContent = message;
-    id('checkout-return').hidden = !message;
+    notice.textContent = message;
+    notice.hidden = !message;
   }
   function render(state) {
     const offer = state.offers.find(item => item.size === state.size);

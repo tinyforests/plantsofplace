@@ -11,11 +11,12 @@ const offers = require('../supabase/functions/_shared/offers.json');
 const html = fs.readFileSync(path.join(__dirname, '../catalogue.html'), 'utf8');
 const source = fs.readFileSync(path.join(__dirname, '../purchase.js'), 'utf8');
 
-function page(search) {
+function page(search, { legacyHTML = false } = {}) {
   const nodes = new Map(), events = new Map(), calls = [], redirects = [];
   let idsCreated = 0;
   const element = value => ({ value, textContent: '', hidden: false, disabled: false, listeners: {}, addEventListener(type, listener) { this.listeners[type] = listener; } });
   for (const match of html.matchAll(/\bid="([^"]+)"/g)) nodes.set(match[1], element(''));
+  if (legacyHTML) nodes.delete('checkout-return');
   const sizes = ['tubestock', '14cm'].map(element);
   const postOption = element('post');
   nodes.get('plant-fulfilment').querySelector = () => postOption;
@@ -85,4 +86,12 @@ test('normal and ambiguous URLs have no return banner, including after choosing 
   assert.equal(p.nodes.get('checkout-return').textContent, '');
   assert.equal(new URL(p.calls[0].url).searchParams.get('plant'), 'Bulbine bulbosa');
   assert.equal(checkoutReturnMessage('?payment_status=paid'), '');
+});
+
+test('cached HTML without the optional return notice still enables the preorder form', async () => {
+  const p = page('?plant=Themeda%20triandra&checkout=returned', { legacyHTML: true });
+  await p.selectFromURL();
+  assert.equal(p.nodes.get('purchase-button').disabled, false);
+  assert.equal(p.calls.length, 1);
+  assert.equal(p.idsCreated(), 0);
 });

@@ -51,8 +51,11 @@ export function checkoutParameters(order, siteUrl, integrationIdentifier) {
   return params;
 }
 export function validateGstTaxRate(rate, expectedId, liveMode) {
+  // Stripe's manual Dashboard rates can have tax_type:null. The API documents
+  // this field as nullable; GST identity still requires AU, display GST and 10%.
+  // https://docs.stripe.com/api/tax_rates/object
   const checks = { identity: rate?.id === expectedId && rate?.object === 'tax_rate', active: rate?.active === true,
-    country: rate?.country === 'AU', type: rate?.tax_type === 'gst', percentage: rate?.percentage === 10,
+    country: rate?.country === 'AU', type: rate?.tax_type === 'gst' || rate?.tax_type === null, percentage: rate?.percentage === 10,
     exclusive: rate?.inclusive === false, display: rate?.display_name === 'GST', mode: rate?.livemode === liveMode };
   for (const [check, valid] of Object.entries(checks)) {
     if (!valid) throw Object.assign(new Error('Invalid GST tax rate'), { code: 'invalid_gst_' + check });

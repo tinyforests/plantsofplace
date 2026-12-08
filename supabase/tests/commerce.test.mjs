@@ -106,6 +106,17 @@ test('GST configuration fails closed for wrong country, mode, percentage, type, 
     assert.equal((await f.handler(post(purchase()))).status,503);assert.equal(f.calls.created,0);assert.equal(f.orders.size,0);
   }
 });
+test('Dashboard manual GST rates may have null type but must retain every explicit GST control', async () => {
+  const dashboardRate = {...gstRate,tax_type:null,rate_type:'percentage',effective_percentage:10};
+  validateGstTaxRate(dashboardRate,config.gstTaxRateId,false);
+  const f=fixture();f.stripe.retrieveTaxRate=async()=>dashboardRate;
+  assert.equal((await f.handler(post({...purchase(),quantity:3}))).status,200);
+  assert.equal([...f.sessions.values()][0].amount_total,3185);
+  for(const changed of [{country:'NZ'},{percentage:0},{percentage:9},{display_name:'Tax'},
+    {livemode:true},{inclusive:true},{active:false},{id:'txr_other'},{tax_type:'sales_tax'},{tax_type:'vat'},{tax_type:undefined}]) {
+    assert.throws(()=>validateGstTaxRate({...dashboardRate,...changed},config.gstTaxRateId,false));
+  }
+});
 test('three posted tubes charge 31.85 including 2.90 GST; shipping GST is rounded once',async()=>{
   const f=fixture();const body={...purchase(),quantity:3};assert.equal((await f.handler(post(body))).status,200);
   const order=[...f.orders.values()][0];assert.equal(order.subtotal_cents,2895);assert.equal(order.tax_cents,290);assert.equal(order.total_cents,3185);

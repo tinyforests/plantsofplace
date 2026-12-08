@@ -23,7 +23,7 @@ Keep `COMMERCE_ENABLED=false` until the migration, secrets, registered webhook a
 - `STRIPE_TEST_API_KEY` and `STRIPE_LIVE_API_KEY`: prefer a restricted key with Checkout Sessions read/write and Tax Rates read. Verify any inline Product/Price permission requirements in a separate sandbox before launch.
 - `STRIPE_LIVE_MODE`: `false` for sandbox, explicitly `true` for production. Key and TaxRate modes must match. Counter's paid queue filters live orders only.
 - `STRIPE_TEST_WEBHOOK_SECRET` and `STRIPE_LIVE_WEBHOOK_SECRET`: signing secrets for this exact endpoint and Stripe environment.
-- `STRIPE_TEST_GST_TAX_RATE_ID` and `STRIPE_LIVE_GST_TAX_RATE_ID`: an existing manual TaxRate configured with `display_name=GST`, `country=AU`, `tax_type=gst`, `percentage=10`, `inclusive=false`, and `active=true`. Provision a separate rate in sandbox and live mode. The backend retrieves and verifies it before creating an order.
+- `STRIPE_TEST_GST_TAX_RATE_ID` and `STRIPE_LIVE_GST_TAX_RATE_ID`: an existing manual TaxRate configured with `display_name=GST`, `country=AU`, `tax_type=gst` (or `null` for a manual Dashboard rate), `percentage=10`, `inclusive=false`, and `active=true`. Provision a separate rate in sandbox and live mode. The backend retrieves and verifies it before creating an order.
 - `TAX_MODE=au_gst_exclusive`.
 - `RATE_LIMIT_SALT`: a random secret of at least 32 characters.
 - `SITE_URL=https://plantsofplace.com` (the `www` hostname is also permitted).

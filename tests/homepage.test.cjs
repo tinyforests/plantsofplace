@@ -19,7 +19,7 @@ test('homepage palette cards link exact botanical names into the catalogue witho
   assert.equal(rows.length, 22);
   rows.forEach(row => {
     const url = row.html.match(/href="(catalogue\.html\?plant=[^"]+)"/)[1];
-    assert.equal(new URL(url, 'https://plantsofplace.com.au/').searchParams.get('plant'), row.bot);
+    assert.equal(new URL(url, 'https://plantsofplace.com/').searchParams.get('plant'), row.bot);
     assert.equal(row.html.includes('$'), false);
     assert.equal(row.priceFields, false);
     assert.match(row.html, /Add .* to plant list/);

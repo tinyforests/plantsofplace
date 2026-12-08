@@ -2,8 +2,15 @@
 
 The catalogue contains all 340 production plant/taxon names from FMEG, with two
 preorder formats per name. Exact botanical qualifiers are preserved. An email
-link opens `catalogue.html?plant=<encoded scientificName>`; unknown names show a
+link opens `https://plantsofplace.com/catalogue.html?plant=<encoded scientificName>`; unknown names show a
 no-match state and cannot silently purchase a different species.
+
+The existing GitHub Pages domain is `plantsofplace.com`, published from `main`
+at the repository root. Keep the `CNAME` unchanged. The `.com.au` homepage
+currently forwards to `.com`, but its forwarding does not preserve catalogue
+paths or query parameters. Email links, `SITE_URL`, Stripe return URLs and
+browser origins therefore use the canonical `.com` site. This release does not
+change DNS or depend on the `.com.au` forwarder.
 
 ## Confirmed prices and fulfilment
 
@@ -51,12 +58,13 @@ Edge Functions. Generated offers are reproducible with
 
 ## Coordinated release
 
-No live charges, database migrations or deployment have been made during code
-preparation. Configure and verify a separate Stripe sandbox first.
+Keep commerce disabled until the following deployment checks pass. Configure
+and verify a separate Stripe sandbox before enabling live payments.
 
 1. Apply the reviewed additive Counter identity migration and online preorder
    migration to the intended Counter project `etusezzqkjvbyackadag`.
 2. Configure server secrets using `supabase/.env.example` as a name-only guide.
+   Use `SITE_URL=https://plantsofplace.com` for the existing Pages host.
    A restricted Stripe key needs Checkout Sessions read/write and Tax Rates
    read. Verify permissions for inline prices/products in the sandbox. Never
    commit real credentials or paste them into chat.

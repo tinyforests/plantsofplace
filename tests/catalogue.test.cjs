@@ -9,7 +9,7 @@ test('every production taxon has an exact unique route that round-trips', () => 
   assert.equal(new Set(taxa.map(taxon => nameKey(taxon.scientificName))).size, taxa.length);
   taxa.forEach(taxon => {
     const url = new URL(catalogueURL(taxon.scientificName));
-    assert.equal(url.origin, 'https://plantsofplace.com.au');
+    assert.equal(url.origin, 'https://plantsofplace.com');
     assert.equal(url.pathname, '/catalogue.html');
     assert.deepEqual([...url.searchParams.keys()], ['plant']);
     assert.equal(findPlant(taxa, plantParameter(url.search).name), taxon);

@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  const CATALOGUE_URL = 'https://plantsofplace.com.au/catalogue.html';
+  const CATALOGUE_URL = 'https://plantsofplace.com/catalogue.html';
   // Case and whitespace are presentation differences. Taxonomic qualifiers,
   // subspecies, varieties and punctuation remain part of the exact match.
   function nameKey(value) {

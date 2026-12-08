@@ -78,8 +78,10 @@ and verify a separate Stripe sandbox before enabling live payments.
    read. Verify permissions for inline prices/products in the sandbox. Never
    commit real credentials or paste them into chat.
 3. Provision an active TaxRate separately for sandbox and live: `country=AU`,
-   `display_name=GST`, `tax_type=gst`, `percentage=10`, `inclusive=false`. Set its
-   ID in `STRIPE_GST_TAX_RATE_ID`; set `TAX_MODE=au_gst_exclusive`.
+   `display_name=GST`, `tax_type=gst` (or `null` for a manual Dashboard rate),
+   `percentage=10`, `inclusive=false`. Other explicit tax types are rejected.
+   Set its ID in `STRIPE_TEST_GST_TAX_RATE_ID` or `STRIPE_LIVE_GST_TAX_RATE_ID`
+   for the matching environment; set `TAX_MODE=au_gst_exclusive`.
 4. Deploy `plant-commerce` and `plant-checkout-webhook` with JWT verification
    disabled as specified in `supabase/config.toml`. Checkout validates public
    requests; the webhook authenticates Stripe signatures. Leave commerce off

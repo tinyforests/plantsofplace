@@ -1,0 +1,171 @@
+// Pure handlers with injected Stripe/DB adapters, also exercised under Node.
+export const APPLICATION = 'plants-of-place';
+export const POSTAGE_CENTS = 1865;
+export const POSTAGE_BASE_CENTS = 1695;
+export const POSTAGE_TAX_CENTS = 170;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export class PublicError extends Error {
+  constructor(code, status = 400) { super(code); this.code = code; this.status = status; }
+}
+const json = (body, status = 200, headers = {}) => new Response(JSON.stringify(body), {
+  status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...headers }
+});
+export function validatePurchase(body, offers) {
+  if (!body || typeof body !== 'object' || Array.isArray(body) ||
+      Object.keys(body).some(k => !['itemId', 'quantity', 'fulfilment', 'requestId'].includes(k))) throw new PublicError('invalid_request');
+  if (typeof body.requestId !== 'string' || !UUID.test(body.requestId) ||
+      !Number.isInteger(body.quantity) || body.quantity < 1 || body.quantity > 100) throw new PublicError('invalid_request');
+  const offer = offers.find(o => o.itemId === body.itemId);
+  if (!offer || !offer.preorder || !offer.fulfilment.includes(body.fulfilment)) throw new PublicError('offer_unavailable', 409);
+  const base = offer.size === 'tubestock' ? 400 : offer.size === '14cm' ? 2000 : -1;
+  if (offer.basePriceCents !== base || offer.taxCents !== base / 10 || offer.priceCents !== base + base / 10) throw new Error('Invalid trusted offer');
+  return { offer, quantity: body.quantity, fulfilment: body.fulfilment, requestId: body.requestId.toLowerCase() };
+}
+export function checkoutParameters(order, siteUrl, integrationIdentifier) {
+  const target = siteUrl + '/catalogue.html?plant=' + encodeURIComponent(order.scientific_name);
+  const params = {
+    mode: 'payment', ui_mode: 'hosted_page', origin_context: 'web', currency: 'aud',
+    adaptive_pricing: { enabled: false },
+    integration_identifier: integrationIdentifier,
+    client_reference_id: order.id,
+    metadata: { application: APPLICATION, order_id: order.id, item_id: order.item_id },
+    line_items: [{ quantity: order.quantity, tax_rates: [order.stripe_tax_rate_id], price_data: {
+      currency: 'aud', unit_amount: order.unit_price_cents, tax_behavior: 'exclusive',
+      product_data: { name: order.scientific_name + ' — ' + (order.plant_size === '14cm' ? '14 cm pot' : 'Tubestock') + ' (preorder)' }
+    } }],
+    phone_number_collection: { enabled: true },
+    success_url: target + '&checkout=returned', cancel_url: target + '&checkout=cancelled',
+    custom_text: { submit: { message: order.fulfilment === 'pickup'
+      ? 'Preorder for collection at Gardener & Son, Auburn. We will contact you to arrange collection.'
+      : 'Tubestock preorder with postage. We will contact you about fulfilment.' } }
+  };
+  if (order.fulfilment === 'post') {
+    params.shipping_address_collection = { allowed_countries: ['AU'] };
+    // A taxed postage line keeps GST explicit with manual Checkout tax rates.
+    // Shipping options are deliberately omitted: the postage is already here.
+    params.line_items.push({ quantity: 1, tax_rates: [order.stripe_tax_rate_id], price_data: {
+      currency: 'aud', unit_amount: order.shipping_cents, tax_behavior: 'exclusive',
+      product_data: { name: 'Tubestock postage' }
+    } });
+  }
+  return params;
+}
+export function validateGstTaxRate(rate, expectedId, liveMode) {
+  if (!rate || rate.id !== expectedId || rate.object !== 'tax_rate' || rate.active !== true ||
+      rate.country !== 'AU' || rate.tax_type !== 'gst' || rate.percentage !== 10 || rate.inclusive !== false ||
+      rate.display_name !== 'GST' || rate.livemode !== liveMode) throw new Error('Invalid GST tax rate');
+}
+export function validateSession(session, order, liveMode) {
+  if (!session || session.mode !== 'payment' || session.currency !== 'aud' || session.livemode !== liveMode || order.stripe_livemode !== liveMode ||
+      session.client_reference_id !== order.id || session.metadata?.application !== APPLICATION ||
+      session.metadata?.order_id !== order.id || session.metadata?.item_id !== order.item_id ||
+      session.amount_subtotal !== order.subtotal_cents || session.total_details?.amount_tax !== order.tax_cents ||
+      session.total_details?.amount_discount !== 0 || session.total_details?.amount_shipping !== 0 ||
+      session.amount_total !== order.total_cents ||
+      (order.stripe_session_id && order.stripe_session_id !== session.id)) throw new Error('Session/order mismatch');
+}
+export function sessionOutcome(session, eventType) {
+  if (session.payment_status === 'paid') return 'paid';
+  if (session.status === 'expired') return 'expired';
+  if (eventType === 'checkout.session.async_payment_failed') return 'failed';
+  return 'pending';
+}
+function allowedCheckoutUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' && u.hostname === 'checkout.stripe.com' && !u.port && !u.username && !u.password &&
+      /^\/c\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(u.pathname);
+  } catch { return false; }
+}
+async function requestBody(request, max = 8192) {
+  if (Number(request.headers.get('content-length')) > max) throw new PublicError('request_too_large', 413);
+  const text = await request.text();
+  if (text.length > max) throw new PublicError('request_too_large', 413);
+  return text;
+}
+export function createCommerceHandler({ offers, db, stripe, config, hashClient }) {
+  return async request => {
+    const origin = request.headers.get('origin');
+    const cors = origin && config.origins.includes(origin)
+      ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type', Vary: 'Origin' } : {};
+    try {
+      if (origin && !config.origins.includes(origin)) throw new PublicError('origin_not_allowed', 403);
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+      if (!['GET', 'POST'].includes(request.method)) throw new PublicError('method_not_allowed', 405);
+      if (!config.enabled) {
+        if (request.method === 'GET') return json({ enabled: false, offers: [], postageCents: null }, 200, cors);
+        throw new PublicError('checkout_unavailable', 503);
+      }
+      if (request.method === 'GET') {
+        const plant = new URL(request.url).searchParams.get('plant');
+        if (!plant || plant.length > 120) throw new PublicError('invalid_plant');
+        return json({ enabled: true, offers: offers.filter(o => o.scientificName === plant), postageCents: POSTAGE_CENTS,
+          postageBaseCents: POSTAGE_BASE_CENTS, postageTaxCents: POSTAGE_TAX_CENTS }, 200, cors);
+      }
+      if (!(request.headers.get('content-type') || '').startsWith('application/json')) throw new PublicError('invalid_content_type', 415);
+      let body;
+      try { body = JSON.parse(await requestBody(request)); } catch (error) { if (error instanceof PublicError) throw error; throw new PublicError('invalid_json'); }
+      const purchase = validatePurchase(body, offers);
+      validateGstTaxRate(await stripe.retrieveTaxRate(config.gstTaxRateId), config.gstTaxRateId, config.liveMode);
+      const order = await db.beginOrder(purchase, await hashClient(request), config.liveMode, config.gstTaxRateId);
+      if (order.status !== 'pending') throw new PublicError('checkout_already_finished', 409);
+      // A request ID creates at most one Checkout Session. Retrying after a
+      // network failure reuses both the immutable DB order and Stripe key.
+      let session;
+      if (order.stripe_session_id) session = await stripe.retrieveSession(order.stripe_session_id);
+      else {
+        // Stripe may prune idempotency keys after 24h. Never reuse an old request
+        // for a new charge if the first response was lost before attachment.
+        if (Date.now() - Date.parse(order.created_at) > 23 * 60 * 60 * 1000) throw new PublicError('checkout_expired', 409);
+        session = await stripe.createSession(checkoutParameters(order, config.siteUrl, config.integrationIdentifier), 'pop-preorder-' + order.id);
+      }
+      validateSession(session, order, config.liveMode);
+      if (session.status !== 'open' || !allowedCheckoutUrl(session.url)) throw new PublicError('checkout_expired', 409);
+      await db.attachSession(order.id, session.id);
+      return json({ url: session.url }, 200, cors);
+    } catch (error) {
+      if (error instanceof PublicError) return json({ error: error.code }, error.status, cors);
+      // Never return raw Stripe/DB responses or secrets to public callers.
+      console.error('Plant checkout failed');
+      return json({ error: 'checkout_unavailable' }, 503, cors);
+    }
+  };
+}
+export function createWebhookHandler({ db, stripe, config }) {
+  return async request => {
+    if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+    if (!config.webhookReady) return json({ error: 'webhook_unavailable' }, 503);
+    let event;
+    try {
+      const signature = request.headers.get('stripe-signature');
+      if (!signature) throw new Error('Missing signature');
+      event = await stripe.verifyEvent(await requestBody(request, 1024 * 1024), signature);
+      if (event.livemode !== config.liveMode) throw new Error('Wrong mode');
+    } catch { return json({ error: 'invalid_signature' }, 400); }
+    if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'checkout.session.expired'].includes(event.type)) return json({ received: true });
+    const eventSession = event.data?.object;
+    // Ignore other applications sharing the Stripe account.
+    if (eventSession?.metadata?.application !== APPLICATION) return json({ received: true });
+    try {
+      const order = await db.getOrder(eventSession.metadata.order_id);
+      if (!order) throw new Error('Missing order');
+      const session = await stripe.retrieveSession(eventSession.id);
+      validateSession(session, order, config.liveMode);
+      // Retrieve current state rather than trust webhook arrival order.
+      const outcome = sessionOutcome(session, event.type);
+      const customer = session.customer_details || {};
+      const shipping = session.collected_information?.shipping_details || session.shipping_details || null;
+      if (outcome === 'paid' && order.fulfilment === 'post' && (!shipping?.address || shipping.address.country !== 'AU')) throw new Error('Missing postal address');
+      await db.applyEvent({ eventId: event.id, orderId: order.id, sessionId: session.id,
+        paymentIntent: typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id || null,
+        outcome, totalCents: session.amount_total, subtotalCents: session.amount_subtotal, taxCents: session.total_details.amount_tax,
+        currency: session.currency, liveMode: session.livemode,
+        customerName: customer.name || null, customerEmail: customer.email || null, customerPhone: customer.phone || null,
+        shippingDetails: shipping });
+      return json({ received: true });
+    } catch {
+      console.error('Plant preorder webhook requires retry');
+      return json({ error: 'processing_failed' }, 500);
+    }
+  };
+}

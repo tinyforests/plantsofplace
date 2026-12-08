@@ -43,7 +43,7 @@ Deno.test('current Stripe SDK types support the exact hosted manual-GST line ite
   };
   const built = checkoutParameters({ id: 'local-order', item_id: 'local-item', scientific_name: 'Acacia acinacea',
     plant_size: 'tubestock', quantity: 3, unit_price_cents: 400, shipping_cents: 1695,
-    stripe_tax_rate_id: 'txr_fixture', fulfilment: 'post' }, 'https://plantsofplace.com.au', 'plants-of-place-jygixrma');
+    stripe_tax_rate_id: 'txr_fixture', fulfilment: 'post' }, 'https://plantsofplace.com', 'plants-of-place-jygixrma');
   if (JSON.stringify(built.line_items) !== JSON.stringify(typedSession.line_items)) throw new Error('Built tax lines differ from typed contract');
   if (built.ui_mode !== typedSession.ui_mode || built.origin_context !== typedSession.origin_context) throw new Error('Wrong Checkout mode');
 });

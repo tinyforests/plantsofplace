@@ -7,7 +7,7 @@ import { createCommerceHandler, createWebhookHandler, validatePurchase, validate
 const { PurchaseController, orderTotalCents } = createRequire(import.meta.url)('../../purchase.js');
 const offers = JSON.parse(fs.readFileSync(new URL('../functions/_shared/offers.json', import.meta.url)));
 const catalogue = JSON.parse(fs.readFileSync(new URL('../../data/email-species.json', import.meta.url))).taxa;
-const config = { enabled: true, webhookReady: true, liveMode: false, gstTaxRateId:'txr_fixture', siteUrl: 'https://plantsofplace.com.au', origins: ['https://plantsofplace.com.au'], integrationIdentifier: 'plants-of-place-jygixrma' };
+const config = { enabled: true, webhookReady: true, liveMode: false, gstTaxRateId:'txr_fixture', siteUrl: 'https://plantsofplace.com', origins: ['https://plantsofplace.com'], integrationIdentifier: 'plants-of-place-jygixrma' };
 const gstRate={id:config.gstTaxRateId,object:'tax_rate',active:true,country:'AU',tax_type:'gst',percentage:10,inclusive:false,display_name:'GST',livemode:false};
 const tube = offers.find(o => o.size === 'tubestock');
 const pot = offers.find(o => o.size === '14cm');

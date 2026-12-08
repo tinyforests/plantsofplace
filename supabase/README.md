@@ -26,7 +26,7 @@ Keep `COMMERCE_ENABLED=false` until the migration, secrets, registered webhook a
 - `STRIPE_GST_TAX_RATE_ID`: an existing manual TaxRate configured with `display_name=GST`, `country=AU`, `tax_type=gst`, `percentage=10`, `inclusive=false`, and `active=true`. Provision a separate rate in sandbox and live mode. The backend retrieves and verifies it before creating an order.
 - `TAX_MODE=au_gst_exclusive`.
 - `RATE_LIMIT_SALT`: a random secret of at least 32 characters.
-- `SITE_URL=https://plantsofplace.com.au` (the `www` hostname is also permitted).
+- `SITE_URL=https://plantsofplace.com` (the `www` hostname is also permitted).
 - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: provided by Supabase Edge runtime. Never expose the service key to the website.
 
 Provisioning a manual TaxRate does not register the business with the ATO or configure Stripe Tax registrations. This implementation applies the user's confirmed fixed GST treatment to Australian delivery/collection. It does not alter account Tax Settings or activate automatic tax.

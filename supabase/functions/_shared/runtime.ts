@@ -2,7 +2,7 @@ import StripeClient from 'npm:stripe@23.2.0';
 import { PublicError } from './commerce.js';
 
 const env = (key: string) => Deno.env.get(key) || '';
-const siteUrl = (env('SITE_URL') || 'https://plantsofplace.com.au').replace(/\/$/, '');
+const siteUrl = (env('SITE_URL') || 'https://plantsofplace.com').replace(/\/$/, '');
 const liveMode = env('STRIPE_LIVE_MODE') === 'true';
 const stripeKey = env('STRIPE_API_KEY');
 const webhookSecret = env('STRIPE_WEBHOOK_SECRET');
@@ -11,13 +11,13 @@ const databaseUrl = env('SUPABASE_URL');
 const rateSalt = env('RATE_LIMIT_SALT');
 const gstTaxRateId = env('STRIPE_GST_TAX_RATE_ID');
 const keyMatchesMode = new RegExp('^[rs]k_' + (liveMode ? 'live' : 'test') + '_').test(stripeKey);
-const validSite = /^https:\/\/(?:www\.)?plantsofplace\.com\.au$/.test(siteUrl);
+const validSite = /^https:\/\/(?:www\.)?plantsofplace\.com$/.test(siteUrl);
 const configured = keyMatchesMode && Boolean(webhookSecret && serviceKey && databaseUrl && rateSalt.length >= 32) && validSite;
 export const config = {
   enabled: env('COMMERCE_ENABLED') === 'true' && configured && env('TAX_MODE') === 'au_gst_exclusive' && /^txr_[A-Za-z0-9]+$/.test(gstTaxRateId),
   webhookReady: Boolean(keyMatchesMode && webhookSecret && serviceKey && databaseUrl),
   liveMode, siteUrl, gstTaxRateId,
-  origins: [siteUrl, 'https://www.plantsofplace.com.au', 'https://plantsofplace.com.au'],
+  origins: [siteUrl, 'https://www.plantsofplace.com', 'https://plantsofplace.com'],
   integrationIdentifier: 'plants-of-place-jygixrma'
 };
 

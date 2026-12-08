@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { createCommerceHandler, createWebhookHandler, validatePurchase, validateGstTaxRate, checkoutParameters, sessionOutcome } from '../functions/_shared/commerce.js';
+import { createCommerceHandler, createWebhookHandler, validatePurchase, validateGstTaxRate, checkoutParameters, sessionOutcome, safeDiagnostic, checkoutUrlDiagnostic } from '../functions/_shared/commerce.js';
 const { PurchaseController, orderTotalCents } = createRequire(import.meta.url)('../../purchase.js');
 const offers = JSON.parse(fs.readFileSync(new URL('../functions/_shared/offers.json', import.meta.url)));
 const catalogue = JSON.parse(fs.readFileSync(new URL('../../data/email-species.json', import.meta.url))).taxa;
@@ -46,7 +46,7 @@ function fixture() {
       const tax=params.line_items.reduce((sum,line)=>sum+Math.round(line.quantity*line.price_data.unit_amount/10),0);
       const session = { id, mode: 'payment', currency: 'aud', livemode: false, client_reference_id: params.client_reference_id,
         metadata: params.metadata, amount_total: subtotal+tax,amount_subtotal:subtotal,total_details:{amount_tax:tax,amount_discount:0,amount_shipping:0},
-        payment_status: 'unpaid', status: 'open', url: 'https://checkout.stripe.com/c/pay/' + id };
+        payment_status: 'unpaid', status: 'open', url: 'https://checkout.stripe.com/g/pay/' + id };
       sessions.set(id, session); return session;
     },
     async retrieveSession(id) { return sessions.get(id); },
@@ -57,6 +57,20 @@ function fixture() {
 }
 const post = body => new Request('https://example.supabase.co/functions/v1/plant-commerce', { method:'POST', headers:{ origin:config.siteUrl,'content-type':'application/json'}, body:JSON.stringify(body) });
 const purchase = (offer=tube, fulfilment='post') => ({ itemId:offer.itemId, quantity:2, fulfilment, requestId:randomUUID() });
+
+test('checkout diagnostics retain only safe error classification, never raw messages, bodies or credentials', () => {
+  const result=safeDiagnostic({type:'StripePermissionError',code:'permission_denied',statusCode:403,
+    message:'customer@example.invalid rk_live_private',raw:{secret:'whsec_private'},headers:{Authorization:'private'}},'retrieve_tax_rate');
+  assert.deepEqual(result,{phase:'retrieve_tax_rate',type:'StripePermissionError',code:'permission_denied',status:403});
+  assert.equal(safeDiagnostic({type:'rk_live_private',code:'customer@example.invalid',statusCode:999},'begin_order').code,undefined);
+  assert.equal(safeDiagnostic({type:'rk_live_private'},'begin_order').type,undefined);
+  assert.equal(safeDiagnostic({code:'23514'},'begin_order').code,'23514');
+});
+test('redirect diagnostics retain shape only, never session tokens, query values or fragments',()=>{
+  const data=checkoutUrlDiagnostic('https://checkout.stripe.com/pay/cs_test_privateToken?email=private@example.invalid#privateFragment');
+  assert.equal(data.hostname,'checkout.stripe.com');assert.equal(data.pathPrefix,'/pay/');assert.equal(data.pathSegments,2);
+  assert.equal(data.sessionSegmentUnderscores,2);assert.ok(!JSON.stringify(data).includes('private'));
+});
 
 test('trusted catalogue has 340 exact taxa and 680 stable priced preorder offers', () => {
   assert.equal(offers.length,680);assert.equal(new Set(offers.map(o=>o.itemId)).size,680);
@@ -80,7 +94,7 @@ test('GET exact match exposes only preorder offers; disabled configuration fails
 test('server prices postage once and pickup at zero, then reuses the same session on retry', async () => {
   for(const [offer,mode,total] of [[tube,'post',2745],[tube,'pickup',880],[pot,'pickup',4400]]){
     const f=fixture(),body=purchase(offer,mode);const response=await f.handler(post(body));assert.equal(response.status,200);
-    const data=await response.json();assert.match(data.url,/^https:\/\/checkout.stripe.com\/c\/pay\/cs_/);
+    const data=await response.json();assert.match(data.url,/^https:\/\/checkout.stripe.com\/[cg]\/pay\/cs_/);
     assert.deepEqual(Object.keys(data),['url']);const order=[...f.orders.values()][0];assert.equal(order.total_cents,total);
     const parameters=checkoutParameters(order,config.siteUrl,config.integrationIdentifier);
     assert.ok(parameters.line_items[0].price_data.product_data.name.includes('(preorder)'));
@@ -95,6 +109,17 @@ test('GST configuration fails closed for wrong country, mode, percentage, type, 
   for(const changed of [{country:'NZ'},{livemode:true},{percentage:9},{tax_type:'sales_tax'},{display_name:'Tax'},{active:false},{inclusive:true},{id:'txr_other'}]){
     const f=fixture();f.stripe.retrieveTaxRate=async()=>({...gstRate,...changed});
     assert.equal((await f.handler(post(purchase()))).status,503);assert.equal(f.calls.created,0);assert.equal(f.orders.size,0);
+  }
+});
+test('Dashboard manual GST rates may have null type but must retain every explicit GST control', async () => {
+  const dashboardRate = {...gstRate,tax_type:null,rate_type:'percentage',effective_percentage:10};
+  validateGstTaxRate(dashboardRate,config.gstTaxRateId,false);
+  const f=fixture();f.stripe.retrieveTaxRate=async()=>dashboardRate;
+  assert.equal((await f.handler(post({...purchase(),quantity:3}))).status,200);
+  assert.equal([...f.sessions.values()][0].amount_total,3185);
+  for(const changed of [{country:'NZ'},{percentage:0},{percentage:9},{display_name:'Tax'},
+    {livemode:true},{inclusive:true},{active:false},{id:'txr_other'},{tax_type:'sales_tax'},{tax_type:'vat'},{tax_type:undefined}]) {
+    assert.throws(()=>validateGstTaxRate({...dashboardRate,...changed},config.gstTaxRateId,false));
   }
 });
 test('three posted tubes charge 31.85 including 2.90 GST; shipping GST is rounded once',async()=>{
@@ -139,6 +164,13 @@ test('old unmatched request cannot bypass Stripe idempotency retention; foreign 
   const order=[...f.orders.values()][0];order.created_at='2020-01-01T00:00:00Z';assert.equal((await f.handler(post(body))).status,409);assert.equal(f.calls.created,0);
   const g=fixture();const original=g.stripe.createSession;g.stripe.createSession=async(...args)=>({...await original(...args),url:'https://attacker.invalid/'});
   assert.equal((await g.handler(post(purchase()))).status,409);
+});
+test('hosted checkout accepts observed g and legacy c routes, while rejecting arbitrary Stripe paths',async()=>{
+  for(const [prefix,status] of [['c',200],['g',200],['x',409]]) {
+    const f=fixture(),original=f.stripe.createSession;
+    f.stripe.createSession=async(...args)=>{const session=await original(...args);return {...session,url:session.url.replace('/g/pay/','/'+prefix+'/pay/')};};
+    assert.equal((await f.handler(post(purchase()))).status,status);
+  }
 });
 test('webhook verifies signature, ignores foreign app, waits for actual paid status, and deduplicates', async () => {
   const f=fixture();await f.handler(post(purchase()));const order=[...f.orders.values()][0],session=[...f.sessions.values()][0];

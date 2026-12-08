@@ -7,6 +7,13 @@
   const OFFER_ID = /^pop-[0-9a-f]{24}$/;
   const key = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
   const money = cents => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(cents / 100);
+  function checkoutReturnMessage(search) {
+    const values = new URLSearchParams(search).getAll('checkout');
+    if (values.length !== 1) return '';
+    if (values[0] === 'returned') return 'You’re back from secure checkout. If your payment completed, keep your Stripe receipt; we’ll contact you about your preorder.';
+    if (values[0] === 'cancelled') return 'Checkout was closed. You can adjust your selection and try again.';
+    return '';
+  }
   function validEndpoint(value) {
     try {
       const url = new URL(value);
@@ -18,7 +25,7 @@
     try {
       const url = new URL(value);
       return url.protocol === 'https:' && url.hostname === 'checkout.stripe.com' && !url.port && !url.username && !url.password &&
-        /^\/c\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(url.pathname) ? url.href : null;
+        /^\/[cg]\/pay\/cs_(?:test_|live_)?[A-Za-z0-9]+$/.test(url.pathname) ? url.href : null;
     } catch (_) { return null; }
   }
   function validateOffers(data, scientificName) {
@@ -110,10 +117,16 @@
     }
   }
 
-  const api = { PRICES, POSTAGE_CENTS, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController };
+  const api = { PRICES, POSTAGE_CENTS, checkoutReturnMessage, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
   const doc = root.document, id = value => doc.getElementById(value);
+  function renderReturnNotice() {
+    // A return URL is only a navigation hint; it never verifies payment.
+    const message = checkoutReturnMessage(root.location.search);
+    id('checkout-return').textContent = message;
+    id('checkout-return').hidden = !message;
+  }
   function render(state) {
     const offer = state.offers.find(item => item.size === state.size);
     doc.querySelectorAll('input[name="plant-size"]').forEach(input => { input.checked = input.value === state.size; input.disabled = state.busy; });
@@ -146,7 +159,11 @@
     fetcher: root.fetch.bind(root), makeId: () => root.crypto.randomUUID(),
     onChange: render, onRedirect: url => root.location.assign(url)
   });
-  root.addEventListener('plantsofplace:selection', event => controller.selectPlant(event.detail.plant));
+  renderReturnNotice();
+  root.addEventListener('plantsofplace:selection', event => {
+    renderReturnNotice();
+    return controller.selectPlant(event.detail.plant);
+  });
   doc.querySelectorAll('input[name="plant-size"]').forEach(input => input.addEventListener('change', () => controller.choose('size', input.value)));
   id('plant-quantity').addEventListener('input', event => controller.choose('quantity', event.target.value));
   id('plant-fulfilment').addEventListener('change', event => controller.choose('fulfilment', event.target.value));

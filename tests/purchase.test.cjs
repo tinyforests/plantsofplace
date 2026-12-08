@@ -72,6 +72,8 @@ test('offers must match exact taxonomy, approved prices and fulfilment, with pre
 
 test('checkout URL accepts only Stripe-hosted Checkout session paths', () => {
   assert.equal(checkoutURL(stripeURL), stripeURL);
+  const currentStripeURL = 'https://checkout.stripe.com/g/pay/cs_test_a123#fid=example';
+  assert.equal(checkoutURL(currentStripeURL), currentStripeURL);
   for (const value of [
     'javascript:alert(1)', 'http://checkout.stripe.com/c/pay/cs_test_a123',
     'https://checkout.stripe.com.evil.example/c/pay/cs_test_a123',
@@ -80,6 +82,7 @@ test('checkout URL accepts only Stripe-hosted Checkout session paths', () => {
     'https://checkout.stripe.com:444/c/pay/cs_test_a123',
     'https://checkout.stripe.com/redirect?url=https://evil.example',
     'https://payments.example/c/pay/cs_test_a123'
+    , 'https://checkout.stripe.com/x/pay/cs_test_a123'
   ]) assert.equal(checkoutURL(value), null, value);
 });
 

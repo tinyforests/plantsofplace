@@ -199,6 +199,16 @@ test('old unmatched request cannot bypass Stripe idempotency retention; foreign 
   const g=fixture();const original=g.stripe.createSession;g.stripe.createSession=async(...args)=>({...await original(...args),url:'https://attacker.invalid/'});
   assert.equal((await g.handler(post(purchase()))).status,409);
 });
+test('expired orders permit an explicit fresh retry while paid and failed orders retain the finished guard',async()=>{
+  for(const [status,code] of [['expired','checkout_expired'],['paid','checkout_already_finished'],['failed','checkout_already_finished']]) {
+    const f=fixture(),body=purchase();
+    const {order}=await f.db.beginCartOrder(validateCartPurchase(body,offers),'hash',false);
+    order.status=status;
+    const response=await f.handler(post(body));
+    assert.equal(response.status,409);assert.deepEqual(await response.json(),{error:code});
+    assert.equal(f.calls.created,0);assert.equal(f.orders.size,1);
+  }
+});
 test('hosted checkout accepts observed g and legacy c routes, while rejecting arbitrary Stripe paths',async()=>{
   for(const [prefix,status] of [['c',200],['g',200],['x',409]]) {
     const f=fixture(),original=f.stripe.createSession;

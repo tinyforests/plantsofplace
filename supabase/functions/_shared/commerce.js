@@ -175,6 +175,7 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
       const started = await db.beginCartOrder(purchase, await hashClient(request), config.liveMode, config.gstTaxRateId);
       if (![1,2].includes(started.version)) throw new Error('Unknown order version');
       const order = started.order, isCart = started.version === 2;
+      if (order.status === 'expired') throw new PublicError('checkout_expired', 409);
       if (order.status !== 'pending') throw new PublicError('checkout_already_finished', 409);
       // A request ID creates at most one Checkout Session. Retrying after a
       // network failure reuses both the immutable DB order and Stripe key.

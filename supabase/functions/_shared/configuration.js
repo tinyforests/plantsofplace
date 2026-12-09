@@ -1,12 +1,12 @@
 // Injected environment reader keeps secret selection testable without loading
 // real process secrets. The public config never contains secret values.
-export function readRuntimeConfiguration(env) {
-  const mode = env('STRIPE_LIVE_MODE');
+export function readRuntimeConfiguration(env, { testOnly = false } = {}) {
+  const mode = testOnly ? 'false' : env('STRIPE_LIVE_MODE');
   const liveMode = mode === 'true';
   const prefix = liveMode ? 'STRIPE_LIVE_' : 'STRIPE_TEST_';
-  const stripeKey = env(prefix + 'API_KEY') || env('STRIPE_API_KEY');
-  const webhookSecret = env(prefix + 'WEBHOOK_SECRET') || env('STRIPE_WEBHOOK_SECRET');
-  const gstTaxRateId = env(prefix + 'GST_TAX_RATE_ID') || env('STRIPE_GST_TAX_RATE_ID');
+  const stripeKey = env(prefix + 'API_KEY') || (testOnly ? '' : env('STRIPE_API_KEY'));
+  const webhookSecret = env(prefix + 'WEBHOOK_SECRET') || (testOnly ? '' : env('STRIPE_WEBHOOK_SECRET'));
+  const gstTaxRateId = env(prefix + 'GST_TAX_RATE_ID') || (testOnly ? '' : env('STRIPE_GST_TAX_RATE_ID'));
   const siteUrl = (env('SITE_URL') || 'https://plantsofplace.com').replace(/\/$/, '');
   const serviceKey = env('SUPABASE_SERVICE_ROLE_KEY');
   const databaseUrl = env('SUPABASE_URL');
@@ -18,7 +18,7 @@ export function readRuntimeConfiguration(env) {
   return {
     stripeKey, webhookSecret, serviceKey, databaseUrl, rateSalt,
     config: {
-      enabled: env('COMMERCE_ENABLED') === 'true' && configured && env('TAX_MODE') === 'au_gst_exclusive' && /^txr_[A-Za-z0-9]+$/.test(gstTaxRateId),
+      enabled: env(testOnly ? 'COMMERCE_TEST_ENABLED' : 'COMMERCE_ENABLED') === 'true' && configured && env('TAX_MODE') === 'au_gst_exclusive' && /^txr_[A-Za-z0-9]+$/.test(gstTaxRateId),
       // Already-paid checkouts must still be recorded while new checkout is off.
       webhookReady,
       liveMode, siteUrl, gstTaxRateId,

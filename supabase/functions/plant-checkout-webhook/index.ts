@@ -1,3 +1,4 @@
 import { createWebhookHandler } from '../_shared/commerce.js';
-import { db, stripe, config } from '../_shared/runtime.ts';
+import { createRuntime } from '../_shared/runtime.ts';
+const { db, stripe, config } = createRuntime();
 Deno.serve(createWebhookHandler({ db, stripe, config }));

@@ -45,3 +45,12 @@ test('legacy settings remain compatible, while disabling checkout preserves sign
   assert.equal(disabled.config.enabled, false);
   assert.equal(disabled.config.webhookReady, true);
 });
+test('separate test entrypoints cannot select live credentials or inherit production enablement',()=>{
+  const values={...fixture,STRIPE_LIVE_MODE:'true',COMMERCE_ENABLED:'true',COMMERCE_TEST_ENABLED:'false'};
+  let settings=readRuntimeConfiguration(key=>values[key]||'',{testOnly:true});
+  assert.equal(settings.config.liveMode,false);assert.equal(settings.config.enabled,false);assert.equal(settings.stripeKey,fixture.STRIPE_TEST_API_KEY);
+  values.COMMERCE_TEST_ENABLED='true';settings=readRuntimeConfiguration(key=>values[key]||'',{testOnly:true});assert.equal(settings.config.enabled,true);
+  values.STRIPE_TEST_API_KEY='';values.STRIPE_API_KEY='rk_live_legacy';
+  settings=readRuntimeConfiguration(key=>values[key]||'',{testOnly:true});assert.equal(settings.stripeKey,'');assert.equal(settings.config.enabled,false);assert.equal(settings.config.webhookReady,false);
+  assert.equal(readRuntimeConfiguration(key=>values[key]||'').config.liveMode,true);
+});

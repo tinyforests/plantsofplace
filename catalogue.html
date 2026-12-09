@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="plants-of-place-release" content="checkout-assets-20261209">
+  <meta name="plants-of-place-release" content="plant-cart-20261209">
   <title>Plant catalogue — Plants of Place</title>
   <meta name="description" content="Explore the indigenous plants in your Find My Ecological Garden list. Find each plant, its common names and the ecological communities it belongs to.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,16 +11,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- Refresh these asset hashes with node scripts/version-catalogue-assets.cjs after edits. -->
   <link rel="stylesheet" href="catalogue.css?v=81f679b16a2f">
-  <link rel="stylesheet" href="purchase.css?v=b694627b2554">
+  <link rel="stylesheet" href="purchase.css?v=a3ff46d77893">
   <script src="commerce-config.js?v=be5bde4d30a6" defer></script>
-  <script src="purchase.js?v=2a649ea1b7b7" defer></script>
-  <script src="catalogue.js?v=f1de65484775" defer></script>
+  <script src="purchase.js?v=19310fe53ea8" defer></script>
+  <script src="catalogue.js?v=898cde1f3c9f" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to plant catalogue</a>
   <header class="site-header">
     <a class="brand" href="./" aria-label="Plants of Place home"><span>Plants of Place</span><small>Gardener &amp; Son</small></a>
-    <a class="nav-link" href="#catalogue">Plant catalogue</a>
+    <nav class="catalogue-nav" aria-label="Catalogue navigation"><a class="nav-link" href="#catalogue">Plant catalogue</a><a class="cart-link" id="cart-link" href="#cart">Cart <span id="cart-count">0</span></a></nav>
   </header>
   <main>
     <section class="intro" aria-labelledby="page-title">
@@ -43,29 +43,24 @@
         <div class="plant-detail">
           <div id="plant-purchase" class="availability">
             <h3>Preorder for your garden.</h3>
-            <p id="checkout-return" class="checkout-return" role="status" aria-atomic="true" hidden></p>
-            <p class="purchase-note">Preorders are paid in full. We’ll confirm availability and timing after you order.</p>
+            <p class="purchase-note">Choose a size and add it to your cart. You can keep browsing and order your plants together.</p>
             <form id="purchase-form">
               <fieldset class="size-options"><legend>Choose your size</legend>
                 <label class="size-option"><input type="radio" name="plant-size" value="tubestock" checked><span><strong>Tubestock</strong><small>Collection or postage</small></span><b>$4.40</b></label>
                 <label class="size-option"><input type="radio" name="plant-size" value="14cm"><span><strong>14 cm pot</strong><small>Auburn collection only</small></span><b>$22</b></label>
               </fieldset>
-              <div class="purchase-fields"><div><label for="plant-quantity">Quantity</label><input id="plant-quantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required></div>
-                <div><label for="plant-fulfilment">Getting your plants</label><select id="plant-fulfilment"><option value="post">Post tubestock</option><option value="pickup">Collect from Auburn</option></select></div></div>
-              <p id="fulfilment-note" class="purchase-note">Postage: $18.65 per order, including GST. Delivery details are collected securely at checkout.</p>
+              <div class="add-fields"><label for="plant-quantity">Quantity<input id="plant-quantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required></label><button id="add-to-cart" class="purchase-button" type="submit" disabled>Add to cart</button></div>
               <p id="purchase-status" class="purchase-status" role="status">Online preorders are being prepared.</p>
               <p id="purchase-error" class="purchase-error" role="alert" hidden></p>
-              <p id="purchase-total" class="purchase-total" hidden></p>
-              <button id="purchase-button" class="purchase-button" type="submit" disabled>Continue to payment</button>
               <button id="availability-retry" class="availability-retry" type="button" hidden>Check availability again</button>
-              <p class="purchase-note currency-note">Prices in AUD, including GST. This checkout is for one plant species. Tubestock postage is a flat $18.65 per order.</p>
+              <p class="purchase-note currency-note">Prices in AUD, including GST. Tubestock postage is $13.95 for the whole order. 14 cm pots are for Auburn collection.</p>
             </form>
           </div>
-          <div class="communities">
-            <h3>In these plant communities</h3>
+          <details class="communities">
+            <summary>In these plant communities</summary>
             <p class="detail-note">Listed in the Find My Ecological Garden palettes for:</p>
             <ul id="selected-evcs"></ul>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -74,6 +69,27 @@
       <h2>We couldn’t find that exact plant.</h2>
       <p id="missing-name"></p>
       <p>Search the catalogue below using the botanical or common name from your email.</p>
+    </section>
+
+    <section id="cart" class="cart-section content-width" aria-labelledby="cart-title">
+      <div class="cart-heading"><div><p class="eyebrow">For your garden</p><h2 id="cart-title" tabindex="-1">Your cart.</h2></div><a href="#catalogue" class="continue-browsing">Keep choosing plants <span aria-hidden="true">↓</span></a></div>
+      <p id="checkout-return" class="checkout-return" role="status" aria-atomic="true" hidden></p>
+      <p id="cart-status" class="cart-status" role="status" aria-atomic="true"></p>
+      <p id="cart-storage-note" class="cart-storage-note" role="status" hidden></p>
+      <p id="cart-empty" class="cart-empty">A garden begins with a few plants. Choose one from the catalogue and add it here.</p>
+      <div id="cart-filled" class="cart-layout" hidden>
+        <div><ul id="cart-lines" class="cart-lines" aria-label="Plants in your cart"></ul><button id="clear-cart" type="button" class="clear-cart" hidden>Clear cart</button></div>
+        <form id="cart-form" class="cart-summary">
+          <h3>Your preorder</h3>
+          <label for="cart-fulfilment">Getting your plants</label>
+          <select id="cart-fulfilment"><option value="post">Post tubestock</option><option value="pickup">Collect from Auburn</option></select>
+          <p id="cart-fulfilment-note" class="cart-note">Flat postage for your whole tubestock order.</p>
+          <dl class="cart-totals"><div><dt>Plants</dt><dd id="cart-subtotal">$0.00</dd></div><div><dt id="cart-delivery-label">Postage</dt><dd id="cart-delivery">$13.95</dd></div><div class="cart-grand-total"><dt>Total <small>including GST</small></dt><dd id="cart-total">$0.00</dd></div></dl>
+          <p id="cart-error" class="purchase-error" role="alert" hidden></p>
+          <button id="cart-checkout" class="purchase-button" type="submit" disabled>Continue to payment</button>
+          <p class="cart-note preorder-note">Preorders are paid in full. We’ll confirm availability and timing after you order.</p>
+        </form>
+      </div>
     </section>
 
     <section id="catalogue" class="catalogue content-width" aria-labelledby="catalogue-title">

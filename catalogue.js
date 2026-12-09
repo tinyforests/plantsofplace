@@ -93,8 +93,7 @@
       doc.title = 'Plant catalogue — Plants of Place';
     }
     renderList();
-    // Buyer-flow integration: render a real request/purchase form into
-    // #plant-purchase. Never infer stock or show a success state locally.
+    // Selecting a plant leaves the independent saved cart intact.
     root.dispatchEvent(new CustomEvent('plantsofplace:selection', {
       detail: { plant: selected, catalogueURL: selected ? catalogueURL(selected.scientificName) : null }
     }));
@@ -107,7 +106,7 @@
     renderList();
     byId('plant-search').focus();
   });
-  byId('plant-list').addEventListener('click', event => {
+  doc.addEventListener('click', event => {
     const card = event.target.closest('a[data-plant]');
     if (!card || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -122,6 +121,7 @@
   }).then(data => {
     if (!Array.isArray(data.taxa) || !data.taxa.length) throw new Error('Empty catalogue');
     taxa = data.taxa;
+    root.dispatchEvent(new CustomEvent('plantsofplace:catalogue', { detail: { taxa } }));
     byId('plant-search').disabled = false;
     selectFromURL(false);
   }).catch(() => {

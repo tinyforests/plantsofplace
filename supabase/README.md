@@ -1,53 +1,61 @@
 # Plants of Place preorder backend
 
-Two public Edge Functions power the catalogue. `plant-commerce` serves trusted offers and creates Stripe-hosted Checkout Sessions. `plant-checkout-webhook` verifies Stripe signatures and records paid preorders privately in the existing Counter Supabase project. Neither function decrements stock or inserts in-person sales.
+`plant-commerce` serves trusted offers and creates Stripe-hosted cart Checkout Sessions. `plant-checkout-webhook` verifies Stripe signatures and records paid preorders privately in Counter's Supabase project. Neither function decrements stock or inserts in-person sales. The new cart migration and functions must be reviewed and deployed together; source changes alone do not alter the current service.
 
-## Confirmed pricing
+## Pricing and carts
 
-All amounts are AUD cents. Base prices are **exclusive of 10% GST**.
+All amounts are AUD cents. Plant base prices are exclusive of 10% GST. The confirmed postage price is **$13.95 including GST**, charged once per new checkout.
 
 | Charge | Base | GST | Customer price |
 | --- | ---: | ---: | ---: |
 | Tubestock, each | 400 | 40 | 440 |
 | 14 cm pot, each | 2000 | 200 | 2200 |
-| Tubestock postage, once per checkout | 1695 | 170 | 1865 |
+| Tubestock postage, once per cart | 1268 | 127 | 1395 |
 
-Tubestock supports postage within Australia or Auburn collection. The 14 cm format supports Auburn collection only. All 340 catalogue taxa support preorder; no stock availability is implied. One checkout contains one species/format and quantity 1–100. Three posted tubes total $31.85, including $2.90 GST. Two collected 14 cm pots total $44.00, including $4.00 GST.
+All 340 exact catalogue taxa support preorder in both formats. A cart accepts 1–99 distinct variants, each quantity 1–100. Duplicate IDs are rejected; valid lines are sorted by ID for idempotency. A cart containing any 14 cm pot must collect from Auburn. A tubestock-only cart can collect or post within Australia. Ninety-nine plant lines leave one line for postage within Stripe's 100-line payment limit.
 
-The server sends the base amounts to Stripe with a fixed exclusive 10% GST TaxRate on **every** line. Postage is a second taxed line item rather than an untaxed shipping option. Checkout and its receipt therefore identify GST separately. Rounding the $1.695 postage GST once to $1.70 produces $18.65 postage. Automatic Tax and discounts are not enabled.
+Five tubestock plants across two species cost $35.95 posted (base $32.68, GST $3.27). Three tubes and two pots cost $57.20 collected (GST $5.20). The server attaches the configured exclusive 10% GST TaxRate to every plant and the single postage line. Postage GST rounds from $1.268 to $1.27. Automatic Tax, discounts and separate shipping options are not enabled.
 
-## Configuration before enabling
+## Configuration
 
-Keep `COMMERCE_ENABLED=false` until the migration, secrets, registered webhook and sandbox checkout have been verified. Actual values belong in Supabase Edge Function Secrets, not source control. See `.env.example`.
+Actual values belong in Supabase Edge Function Secrets, never source control. `.env.example` lists names only.
 
-- `STRIPE_TEST_API_KEY` and `STRIPE_LIVE_API_KEY`: prefer a restricted key with Checkout Sessions read/write and Tax Rates read. Verify any inline Product/Price permission requirements in a separate sandbox before launch.
-- `STRIPE_LIVE_MODE`: `false` for sandbox, explicitly `true` for production. Key and TaxRate modes must match. Counter's paid queue filters live orders only.
-- `STRIPE_TEST_WEBHOOK_SECRET` and `STRIPE_LIVE_WEBHOOK_SECRET`: signing secrets for this exact endpoint and Stripe environment.
-- `STRIPE_TEST_GST_TAX_RATE_ID` and `STRIPE_LIVE_GST_TAX_RATE_ID`: an existing manual TaxRate configured with `display_name=GST`, `country=AU`, `tax_type=gst` (or `null` for a manual Dashboard rate), `percentage=10`, `inclusive=false`, and `active=true`. Provision a separate rate in sandbox and live mode. The backend retrieves and verifies it before creating an order.
-- `TAX_MODE=au_gst_exclusive`.
-- `RATE_LIMIT_SALT`: a random secret of at least 32 characters.
-- `SITE_URL=https://plantsofplace.com` (the `www` hostname is also permitted).
-- `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: provided by Supabase Edge runtime. Never expose the service key to the website.
+- `STRIPE_TEST_API_KEY` / `STRIPE_LIVE_API_KEY`: restricted keys with Checkout Sessions read/write and Tax Rates read. Inline Product/Price permissions must be verified in sandbox.
+- `STRIPE_TEST_WEBHOOK_SECRET` / `STRIPE_LIVE_WEBHOOK_SECRET`: signing secrets for the respective endpoint and environment.
+- `STRIPE_TEST_GST_TAX_RATE_ID` / `STRIPE_LIVE_GST_TAX_RATE_ID`: active manual rates with `country=AU`, `display_name=GST`, `percentage=10`, `inclusive=false`, and `tax_type=gst` or documented `null` for Dashboard-created rates. Other explicit tax types are rejected. Mode must match the key.
+- `STRIPE_LIVE_MODE`: explicitly `true` or `false` for the normal production routes.
+- `COMMERCE_ENABLED`: normal route enablement; leave off until deployment verification passes.
+- `COMMERCE_TEST_ENABLED`: independent enablement for the separate test routes, default false.
+- `TAX_MODE=au_gst_exclusive`, `SITE_URL=https://plantsofplace.com`, and a random `RATE_LIMIT_SALT` of at least 32 characters.
+- `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: supplied by the Edge runtime; never expose the service key in the website.
 
-`STRIPE_LIVE_MODE` selects the complete test or live configuration without replacing stored credentials. The selected mode’s API key must match that mode. The legacy `STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET` and `STRIPE_GST_TAX_RATE_ID` are fallback-only when the respective mode-specific setting is absent. A wrong-mode explicit key fails closed instead of falling back. Keep both environments’ webhook secrets and tax rates separate.
+The selected mode's key must match its mode. Normal routes permit legacy `STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET`, and `STRIPE_GST_TAX_RATE_ID` only as fallback when the corresponding mode-specific setting is absent. An invalid explicit key never falls back.
 
-Provisioning a manual TaxRate does not register the business with the ATO or configure Stripe Tax registrations. This implementation applies the user's confirmed fixed GST treatment to Australian delivery/collection. It does not alter account Tax Settings or activate automatic tax.
+### Separate sandbox endpoints
 
-The migration requires the existing Counter `public.is_steward()` function. `plant_online_orders`, event deduplication and rate-limit tables all have RLS. Anonymous users receive no table/RPC permissions. Authorised stewards can read orders; only the service role can write or run payment RPCs. `unit_price_cents` and `shipping_cents` are the base amounts; generated GST, subtotal and `total_cents` retain the exact charged breakdown.
+`plant-commerce-test` and `plant-checkout-webhook-test` explicitly force test mode, select only `STRIPE_TEST_*` settings and ignore production enablement. Test routes never fall back to generic or live keys. They use the same private database but mark every order `stripe_livemode=false`; Counter's paid queue filters for live orders. Test rate-limit buckets are separate from live buckets.
 
-Register a **snapshot** webhook for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and `checkout.session.expired` at:
+Register the test signing secret for `https://<project-ref>.supabase.co/functions/v1/plant-checkout-webhook-test`. Do not reuse a secret belonging to a different endpoint. Set `COMMERCE_TEST_ENABLED=true` only for sandbox testing, without changing `STRIPE_LIVE_MODE` or `COMMERCE_ENABLED`. The normal live webhook remains at `/functions/v1/plant-checkout-webhook`.
 
-`https://<project-ref>.supabase.co/functions/v1/plant-checkout-webhook`
+Both webhook endpoints use API version `2026-11-18.endive` and **snapshot** events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, and `checkout.session.expired`. Only an actual `payment_status=paid` can mark an order paid. Disabling new checkout does not disable processing correctly signed existing payments.
 
-Use API version `2026-11-18.endive`. A signature-verified event must also match the stored order, currency, Stripe mode, subtotal, GST and total. Only `payment_status=paid` marks the order paid. Events are applied transactionally once; a later unpaid/expired event cannot undo payment. The success URL alone never confirms payment.
+## Private order schema and compatibility
+
+New requests, including the legacy single-item HTTP payload, create version 2 rows in `plant_cart_orders`. Each immutable `line_items` JSONB snapshot contains `item_id`, exact `scientific_name`, `plant_size`, `quantity`, `unit_price_cents`, `unit_gst_cents`, `subtotal_cents`, `tax_cents`, and gross `total_cents`. Header subtotal/tax/total include postage once. `shipping_cents` is the base amount; `shipping_gst_cents` is generated. Payment status, contact/shipping data and timestamps use the same names as the historical table.
+
+SQL derives all prices from plant size, canonicalises lines and calculates `cart_hash`. Stripe metadata contains `application`, `order_version=2`, `order_id` and `cart_hash`. A verified event retrieves current Stripe session state and must match order version, identity, hash, mode, AUD currency, subtotal, GST and total. `plant_cart_checkout_events` deduplicates the transaction; paid status and its snapshots cannot be downgraded by later failure/expiry events.
+
+Historical `plant_online_orders`, their original $18.65 postage and original unversioned webhooks remain supported. No historical amount is rewritten. Repeating a request ID from the historical table returns that original order only for exactly matching contents; mismatches conflict. An insert guard prevents an old Edge instance from creating a second historical order after version 2 has claimed the request ID. New and old versions share a request advisory lock.
+
+All order/event tables use RLS. Anonymous callers have no table or payment-RPC permissions. Authorised stewards can SELECT orders only. Payment RPCs are SECURITY INVOKER and service-role-only. Counter stock and in-person sales are unchanged. Refund and fulfilment mutations remain outside this read-only queue.
 
 ## Public API
 
-`GET /plant-commerce?plant=<exact scientific name>` returns `{enabled, offers, postageCents:1865, postageBaseCents:1695, postageTaxCents:170}`. Each offer contains a stable `pop-<24 hex characters>` ID, exact scientific name, size, gross `priceCents`, `basePriceCents`, `taxCents`, permitted fulfilment modes, and `preorder:true`. Disabled configuration returns no offers.
+`GET /plant-commerce?plant=<exact scientific name>` returns `{enabled,offers,postageCents:1395,postageBaseCents:1268,postageTaxCents:127}`. Offers retain stable `pop-<24 hex>` IDs, exact names, size, gross/base/GST prices, fulfilment modes, and `preorder:true`. Disabled responses have no offers and null postage.
 
-`POST /plant-commerce` accepts only `{itemId,quantity,fulfilment,requestId}`. `requestId` is a UUID v4 reused for retries of the same purchase. It returns only `{url}` for the current hosted Stripe session. Prices and URLs supplied by a browser are rejected. An expired/finished request needs a new request ID.
+`POST /plant-commerce` accepts only `{items:[{itemId,quantity}],fulfilment,requestId}`. It also accepts the old `{itemId,quantity,fulfilment,requestId}` shape for compatibility. IDs, scientific labels and prices are resolved from the server catalogue. `requestId` is a UUID v4 reused for retries of the same canonical cart and fulfilment. The response is only `{url}` for the current Stripe-hosted session. Invalid input returns 400; unavailable fulfilment or conflicting requests return 409; disabled service returns 503.
 
-Order creation has durable per-client and global limits; client network addresses are salted and hashed. Configure gateway limits as well. Order IDs and Stripe idempotency keys prevent duplicate sessions, including retry after a lost response. Requests older than 23 hours cannot create a replacement session using a potentially expired Stripe idempotency key.
+Persistent per-client and global quotas bound new session creation. Network addresses are salted/hashed. Order IDs and Stripe idempotency keys cover concurrent and lost-response retries. An unbound request older than 23 hours cannot recreate a session under a potentially expired Stripe idempotency key. Checkout URLs must use HTTPS on `checkout.stripe.com` with an observed `/c/pay/` or `/g/pay/` session route; success-return URLs never prove payment.
 
 ## Local verification
 
@@ -55,10 +63,10 @@ Order creation has durable per-client and global limits; client network addresse
 node supabase/scripts/build-offers.mjs
 npm ci --prefix supabase/tests
 node --test supabase/tests/*.test.mjs
-deno check --config supabase/functions/deno.json supabase/functions/plant-commerce/index.ts supabase/functions/plant-checkout-webhook/index.ts
+deno check --config supabase/functions/deno.json supabase/functions/plant-commerce/index.ts supabase/functions/plant-checkout-webhook/index.ts supabase/functions/plant-commerce-test/index.ts supabase/functions/plant-checkout-webhook-test/index.ts
 deno test --config supabase/functions/deno.json supabase/tests/stripe-signature.test.ts
 ```
 
-Tests use an isolated PGlite PostgreSQL instance and mocked Checkout sessions. The cryptographic test uses the real pinned Stripe SDK without calling its API. Hosted sandbox checkout and signed webhook verification passed on 9 December 2026 for posted tubestock and collected pots, including exact GST totals. Live credentials successfully created an unpaid checkout. Refunds and fulfilment updates are outside this initial read-only preorder queue.
+Tests exercise isolated PGlite migrations, permissions, hash/amount validation, historical compatibility and duplicate events. The real frontend controller runs through mocked payment adapters with actual 680 offers. Real Stripe SDK tests verify cryptographic signatures and cart parameter serialization without making API calls. Deployment still needs separate sandbox cart payments and webhook verification before changing the public service.
 
-References: [Stripe manual TaxRates](https://docs.stripe.com/tax/tax-rates), [TaxRate creation](https://docs.stripe.com/api/tax_rates/create), [Checkout Session creation](https://docs.stripe.com/api/checkout/sessions/create), [Stripe webhook verification](https://docs.stripe.com/webhooks), [Supabase Stripe webhooks](https://supabase.com/docs/guides/functions/examples/stripe-webhooks).
+References: [manual TaxRates](https://docs.stripe.com/tax/tax-rates), [nullable TaxRate type](https://docs.stripe.com/api/tax_rates/object), [Checkout line limit](https://docs.stripe.com/api/checkout/sessions/create), [Stripe webhook verification](https://docs.stripe.com/webhooks), [Supabase Stripe webhooks](https://supabase.com/docs/guides/functions/examples/stripe-webhooks).

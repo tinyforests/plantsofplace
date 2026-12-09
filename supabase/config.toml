@@ -7,3 +7,10 @@ verify_jwt = false
 # Stripe authenticates with the raw-body Stripe-Signature HMAC, not a JWT.
 [functions.plant-checkout-webhook]
 verify_jwt = false
+
+# Separate test routes explicitly select test keys; production mode is untouched.
+[functions.plant-commerce-test]
+verify_jwt = false
+
+[functions.plant-checkout-webhook-test]
+verify_jwt = false

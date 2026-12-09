@@ -1,5 +1,5 @@
 import StripeClient from 'npm:stripe@23.2.0';
-import { checkoutParameters } from '../functions/_shared/commerce.js';
+import { checkoutParameters, cartCheckoutParameters } from '../functions/_shared/commerce.js';
 
 // Cryptographic verification against the actual pinned Stripe SDK. No API calls.
 const client = new StripeClient('local-signature-test', { apiVersion: '2026-11-18.endive' });
@@ -23,6 +23,27 @@ Deno.test('Stripe SDK accepts a signed raw body and rejects tampering, wrong sec
   await rejects(() => client.webhooks.constructEventAsync(body + ' ', signature, secret, undefined, provider));
   await rejects(() => client.webhooks.constructEventAsync(body, signature, 'wrong-secret', undefined, provider));
   await rejects(async () => client.webhooks.constructEventAsync(body, await sign(timestamp - 3600), secret, undefined, provider));
+});
+
+Deno.test('real Stripe SDK serialises multi-species lines and one taxed 13.95 postage charge', async () => {
+  const parameters = cartCheckoutParameters({ id:'local-cart',cart_hash:'a'.repeat(64),fulfilment:'post',shipping_cents:1268,stripe_tax_rate_id:'txr_fixture',
+    line_items:[{item_id:'local-one',scientific_name:'Themeda triandra',plant_size:'tubestock',quantity:3,unit_price_cents:400},
+      {item_id:'local-two',scientific_name:'Wahlenbergia communis',plant_size:'tubestock',quantity:2,unit_price_cents:400}] },'https://plantsofplace.com','plants-of-place-jygixrma');
+  let requests=0;
+  const sdk = new StripeClient('local-cart-fixture', { apiVersion:'2026-11-18.endive', httpClient:StripeClient.createFetchHttpClient(async (_url,init) => {
+    requests++;
+    const body=new URLSearchParams(String(init?.body));
+    for(const [key,value] of Object.entries({'metadata[order_version]':'2','metadata[cart_hash]':'a'.repeat(64),
+      'line_items[0][quantity]':'3','line_items[1][quantity]':'2','line_items[2][quantity]':'1',
+      'line_items[2][price_data][unit_amount]':'1268','line_items[2][price_data][tax_behavior]':'exclusive',
+      'line_items[2][tax_rates][0]':'txr_fixture','shipping_address_collection[allowed_countries][0]':'AU'})) {
+      if(body.get(key)!==value)throw new Error('Cart serialization mismatch: '+key);
+    }
+    if(body.has('line_items[3][quantity]')||body.has('shipping_options[0]'))throw new Error('Duplicate postage');
+    return new Response(JSON.stringify({id:'cs_test_localcart',object:'checkout.session'}),{status:200,headers:{'Content-Type':'application/json'}});
+  }) });
+  await sdk.checkout.sessions.create(parameters,{idempotencyKey:'pop-cart-local-fixture'});
+  if(requests!==1)throw new Error('Unexpected request count');
 });
 
 Deno.test('current Stripe SDK types support the exact hosted manual-GST line items', () => {

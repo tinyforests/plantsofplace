@@ -14,40 +14,55 @@ change DNS or depend on the `.com.au` forwarder.
 
 ## Confirmed prices and fulfilment
 
-The business confirmed these prices **plus 10% GST** on 9 December 2026:
+The business confirmed the plant prices **plus 10% GST**, and updated flat
+postage to **AUD13.95 including GST**, on 9 December 2026:
 
 | Item | Before GST | GST | Customer pays |
 | --- | ---: | ---: | ---: |
 | Tubestock | AUD4.00 | AUD0.40 | AUD4.40 |
 | 14cm pot | AUD20.00 | AUD2.00 | AUD22.00 |
-| Flat tubestock postage per order | AUD16.95 | AUD1.70 | AUD18.65 |
+| Flat tubestock postage per cart | AUD12.68 | AUD1.27 | AUD13.95 |
 
 All 340 taxa can be preordered. Tubestock supports Australian postage or pickup
 at 140 Auburn Road, Hawthorn. 14cm pots are pickup only there (Counter studio
-`hawthorn`). One checkout contains one taxon and size, quantity 1–100. Postage is
-charged once per posted checkout. Lead times are confirmed after ordering.
+`hawthorn`). A cart contains 1–99 distinct plant/size variants, quantity 1–100
+per variant. Adding the same variant combines its quantity. Any 14cm pot makes
+the whole cart pickup only; tubestock-only carts can be posted or collected.
+Postage is charged once per posted checkout. Lead times are confirmed after ordering.
 Online preorders do not reserve or decrement Counter's on-hand stock.
 
 The catalogue and Counter display GST-inclusive prices. Stripe separately
-itemises 10% GST using an exclusive manual AU GST TaxRate on the plant line and,
+itemises 10% GST using an exclusive manual AU GST TaxRate on every plant line and,
 for posted orders, the postage line. Do not also add a shipping option or enable
 automatic tax: either would change this explicitly verified calculation.
-Examples: three posted tubes cost AUD31.85; two collected pots cost AUD44.00.
+Examples: three posted tubes cost AUD27.15; five tubes across two species cost
+AUD35.95 posted; three tubes plus two pots cost AUD57.20 collected. Two collected
+pots still cost AUD44.00. Historical orders retain their original amounts,
+including the previous AUD18.65 postage; this release does not reprice them.
 
 ## Implementation
 
-- `catalogue.html` and `purchase.js`: exact-name lookup, size/quantity/fulfilment,
-  total price and redirect to hosted Stripe Checkout. No payment credentials in
+- `catalogue.html` and `purchase.js`: exact-name lookup, persistent multi-plant
+  cart, editable quantities, fulfilment, totals and redirect to hosted Stripe
+  Checkout. The cart survives browsing, reload and cancellation. Saved data is
+  validated and every line's trusted offer is fetched again before checkout.
+  No payment credentials in
   the browser. `commerce-config.js` points to the verified public checkout endpoint.
 - `supabase/functions/plant-commerce`: trusted server offers, immutable requests,
   rate limits, Stripe idempotency and validated Checkout redirects. Browser
-  payloads contain only item ID, quantity, fulfilment and a request UUID.
+  payloads contain only an array of item IDs/quantities, fulfilment and a request
+  UUID v4. Identical retries reuse the UUID, including across reload. Expired
+  checkouts require an explicit retry; finished checkouts prompt receipt review.
 - `supabase/functions/plant-checkout-webhook`: raw-body signature verification,
   retrieval of current session state, amount/currency/GST checks and idempotent
   order updates. A return-page URL never marks an order paid.
 - `supabase/migrations/20261208205753_plant_online_preorders.sql`: private orders,
   event deduplication and rate-limit tables. Only the service role writes;
   authenticated Counter stewards can read orders. Anonymous access is denied.
+- `supabase/migrations/20261209012802_plant_cart_orders.sql`: version 2 private
+  cart orders and immutable line snapshots, server-derived totals and GST,
+  canonical cart identity and idempotent events. Historical single-item orders
+  and their signed webhook handling remain supported.
 - Companion Counter PR: exact species/size picker and a read-only list of paid
   live preorders. Existing staff pricing and in-person payment methods remain.
 
@@ -58,7 +73,8 @@ Edge Functions. Generated offers are reproducible with
 
 ## Coordinated release
 
-Deployment checkpoint, 9 December 2026: both migrations are applied to
+Initial single-item release checkpoint, 9 December 2026: the identity and
+single-item preorder migrations were applied to
 `etusezzqkjvbyackadag`; Counter and the 340-taxon catalogue are published.
 Hosted sandbox payments succeeded for three posted tubes (AUD31.85, including
 AUD2.90 GST) and two collected pots (AUD44.00, including AUD4.00 GST). Each
@@ -73,9 +89,18 @@ collection only. Returning without paying displayed the cancelled notice.
 The two unpaid live smoke-test sessions expire naturally; neither charged a
 card or appears in Counter's paid queue. Signed payment processing was tested
 in the sandbox; no live payment was submitted. The sandbox webhook is disabled
-after verification; future
-sandbox work should use a separate backend rather than switching production
-back to test mode. No real customer payment or test email was sent.
+after verification. Cart sandbox work uses the isolated `plant-commerce-test`
+and `plant-checkout-webhook-test` functions with dedicated test configuration,
+without switching production back to test mode. No real customer payment or
+test email was sent during the initial release.
+
+The cart release is prepared for review. Local frontend, database and payment
+adapter tests cover multiple species, one postage charge, mixed-cart pickup,
+trusted offer revalidation and retry safety. Its migration/functions, sandbox
+payment/webhook checks and production checkout must be verified before the
+cart frontend is merged and published. See `supabase/README.md` for the current
+schema and isolated test-function configuration. The historical sandbox totals
+above describe the earlier postage rate and are not the new cart totals.
 
 The catalogue versions its local JS/CSS URLs by content hash because Pages can
 cache files for ten minutes. Update those hashes when their contents change;
@@ -93,10 +118,11 @@ the exact configured rate, AU, 10%, exclusive GST, active status and correct
 mode. The current hosted Checkout route is `/g/pay/cs_...`; both frontend and
 server accept that and the older `/c/pay/` route on `checkout.stripe.com` only.
 
-For future deployments, keep commerce disabled until these checks pass.
-Configure and verify a separate Stripe sandbox before enabling live payments.
+For future deployments, verify changes with isolated test functions before
+publishing the matching frontend. Keep any new unconfigured endpoint disabled;
+do not switch the working production endpoint to test mode.
 
-1. Verify the applied Counter identity and online preorder migrations match the
+1. Verify the applied Counter identity, online preorder and cart migrations match the
    reviewed repository schema in project `etusezzqkjvbyackadag`.
 2. Configure server secrets using `supabase/.env.example` as a name-only guide.
    Use `SITE_URL=https://plantsofplace.com` for the existing Pages host.
@@ -108,14 +134,15 @@ Configure and verify a separate Stripe sandbox before enabling live payments.
    `percentage=10`, `inclusive=false`. Other explicit tax types are rejected.
    Set its ID in `STRIPE_TEST_GST_TAX_RATE_ID` or `STRIPE_LIVE_GST_TAX_RATE_ID`
    for the matching environment; set `TAX_MODE=au_gst_exclusive`.
-4. Deploy `plant-commerce` and `plant-checkout-webhook` with JWT verification
+4. Deploy the isolated test functions first, then the matching `plant-commerce`
+   and `plant-checkout-webhook` production functions with JWT verification
    disabled as specified in `supabase/config.toml`. Checkout validates public
    requests; the webhook authenticates Stripe signatures. Leave commerce off
-   until Stripe credentials, webhook signing secret and rate-limit salt exist.
+   on new endpoints until credentials, webhook signing secret and rate-limit salt exist.
 5. Register the webhook for `checkout.session.completed`,
    `checkout.session.async_payment_succeeded`,
    `checkout.session.async_payment_failed` and `checkout.session.expired`.
-   Verify sandbox posted/pickup totals, retries, webhook delivery and private
+   Verify sandbox multi-species posted/mixed-cart pickup totals, retries, webhook delivery and private
    Counter access. Confirm a paid event cannot be downgraded by a late expiry.
 6. Configure live credentials/rate/webhook, set `STRIPE_LIVE_MODE=true` and
    `COMMERCE_ENABLED=true`, then set the public endpoint in `commerce-config.js`

@@ -1,17 +1,21 @@
 (function (root) {
   'use strict';
-  // Consumer totals include 10% GST; Checkout separately itemises that tax.
   const PRICES = Object.freeze({ tubestock: 440, '14cm': 2200 });
-  const POSTAGE_CENTS = 1865;
-  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+  const POSTAGE_CENTS = 1395;
+  const MAX_LINES = 99;
+  const STORAGE_KEY = 'plants-of-place-cart-v1';
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const OFFER_ID = /^pop-[0-9a-f]{24}$/;
   const key = value => String(value || '').trim().replace(/\s+/g, ' ').toLowerCase();
   const money = cents => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(cents / 100);
+  const formatLabel = size => size === '14cm' ? '14 cm pot' : 'Tubestock';
+  const validQuantity = value => Number.isInteger(value) && value >= 1 && value <= 100;
+
   function checkoutReturnMessage(search) {
     const values = new URLSearchParams(search).getAll('checkout');
     if (values.length !== 1) return '';
-    if (values[0] === 'returned') return 'You’re back from secure checkout. If your payment completed, keep your Stripe receipt; we’ll contact you about your preorder.';
-    if (values[0] === 'cancelled') return 'Checkout was closed. You can adjust your selection and try again.';
+    if (values[0] === 'returned') return 'You’re back from secure checkout. If your payment completed, keep your Stripe receipt; we’ll contact you about your preorder. Your cart is still here. Check your receipt before paying again.';
+    if (values[0] === 'cancelled') return 'Checkout was closed. Your cart is saved, so you can adjust your selection and try again.';
     return '';
   }
   function validEndpoint(value) {
@@ -29,147 +33,351 @@
     } catch (_) { return null; }
   }
   function validateOffers(data, scientificName) {
-    if (!data || data.enabled === false || !Array.isArray(data.offers)) return [];
+    if (!data || data.enabled !== true || !Array.isArray(data.offers)) return [];
     const valid = data.offers.filter(offer => offer && OFFER_ID.test(offer.itemId) && key(offer.scientificName) === key(scientificName) &&
-      Object.hasOwn(PRICES, offer.size) && offer.priceCents === PRICES[offer.size] &&
-      offer.preorder === true &&
+      Object.hasOwn(PRICES, offer.size) && offer.priceCents === PRICES[offer.size] && offer.preorder === true &&
       Array.isArray(offer.fulfilment) && offer.fulfilment.length > 0 &&
       offer.fulfilment.every(mode => mode === 'pickup' || (mode === 'post' && offer.size === 'tubestock')));
     return valid.filter(offer => valid.filter(other => other.itemId === offer.itemId || other.size === offer.size).length === 1)
-      .map(offer => ({ ...offer, fulfilment: [...new Set(offer.fulfilment)] }));
+      .map(offer => ({ itemId: offer.itemId, scientificName, size: offer.size, priceCents: offer.priceCents, fulfilment: [...new Set(offer.fulfilment)] }));
   }
-  function orderFor(state) {
-    if (state.status !== 'ready' || state.busy) return null;
-    const offer = state.offers.find(item => item.size === state.size);
-    const quantity = Number(state.quantity);
-    if (!offer || !Number.isInteger(quantity) || quantity < 1 || quantity > 100 || !offer.fulfilment.includes(state.fulfilment)) return null;
-    if (state.fulfilment === 'post' && state.postageCents !== POSTAGE_CENTS) return null;
-    return { itemId: offer.itemId, quantity, fulfilment: state.fulfilment };
+  function fingerprint(cart, fulfilment) {
+    return JSON.stringify({ items: cart.map(line => ({ itemId: line.itemId, quantity: line.quantity })).sort((a, b) => a.itemId.localeCompare(b.itemId)), fulfilment });
   }
+  function savedCart(raw) {
+    if (!raw) return { items: [], fulfilment: 'post', checkout: null };
+    if (typeof raw !== 'string' || raw.length > 100000) throw new Error('Invalid saved cart');
+    const data = JSON.parse(raw);
+    if (!data || data.version !== 1 || !Array.isArray(data.items) || data.items.length > MAX_LINES || !['post', 'pickup'].includes(data.fulfilment)) throw new Error('Invalid saved cart');
+    const ids = new Set(), variants = new Set();
+    const items = data.items.map(line => {
+      if (!line || !OFFER_ID.test(line.itemId) || typeof line.scientificName !== 'string' || !line.scientificName.trim() || line.scientificName.length > 200 ||
+          !Object.hasOwn(PRICES, line.size) || !validQuantity(line.quantity)) throw new Error('Invalid saved plant');
+      const variant = key(line.scientificName) + ':' + line.size;
+      if (ids.has(line.itemId) || variants.has(variant)) throw new Error('Duplicate saved plant');
+      ids.add(line.itemId); variants.add(variant);
+      // Stored prices, URLs and arbitrary fields are never trusted or retained.
+      return { itemId: line.itemId, scientificName: line.scientificName.trim(), size: line.size, quantity: line.quantity };
+    });
+    const fulfilment = items.some(line => line.size === '14cm') ? 'pickup' : data.fulfilment;
+    const checkout = data.checkout && UUID.test(data.checkout.requestId) && data.checkout.fingerprint === fingerprint(items, fulfilment)
+      ? { requestId: data.checkout.requestId, fingerprint: data.checkout.fingerprint, finished: data.checkout.finished === true } : null;
+    return { items, fulfilment, checkout };
+  }
+  function cartOrder(state) {
+    if (!state.catalogueReady || !state.cart.length || state.cart.length > MAX_LINES || Object.keys(state.quantityErrors).length ||
+        !['post', 'pickup'].includes(state.fulfilment) || state.cart.some(line => !validQuantity(line.quantity) || !Object.hasOwn(PRICES, line.size))) return null;
+    if (state.fulfilment === 'post' && state.cart.some(line => line.size === '14cm')) return null;
+    return { items: state.cart.map(line => ({ itemId: line.itemId, quantity: line.quantity })).sort((a, b) => a.itemId.localeCompare(b.itemId)), fulfilment: state.fulfilment };
+  }
+  function orderFor(state) { return state.busy || state.checkoutFinished ? null : cartOrder(state); }
   function orderTotalCents(state) {
-    const order = orderFor(state);
-    if (!order) return null;
-    const offer = state.offers.find(item => item.itemId === order.itemId);
-    return offer.priceCents * order.quantity + (order.fulfilment === 'post' ? state.postageCents : 0);
+    if (!cartOrder(state)) return null;
+    return state.cart.reduce((total, line) => total + PRICES[line.size] * line.quantity, 0) + (state.fulfilment === 'post' ? POSTAGE_CENTS : 0);
   }
 
   class PurchaseController {
-    constructor({ endpoint = '', fetcher, makeId, onChange = () => {}, onRedirect = () => {} }) {
-      this.endpoint = validEndpoint(endpoint); this.fetcher = fetcher; this.makeId = makeId;
+    constructor({ endpoint = '', fetcher, makeId, storage = null, onChange = () => {}, onRedirect = () => {} }) {
+      this.endpoint = validEndpoint(endpoint); this.fetcher = fetcher; this.makeId = makeId; this.storage = storage;
       this.onChange = onChange; this.onRedirect = onRedirect; this.generation = 0; this.attempt = 0;
-      this.requestId = null; this.pending = null;
-      this.state = { plant: null, status: 'disabled', offers: [], postageCents: POSTAGE_CENTS, size: 'tubestock', fulfilment: 'post', quantity: '1', busy: false, error: '' };
+      this.checkoutRequests = new Set(); this.names = new Map(); this.requestId = null; this.requestFingerprint = null;
+      this.state = { plant: null, status: 'disabled', offers: [], size: 'tubestock', quantity: '1', selectionError: '',
+        cart: [], catalogueReady: false, fulfilment: 'post', quantityErrors: {}, busy: false, phase: '', error: '', notice: '', storageNotice: '', checkoutFinished: false };
+      try { this.restore = savedCart(storage && storage.getItem(STORAGE_KEY)); }
+      catch (_) { this.restore = savedCart(null); this.state.storageNotice = 'Your saved cart couldn’t be restored. Please choose your plants again.'; }
     }
     emit() { this.onChange({ ...this.state }); }
-    async request(url, options) {
-      const abort = new AbortController();
-      const timer = setTimeout(() => abort.abort(), 20000);
+    setCatalogue(taxa) {
+      this.names = new Map(taxa.map(plant => [key(plant.scientificName), plant.scientificName]));
+      this.state.catalogueReady = true;
+      if (this.restore) { this.applyRestore(this.restore); this.restore = null; }
+      this.emit();
+    }
+    applyRestore(saved) {
+      if (saved.items.some(line => !this.names.has(key(line.scientificName)))) {
+        this.state.cart = []; this.requestId = null; this.requestFingerprint = null; this.state.checkoutFinished = false;
+        this.state.storageNotice = 'Your saved cart contains a plant we couldn’t find. Please choose your plants again.';
+      } else {
+        this.state.cart = saved.items.map(line => ({ ...line, scientificName: this.names.get(key(line.scientificName)) }));
+        this.state.fulfilment = saved.fulfilment;
+        this.requestId = saved.checkout ? saved.checkout.requestId : null;
+        this.requestFingerprint = saved.checkout ? saved.checkout.fingerprint : null;
+        this.state.checkoutFinished = !!(saved.checkout && saved.checkout.finished);
+        if (this.state.checkoutFinished) this.state.error = 'This checkout has already finished. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
+      }
+      this.state.quantityErrors = {};
+    }
+    restoreFromStorage(raw) {
+      this.cancelAttempt();
+      try {
+        const saved = savedCart(raw);
+        if (this.state.catalogueReady) this.applyRestore(saved); else this.restore = saved;
+        this.state.notice = 'Your cart was updated in another tab.';
+      } catch (_) { this.state.error = 'A saved cart update couldn’t be read. Your current cart is still here.'; }
+      this.emit();
+    }
+    persist() {
+      if (!this.storage) { this.state.storageNotice = 'Your cart can’t be saved on this device. Keep this page open while choosing plants.'; return; }
+      try {
+        this.storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, items: this.state.cart, fulfilment: this.state.fulfilment,
+          checkout: this.requestId ? { requestId: this.requestId, fingerprint: this.requestFingerprint, finished: this.state.checkoutFinished } : null }));
+      } catch (_) { this.state.storageNotice = 'Your cart can’t be saved on this device. Keep this page open while choosing plants.'; }
+    }
+    cancelAttempt() {
+      ++this.attempt;
+      this.checkoutRequests.forEach(abort => abort.abort()); this.checkoutRequests.clear();
+      this.state.busy = false; this.state.phase = '';
+    }
+    changedCart() {
+      this.cancelAttempt(); this.requestId = null; this.requestFingerprint = null; this.state.error = ''; this.state.checkoutFinished = false;
+      this.persist(); this.emit();
+    }
+    async request(url, options, checkout = false) {
+      const abort = new AbortController(), timer = setTimeout(() => abort.abort(), 20000);
+      if (checkout) this.checkoutRequests.add(abort);
       try {
         const response = await this.fetcher(url, { ...options, credentials: 'omit', cache: 'no-store', signal: abort.signal });
-        if (!response.ok) throw new Error('Request failed');
+        if (!response.ok) {
+          const error = new Error('Request failed');
+          const body = await response.json().catch(() => null);
+          if (response.status === 409 && body && ['checkout_already_finished', 'checkout_expired'].includes(body.error)) error.code = body.error;
+          throw error;
+        }
         return await response.json();
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); this.checkoutRequests.delete(abort); }
     }
     async selectPlant(plant) {
-      const generation = ++this.generation; ++this.attempt; this.requestId = null;
-      this.state = { plant, status: this.endpoint && plant ? 'loading' : 'disabled', offers: [], postageCents: POSTAGE_CENTS, size: 'tubestock', fulfilment: 'post', quantity: '1', busy: false, error: '' };
+      const generation = ++this.generation;
+      this.cancelAttempt();
+      Object.assign(this.state, { plant, status: this.endpoint && plant ? 'loading' : 'disabled', offers: [], size: 'tubestock', quantity: '1', selectionError: '' });
       this.emit();
       if (!this.endpoint || !plant) return;
       try {
         const data = await this.request(this.endpoint + '?plant=' + encodeURIComponent(plant.scientificName), { method: 'GET' });
         if (generation !== this.generation) return;
         this.state.offers = validateOffers(data, plant.scientificName);
-        this.state.postageCents = data.postageCents === POSTAGE_CENTS ? POSTAGE_CENTS : null;
         this.state.status = data.enabled === false ? 'disabled' : this.state.offers.length ? 'ready' : 'unavailable';
       } catch (_) {
         if (generation !== this.generation) return;
-        this.state.status = 'error'; this.state.error = 'We couldn’t check availability. Please try again.';
+        this.state.status = 'error'; this.state.selectionError = 'We couldn’t check this plant. Please try again.';
       }
       this.emit();
     }
     choose(field, value) {
-      if (!['size', 'fulfilment', 'quantity'].includes(field)) return;
-      ++this.attempt; this.requestId = null;
-      this.state[field] = value; this.state.busy = false; this.state.error = '';
-      if (field === 'size' && value === '14cm') this.state.fulfilment = 'pickup';
-      this.emit();
+      if (!['size', 'quantity'].includes(field)) return;
+      this.state[field] = value; this.state.selectionError = ''; this.emit();
+    }
+    selectedOffer() {
+      return this.state.status === 'ready' && this.state.offers.find(offer => offer.size === this.state.size);
+    }
+    addToCart() {
+      const offer = this.selectedOffer(), quantity = Number(this.state.quantity);
+      if (!this.state.catalogueReady || !offer || !validQuantity(quantity)) {
+        this.state.selectionError = 'Choose a size and a quantity from 1 to 100.'; this.emit(); return false;
+      }
+      const existing = this.state.cart.find(line => line.itemId === offer.itemId);
+      if ((existing && existing.quantity + quantity > 100) || (!existing && this.state.cart.length >= MAX_LINES)) {
+        this.state.selectionError = existing ? 'You can add up to 100 of each plant and size.' : 'Your cart can hold up to 99 different plants and sizes.';
+        this.emit(); return false;
+      }
+      if (existing) existing.quantity += quantity;
+      else this.state.cart.push({ itemId: offer.itemId, scientificName: this.state.plant.scientificName, size: offer.size, quantity });
+      delete this.state.quantityErrors[offer.itemId];
+      const switched = offer.size === '14cm' && this.state.fulfilment === 'post';
+      if (offer.size === '14cm') this.state.fulfilment = 'pickup';
+      this.state.notice = quantity + ' × ' + offer.scientificName + ' added to your cart.' + (switched ? ' Your whole order will be collected from Auburn because it includes a 14 cm pot.' : '');
+      this.changedCart(); return true;
+    }
+    updateQuantity(itemId, value) {
+      const line = this.state.cart.find(item => item.itemId === itemId);
+      if (!line) return false;
+      const quantity = Number(value);
+      if (!validQuantity(quantity)) {
+        this.cancelAttempt(); this.state.quantityErrors[itemId] = String(value); this.state.error = 'Use a whole number from 1 to 100 for each plant.';
+        this.emit(); return false;
+      }
+      delete this.state.quantityErrors[itemId];
+      if (line.quantity === quantity) { this.state.error = ''; this.emit(); return true; }
+      line.quantity = quantity; this.state.notice = 'Cart quantity updated.'; this.changedCart(); return true;
+    }
+    remove(itemId) {
+      const line = this.state.cart.find(item => item.itemId === itemId);
+      if (!line) return;
+      this.state.cart = this.state.cart.filter(item => item.itemId !== itemId);
+      delete this.state.quantityErrors[itemId]; this.state.notice = line.scientificName + ' removed from your cart.'; this.changedCart();
+    }
+    chooseFulfilment(value) {
+      if (!['post', 'pickup'].includes(value) || (value === 'post' && this.state.cart.some(line => line.size === '14cm'))) return false;
+      if (this.state.fulfilment === value) return true;
+      this.state.fulfilment = value; this.state.notice = value === 'post' ? 'Tubestock postage selected.' : 'Auburn collection selected.';
+      this.changedCart(); return true;
+    }
+    clear() {
+      this.state.cart = []; this.state.quantityErrors = {}; this.state.notice = 'Your cart is empty.';
+      this.changedCart();
     }
     async checkout() {
       const order = orderFor(this.state);
       if (!this.endpoint || !order) return false;
-      const generation = this.generation, attempt = ++this.attempt;
+      const attempt = ++this.attempt, signature = fingerprint(this.state.cart, this.state.fulfilment);
+      const cart = this.state.cart.map(line => ({ ...line }));
+      const current = () => attempt === this.attempt && signature === fingerprint(this.state.cart, this.state.fulfilment);
+      this.state.busy = true; this.state.phase = 'checking'; this.state.error = ''; this.emit();
       try {
-        if (!this.requestId) this.requestId = this.makeId();
-        if (!UUID.test(this.requestId)) throw new Error('Invalid request ID');
-        this.state.busy = true; this.state.error = ''; this.emit();
-        const result = await this.request(this.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...order, requestId: this.requestId }) });
-        if (generation !== this.generation || attempt !== this.attempt) return false;
+        const names = [...new Set(cart.map(line => line.scientificName))], checked = new Map();
+        let cursor = 0;
+        // Recheck every distinct plant, including restored cart lines, with a
+        // small concurrency limit. No stored identity or price authorises a sale.
+        await Promise.all(Array.from({ length: Math.min(4, names.length) }, async () => {
+          while (cursor < names.length && current()) {
+            const name = names[cursor++];
+            const data = await this.request(this.endpoint + '?plant=' + encodeURIComponent(name), { method: 'GET' }, true);
+            if (!current()) return;
+            if (order.fulfilment === 'post' && data.postageCents !== POSTAGE_CENTS) throw new Error('Postage changed');
+            checked.set(name, validateOffers(data, name));
+          }
+        }));
+        if (!current()) return false;
+        for (const line of cart) {
+          const offer = (checked.get(line.scientificName) || []).find(item => item.itemId === line.itemId && item.size === line.size);
+          if (!offer || !offer.fulfilment.includes(order.fulfilment)) {
+            const error = new Error('Unavailable plant'); error.publicMessage = 'We couldn’t confirm ' + line.scientificName + ' in this size. Remove it from your cart or try again.'; throw error;
+          }
+        }
+        if (!this.requestId || this.requestFingerprint !== signature) {
+          const requestId = this.makeId();
+          if (!UUID.test(requestId)) throw new Error('Invalid request ID');
+          this.requestId = requestId; this.requestFingerprint = signature;
+          this.persist();
+        }
+        this.state.phase = 'opening'; this.emit();
+        const result = await this.request(this.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...order, requestId: this.requestId }) }, true);
+        if (!current()) return false;
         const url = checkoutURL(result.url);
         if (!url) throw new Error('Invalid checkout URL');
-        this.onRedirect(url);
-        return true;
-      } catch (_) {
-        if (generation !== this.generation || attempt !== this.attempt) return false;
-        this.state.busy = false;
-        this.state.error = 'We couldn’t open payment. Please try again, or check availability again if your selection has changed.';
+        this.onRedirect(url); return true;
+      } catch (error) {
+        if (!current()) return false;
+        this.checkoutRequests.forEach(abort => abort.abort()); this.checkoutRequests.clear();
+        this.state.busy = false; this.state.phase = '';
+        if (error.code === 'checkout_already_finished') {
+          this.state.checkoutFinished = true;
+          this.state.error = 'This checkout has already finished. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
+          this.persist();
+        } else if (error.code === 'checkout_expired') {
+          this.requestId = null; this.requestFingerprint = null;
+          this.state.error = 'Your previous checkout expired. Your cart is still here. Select Continue to payment to start a new checkout.';
+          this.persist();
+        } else this.state.error = error.publicMessage || 'We couldn’t open payment. Your cart is still saved. Please try again.';
         this.emit(); return false;
       }
     }
   }
 
-  const api = { PRICES, POSTAGE_CENTS, checkoutReturnMessage, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController };
+  const api = { PRICES, POSTAGE_CENTS, MAX_LINES, STORAGE_KEY, savedCart, fingerprint, checkoutReturnMessage, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
   const doc = root.document, id = value => doc.getElementById(value);
+  let storage = null;
+  try { storage = root.localStorage; } catch (_) { /* Cart still works in memory. */ }
+  function node(tag, className, text) {
+    const element = doc.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
   function renderReturnNotice() {
-    // A return URL is only a navigation hint; it never verifies payment.
-    // Older cached HTML may not yet have this optional acknowledgement.
     const notice = id('checkout-return');
     if (!notice) return;
     const message = checkoutReturnMessage(root.location.search);
-    notice.textContent = message;
-    notice.hidden = !message;
+    notice.textContent = message; notice.hidden = !message;
   }
   function render(state) {
-    const offer = state.offers.find(item => item.size === state.size);
-    doc.querySelectorAll('input[name="plant-size"]').forEach(input => { input.checked = input.value === state.size; input.disabled = state.busy; });
+    // If a cached older HTML page is briefly paired with this script, leave its
+    // disabled payment button in place instead of attaching a different flow.
+    if (!id('cart-lines') || !id('add-to-cart')) return;
+    const active = doc.activeElement;
+    const focusedItem = active && active.dataset && active.dataset.cartQuantity;
+    doc.querySelectorAll('input[name="plant-size"]').forEach(input => { input.checked = input.value === state.size; });
     id('plant-quantity').value = state.quantity;
-    id('plant-quantity').max = '100';
-    id('plant-quantity').disabled = state.busy;
-    id('plant-fulfilment').value = state.fulfilment;
-    id('plant-fulfilment').disabled = state.busy;
-    id('plant-fulfilment').querySelector('[value="post"]').disabled = state.size === '14cm';
-    id('fulfilment-note').textContent = state.fulfilment === 'pickup' ? 'Collect from 140 Auburn Road, Hawthorn.' :
-      'Postage: ' + money(POSTAGE_CENTS) + ' per order, including GST. Delivery details are collected securely at checkout.';
+    const selected = state.offers.find(offer => offer.size === state.size);
     let status = 'Online preorders are being prepared.';
-    if (state.status === 'loading') status = 'Checking preorder options…';
-    if (state.status === 'unavailable' || (state.status === 'ready' && !offer)) status = 'Preordering this size is temporarily unavailable.';
-    if (state.status === 'ready' && offer) status = 'Available to preorder. Availability and timing will be confirmed after you order.';
-    if (state.status === 'error') status = 'Preorder options could not be confirmed.';
-    if (state.status === 'ready' && offer && (!offer.fulfilment.includes(state.fulfilment) || (state.fulfilment === 'post' && state.postageCents === null))) status = 'Preorders are temporarily unavailable for that collection or postage option.';
-    if (state.busy) status = 'Opening secure payment…';
+    if (state.status === 'loading') status = 'Checking this plant…';
+    if (state.status === 'ready' && selected) status = 'Available to preorder. Add a few, then keep exploring.';
+    if (state.status === 'unavailable' || (state.status === 'ready' && !selected)) status = 'This size is temporarily unavailable to preorder.';
+    if (state.status === 'error') status = 'This plant’s preorder options couldn’t be confirmed.';
     id('purchase-status').textContent = status;
-    id('purchase-error').textContent = state.error; id('purchase-error').hidden = !state.error;
-    const order = orderFor(state);
-    id('purchase-button').disabled = !order;
-    id('purchase-button').textContent = state.busy ? 'Opening payment…' : 'Continue to payment';
-    id('purchase-total').hidden = !order;
-    if (order) id('purchase-total').textContent = 'Total ' + money(orderTotalCents(state)) + ' incl. GST';
-    id('availability-retry').hidden = !controller.endpoint || !['error', 'unavailable', 'ready'].includes(state.status) || state.busy;
+    id('purchase-error').textContent = state.selectionError; id('purchase-error').hidden = !state.selectionError;
+    id('add-to-cart').disabled = !state.catalogueReady || state.status !== 'ready' || !selected || !validQuantity(Number(state.quantity));
+    id('availability-retry').hidden = !controller.endpoint || !['error', 'unavailable'].includes(state.status);
+    const fragment = doc.createDocumentFragment();
+    state.cart.forEach(line => {
+      const row = node('li', 'cart-line'); row.dataset.cartItem = line.itemId;
+      const details = node('div', 'cart-line-details');
+      const title = node('a', 'cart-plant-name', line.scientificName);
+      title.href = 'catalogue.html?plant=' + encodeURIComponent(line.scientificName); title.dataset.plant = line.scientificName;
+      details.append(title, node('p', 'cart-format', formatLabel(line.size) + ' · ' + money(PRICES[line.size]) + ' each'));
+      const controls = node('div', 'cart-line-controls'), label = node('label', 'cart-quantity');
+      label.append(node('span', '', 'Quantity'));
+      const input = node('input'); input.type = 'number'; input.inputMode = 'numeric'; input.min = '1'; input.max = '100'; input.step = '1';
+      input.value = Object.hasOwn(state.quantityErrors, line.itemId) ? state.quantityErrors[line.itemId] : line.quantity;
+      input.dataset.cartQuantity = line.itemId; input.setAttribute('aria-label', 'Quantity for ' + line.scientificName + ', ' + formatLabel(line.size));
+      if (Object.hasOwn(state.quantityErrors, line.itemId)) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'cart-error'); }
+      label.append(input);
+      const remove = node('button', 'cart-remove', 'Remove'); remove.type = 'button'; remove.dataset.cartRemove = line.itemId;
+      remove.setAttribute('aria-label', 'Remove ' + line.scientificName + ', ' + formatLabel(line.size));
+      controls.append(label, node('p', 'cart-line-total', money(PRICES[line.size] * line.quantity)), remove);
+      row.append(details, controls); fragment.append(row);
+    });
+    id('cart-lines').replaceChildren(fragment);
+    if (focusedItem) {
+      const replacement = doc.querySelector('[data-cart-quantity="' + focusedItem + '"]');
+      if (replacement) replacement.focus({ preventScroll: true });
+    }
+    const count = state.cart.reduce((sum, line) => sum + line.quantity, 0), hasPots = state.cart.some(line => line.size === '14cm');
+    id('cart-count').textContent = count;
+    id('cart-link').setAttribute('aria-label', 'View cart, ' + count + ' plants');
+    id('cart-empty').hidden = !!count; id('cart-filled').hidden = !count; id('clear-cart').hidden = !count;
+    id('cart-status').textContent = state.notice;
+    id('cart-storage-note').textContent = state.storageNotice; id('cart-storage-note').hidden = !state.storageNotice;
+    id('cart-error').textContent = state.error; id('cart-error').hidden = !state.error;
+    id('cart-fulfilment').value = state.fulfilment;
+    id('cart-fulfilment').querySelector('[value="post"]').disabled = hasPots;
+    id('cart-fulfilment-note').textContent = hasPots ? 'Your cart includes a 14 cm pot, so the whole order is for collection from 140 Auburn Road, Hawthorn.' :
+      state.fulfilment === 'pickup' ? 'Collect your whole order from 140 Auburn Road, Hawthorn.' : 'Flat postage for your whole tubestock order. Delivery details are collected securely at checkout.';
+    const subtotal = state.cart.reduce((sum, line) => sum + PRICES[line.size] * line.quantity, 0);
+    id('cart-subtotal').textContent = money(subtotal);
+    id('cart-delivery-label').textContent = state.fulfilment === 'post' ? 'Postage' : 'Auburn collection';
+    id('cart-delivery').textContent = state.fulfilment === 'post' ? money(POSTAGE_CENTS) : 'No charge';
+    const total = orderTotalCents(state);
+    id('cart-total').textContent = total === null ? 'Check quantities' : money(total);
+    id('cart-checkout').disabled = !controller.endpoint || !orderFor(state);
+    id('cart-checkout').textContent = state.busy ? (state.phase === 'checking' ? 'Checking your cart…' : 'Opening payment…') : 'Continue to payment';
   }
-  const controller = new PurchaseController({
-    endpoint: (root.PLANTS_OF_PLACE_COMMERCE || {}).endpoint,
-    fetcher: root.fetch.bind(root), makeId: () => root.crypto.randomUUID(),
-    onChange: render, onRedirect: url => root.location.assign(url)
-  });
-  renderReturnNotice();
-  root.addEventListener('plantsofplace:selection', event => {
-    renderReturnNotice();
-    return controller.selectPlant(event.detail.plant);
-  });
+  const controller = new PurchaseController({ endpoint: (root.PLANTS_OF_PLACE_COMMERCE || {}).endpoint,
+    fetcher: root.fetch.bind(root), makeId: () => root.crypto.randomUUID(), storage, onChange: render, onRedirect: url => root.location.assign(url) });
+  if (!id('cart-lines') || !id('add-to-cart')) return;
+  renderReturnNotice(); render(controller.state);
+  root.addEventListener('plantsofplace:catalogue', event => controller.setCatalogue(event.detail.taxa));
+  root.addEventListener('plantsofplace:selection', event => { renderReturnNotice(); return controller.selectPlant(event.detail.plant); });
+  root.addEventListener('storage', event => { if (event.key === STORAGE_KEY) controller.restoreFromStorage(event.newValue); });
+  root.addEventListener('pageshow', event => { if (event.persisted) { controller.cancelAttempt(); renderReturnNotice(); controller.emit(); } });
   doc.querySelectorAll('input[name="plant-size"]').forEach(input => input.addEventListener('change', () => controller.choose('size', input.value)));
   id('plant-quantity').addEventListener('input', event => controller.choose('quantity', event.target.value));
-  id('plant-fulfilment').addEventListener('change', event => controller.choose('fulfilment', event.target.value));
   id('availability-retry').addEventListener('click', () => controller.selectPlant(controller.state.plant));
-  id('purchase-form').addEventListener('submit', event => { event.preventDefault(); controller.checkout(); });
+  id('purchase-form').addEventListener('submit', event => { event.preventDefault(); controller.addToCart(); });
+  id('cart-form').addEventListener('submit', event => { event.preventDefault(); controller.checkout(); });
+  id('cart-fulfilment').addEventListener('change', event => controller.chooseFulfilment(event.target.value));
+  id('cart-lines').addEventListener('input', event => { if (event.target.dataset.cartQuantity) controller.updateQuantity(event.target.dataset.cartQuantity, event.target.value); });
+  id('cart-lines').addEventListener('click', event => {
+    const remove = event.target.closest('[data-cart-remove]');
+    if (!remove) return;
+    const rows = controller.state.cart, index = rows.findIndex(line => line.itemId === remove.dataset.cartRemove);
+    const next = (rows[index + 1] || rows[index - 1] || {}).itemId;
+    controller.remove(remove.dataset.cartRemove);
+    const target = next && doc.querySelector('[data-cart-quantity="' + next + '"]');
+    (target || id('cart-title')).focus({ preventScroll: true });
+  });
+  id('clear-cart').addEventListener('click', () => { controller.clear(); id('cart-title').focus({ preventScroll: true }); });
+  id('cart-link').addEventListener('click', event => { event.preventDefault(); id('cart').scrollIntoView({ behavior: 'smooth' }); id('cart-title').focus({ preventScroll: true }); });
 })(typeof window === 'undefined' ? globalThis : window);

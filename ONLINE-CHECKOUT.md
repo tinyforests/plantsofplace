@@ -63,8 +63,9 @@ including the previous AUD18.65 postage; this release does not reprice them.
   cart orders and immutable line snapshots, server-derived totals and GST,
   canonical cart identity and idempotent events. Historical single-item orders
   and their signed webhook handling remain supported.
-- Companion Counter PR: exact species/size picker and a read-only list of paid
-  live preorders. Existing staff pricing and in-person payment methods remain.
+- Counter's exact species/size picker and read-only paid preorder list support
+  historical orders and version 2 cart lines. Existing staff pricing and
+  in-person payment methods remain.
 
 The Stripe implementation planner accepted one-time hosted web Checkout under
 guide `iguide_61VtspV72tUZDFfXu41HkmfFdSmGl`. SDK/API versions are pinned in the
@@ -82,25 +83,47 @@ signed webhook produced exactly one paid test order with the expected contact
 and fulfilment fields. Identical checkout retries returned the same session;
 invalid prices, excessive quantities and posted 14cm pots were rejected.
 
-The server now uses separate restricted live credentials, the live GST rate
-and live signed webhook. The published catalogue's payment button was verified
+That release used separate restricted live credentials, the live GST rate
+and live signed webhook. Its published catalogue's payment button was verified
 through live Stripe Checkout: a 14cm pot showed AUD20 plus AUD2 GST, with
 collection only. Returning without paying displayed the cancelled notice.
 The two unpaid live smoke-test sessions expire naturally; neither charged a
 card or appears in Counter's paid queue. Signed payment processing was tested
-in the sandbox; no live payment was submitted. The sandbox webhook is disabled
-after verification. Cart sandbox work uses the isolated `plant-commerce-test`
-and `plant-checkout-webhook-test` functions with dedicated test configuration,
-without switching production back to test mode. No real customer payment or
-test email was sent during the initial release.
+in the sandbox; no live payment was submitted. No real customer payment or
+test email was sent during that initial release. The totals above describe the
+historical postage rate and are not the new cart totals.
 
-The cart release is prepared for review. Local frontend, database and payment
-adapter tests cover multiple species, one postage charge, mixed-cart pickup,
-trusted offer revalidation and retry safety. Its migration/functions, sandbox
-payment/webhook checks and production checkout must be verified before the
-cart frontend is merged and published. See `supabase/README.md` for the current
-schema and isolated test-function configuration. The historical sandbox totals
-above describe the earlier postage rate and are not the new cart totals.
+Cart release checkpoint, 9 December 2026:
+
+- [Plants PR 6](https://github.com/tinyforests/plantsofplace/pull/6) merged at
+  `72a6b06df35c5ac963c88c483cca4fdade11f95d`. GitHub Pages built that commit
+  successfully. The public exact-name Themeda route, all five versioned JS/CSS
+  files and the 340-taxon JSON matched the reviewed source byte for byte.
+- The cart migration is applied in `etusezzqkjvbyackadag`. Production
+  `plant-commerce` is active at version 14, the production webhook at version
+  10, and the separate test checkout/webhook functions at version 1.
+- Two sandbox carts completed hosted checkout: five tubes across two species,
+  posted for AUD35.95 (AUD3.27 GST), and three tubes plus two pots, collected
+  for AUD57.20 (AUD5.20 GST). SQL independently confirmed both orders paid,
+  both `stripe_livemode=false`, with the exact totals and one verified signed
+  webhook each.
+- A live cart Checkout Session was verified with AUD32.68 before GST,
+  AUD3.27 GST and AUD35.95 total. It remained open and unpaid; no live payment
+  was submitted for this verification. A checkout return URL never supplies
+  payment confirmation.
+- `COMMERCE_TEST_ENABLED=false` was restored after verification. The test
+  offers endpoint returns `enabled:false`; production returns `enabled:true`
+  and `postageCents:1395`. The dedicated test webhook stays active to process
+  signed events for already-open sessions, including expiry. Production was
+  never switched into test mode.
+- [Counter PR 6](https://github.com/tinyforests/gs-counter/pull/6) merged at
+  `d153fad6dcc8b2a5cd3c64fb9ae91e8a6343e88b`, adding paid cart line display
+  alongside historical orders. Sandbox orders remain outside the live queue.
+
+Historical order totals, stock quantities and in-person sales are unchanged.
+See `supabase/README.md` for the current schema and isolated test-function
+configuration. Local checks cover persistent carts, trusted offer revalidation,
+single-charge postage, mixed-cart pickup, retry safety and signed events.
 
 The catalogue versions its local JS/CSS URLs by content hash because Pages can
 cache files for ten minutes. Update those hashes when their contents change;

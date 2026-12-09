@@ -1,6 +1,6 @@
 # Plants of Place preorder backend
 
-`plant-commerce` serves trusted offers and creates Stripe-hosted cart Checkout Sessions. `plant-checkout-webhook` verifies Stripe signatures and records paid preorders privately in Counter's Supabase project. Neither function decrements stock or inserts in-person sales. The new cart migration and functions must be reviewed and deployed together; source changes alone do not alter the current service.
+`plant-commerce` serves trusted offers and creates Stripe-hosted cart Checkout Sessions. `plant-checkout-webhook` verifies Stripe signatures and records paid preorders privately in Counter's Supabase project. Neither function decrements stock or inserts in-person sales. The cart migration and matching functions were deployed together on 9 December 2026; future schema and runtime changes still require a coordinated deployment.
 
 ## Pricing and carts
 
@@ -39,6 +39,8 @@ Register the test signing secret for `https://<project-ref>.supabase.co/function
 
 Both webhook endpoints use API version `2026-11-18.endive` and **snapshot** events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, and `checkout.session.expired`. Only an actual `payment_status=paid` can mark an order paid. Disabling new checkout does not disable processing correctly signed existing payments.
 
+Release checkpoint, 9 December 2026: the cart migration is applied. Production checkout is active at function version 14 and its webhook at version 10; dedicated test functions are version 1. Sandbox posted and mixed-pickup carts were paid at $35.95 and $57.20 respectively, each independently verified in SQL with test mode and one signed webhook. A live $35.95 session was verified open/unpaid; no live verification payment was submitted. `COMMERCE_TEST_ENABLED=false` now disables new sandbox checkout, while the dedicated test webhook remains active for signed events from existing sessions. Production GET remains enabled with `postageCents:1395`. The published frontend assets match reviewed Plants PR 6. Full release evidence is recorded in [ONLINE-CHECKOUT.md](../ONLINE-CHECKOUT.md).
+
 ## Private order schema and compatibility
 
 New requests, including the legacy single-item HTTP payload, create version 2 rows in `plant_cart_orders`. Each immutable `line_items` JSONB snapshot contains `item_id`, exact `scientific_name`, `plant_size`, `quantity`, `unit_price_cents`, `unit_gst_cents`, `subtotal_cents`, `tax_cents`, and gross `total_cents`. Header subtotal/tax/total include postage once. `shipping_cents` is the base amount; `shipping_gst_cents` is generated. Payment status, contact/shipping data and timestamps use the same names as the historical table.
@@ -67,6 +69,6 @@ deno check --config supabase/functions/deno.json supabase/functions/plant-commer
 deno test --config supabase/functions/deno.json supabase/tests/stripe-signature.test.ts
 ```
 
-Tests exercise isolated PGlite migrations, permissions, hash/amount validation, historical compatibility and duplicate events. The real frontend controller runs through mocked payment adapters with actual 680 offers. Real Stripe SDK tests verify cryptographic signatures and cart parameter serialization without making API calls. Deployment still needs separate sandbox cart payments and webhook verification before changing the public service.
+Tests exercise isolated PGlite migrations, permissions, hash/amount validation, historical compatibility and duplicate events. The real frontend controller runs through mocked payment adapters with actual 680 offers. Real Stripe SDK tests verify cryptographic signatures and cart parameter serialization without making API calls. The deployed cart release also passed separate hosted sandbox payment and signed webhook verification. Repeat those checks with isolated test functions for future payment changes before updating production.
 
 References: [manual TaxRates](https://docs.stripe.com/tax/tax-rates), [nullable TaxRate type](https://docs.stripe.com/api/tax_rates/object), [Checkout line limit](https://docs.stripe.com/api/checkout/sessions/create), [Stripe webhook verification](https://docs.stripe.com/webhooks), [Supabase Stripe webhooks](https://supabase.com/docs/guides/functions/examples/stripe-webhooks).

@@ -274,7 +274,22 @@
     }
   }
 
-  const api = { PRICES, POSTAGE_CENTS, MAX_LINES, STORAGE_KEY, savedCart, fingerprint, checkoutReturnMessage, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController };
+  function bindCartNavigation(controller, browser) {
+    const id = value => browser.document.getElementById(value);
+    function showCart() {
+      const reducedMotion = browser.matchMedia && browser.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      id('cart').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      id('cart-title').focus({ preventScroll: true });
+    }
+    id('purchase-form').addEventListener('submit', event => {
+      event.preventDefault();
+      // addToCart renders the updated cart synchronously before returning true.
+      if (controller.addToCart()) showCart();
+    });
+    id('cart-link').addEventListener('click', event => { event.preventDefault(); showCart(); });
+  }
+
+  const api = { PRICES, POSTAGE_CENTS, MAX_LINES, STORAGE_KEY, savedCart, fingerprint, checkoutReturnMessage, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController, bindCartNavigation };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
   const doc = root.document, id = value => doc.getElementById(value);
@@ -365,7 +380,7 @@
   doc.querySelectorAll('input[name="plant-size"]').forEach(input => input.addEventListener('change', () => controller.choose('size', input.value)));
   id('plant-quantity').addEventListener('input', event => controller.choose('quantity', event.target.value));
   id('availability-retry').addEventListener('click', () => controller.selectPlant(controller.state.plant));
-  id('purchase-form').addEventListener('submit', event => { event.preventDefault(); controller.addToCart(); });
+  bindCartNavigation(controller, root);
   id('cart-form').addEventListener('submit', event => { event.preventDefault(); controller.checkout(); });
   id('cart-fulfilment').addEventListener('change', event => controller.chooseFulfilment(event.target.value));
   id('cart-lines').addEventListener('input', event => { if (event.target.dataset.cartQuantity) controller.updateQuantity(event.target.dataset.cartQuantity, event.target.value); });
@@ -379,5 +394,4 @@
     (target || id('cart-title')).focus({ preventScroll: true });
   });
   id('clear-cart').addEventListener('click', () => { controller.clear(); id('cart-title').focus({ preventScroll: true }); });
-  id('cart-link').addEventListener('click', event => { event.preventDefault(); id('cart').scrollIntoView({ behavior: 'smooth' }); id('cart-title').focus({ preventScroll: true }); });
 })(typeof window === 'undefined' ? globalThis : window);

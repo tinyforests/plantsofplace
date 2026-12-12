@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { PRICES, POSTAGE_CENTS, MAX_LINES, STORAGE_KEY, savedCart, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController } = require('../purchase.js');
+const { PRICES, POSTAGE_CENTS, MAX_LINES, STORAGE_KEY, savedCart, validEndpoint, checkoutURL, validateOffers, orderFor, orderTotalCents, PurchaseController, bindCartNavigation } = require('../purchase.js');
 const productionOffers = require('../supabase/functions/_shared/offers.json');
 const { taxa } = require('../data/email-species.json');
 const endpoint = 'https://testproject.supabase.co/functions/v1/plant-commerce';
@@ -23,6 +23,46 @@ async function add(ui, name = 'Themeda triandra', size = 'tubestock', quantity =
   return ui.state.cart.find(line => line.scientificName === name && line.size === size);
 }
 const snapshot = ui => JSON.parse(JSON.stringify(ui.state.cart));
+
+test('successful Add to cart reveals the rendered cart without a focus jump, respecting reduced motion', async () => {
+  for (const reducedMotion of [false, true]) {
+    const movements = [], focus = [], elements = {
+      'purchase-form': new EventTarget(), 'cart-link': new EventTarget(),
+      cart: { scrollIntoView: options => movements.push({ options, renderedQuantity }) },
+      'cart-title': { focus: options => focus.push(options) }
+    };
+    let renderedQuantity = 0;
+    const ui = controller(defaultFetcher, { onChange: state => { renderedQuantity = state.cart.reduce((sum, line) => sum + line.quantity, 0); } });
+    bindCartNavigation(ui, {
+      document: { getElementById: id => elements[id] },
+      matchMedia: query => { assert.equal(query, '(prefers-reduced-motion: reduce)'); return { matches: reducedMotion }; }
+    });
+    const submit = () => {
+      const event = new Event('submit', { cancelable: true });
+      elements['purchase-form'].dispatchEvent(event);
+      assert.equal(event.defaultPrevented, true);
+    };
+    await ui.selectPlant(taxa.find(plant => plant.scientificName === 'Themeda triandra'));
+    ui.choose('quantity', '2'); submit();
+    assert.deepEqual(movements, [{ options: { behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' }, renderedQuantity: 2 }]);
+    assert.deepEqual(focus, [{ preventScroll: true }]);
+
+    ui.choose('quantity', '0'); submit(); // Invalid quantity stays at the form.
+    ui.choose('quantity', '100'); submit(); // Existing two plus 100 exceeds the limit.
+    assert.equal(ui.state.cart[0].quantity, 2);
+    assert.equal(movements.length, 1); assert.equal(focus.length, 1);
+    ui.updateQuantity(ui.state.cart[0].itemId, '3');
+    ui.chooseFulfilment('pickup'); ui.clear();
+    await ui.selectPlant(null); submit(); // Unavailable selection never navigates.
+    assert.equal(movements.length, 1); assert.equal(focus.length, 1);
+
+    const click = new Event('click', { cancelable: true });
+    elements['cart-link'].dispatchEvent(click);
+    assert.equal(click.defaultPrevented, true);
+    assert.equal(movements.length, 2); assert.equal(focus.length, 2);
+    assert.deepEqual(movements[1].options, { behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+});
 
 test('all 680 real backend offers match the exact catalogue taxa and approved prices', async () => {
   const ui = controller();

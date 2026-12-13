@@ -123,6 +123,9 @@
     taxa = data.taxa;
     root.dispatchEvent(new CustomEvent('plantsofplace:catalogue', { detail: { taxa } }));
     byId('plant-search').disabled = false;
+    // Community pages link here with ?q=EVC <code> to pre-filter the list.
+    const query = new URLSearchParams(root.location.search).get('q');
+    if (query) byId('plant-search').value = query.slice(0, 80);
     selectFromURL(false);
   }).catch(() => {
     byId('catalogue-error').hidden = false;

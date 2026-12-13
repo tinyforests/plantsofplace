@@ -1,0 +1,335 @@
+#!/usr/bin/env node
+'use strict';
+
+// Builds static, crawlable pages from the production catalogue so search
+// engines can index every plant and plant community:
+//   plants/index.html, plants/<slug>/index.html
+//   communities/index.html, communities/<code>-<slug>/index.html
+//   sitemap.xml, robots.txt, 404.html
+// Re-run after data/email-species.json or offers.json changes:
+//   node scripts/build-seo-pages.cjs
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = 'https://plantsofplace.com';
+const TODAY = new Date().toISOString().slice(0, 10);
+const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/email-species.json'), 'utf8'));
+const offers = JSON.parse(fs.readFileSync(path.join(ROOT, 'supabase/functions/_shared/offers.json'), 'utf8'));
+
+const nameKey = v => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const slugify = v => nameKey(v).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const money = cents => '$' + (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
+const jsonld = obj => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
+
+const LAYER_ORDER = ['canopy', 'sub-canopy', 'mid-storey', 'shrub', 'ground', 'herb'];
+function layerInfo(raw) {
+  const k = nameKey(raw);
+  if (k.startsWith('canopy')) return { key: 'canopy', label: 'Canopy' };
+  if (k.startsWith('sub-canopy')) return { key: 'sub-canopy', label: 'Sub-canopy' };
+  if (k.startsWith('mid')) return { key: 'mid-storey', label: 'Mid-storey' };
+  if (k.startsWith('shrub')) return { key: 'shrub', label: 'Shrub layer' };
+  if (k.startsWith('ground')) return { key: 'ground', label: 'Ground layer' };
+  if (k.startsWith('herb')) return { key: 'herb', label: 'Herb layer' };
+  return { key: k, label: raw };
+}
+const LAYER_NOUN = { canopy: 'canopy tree', 'sub-canopy': 'sub-canopy plant', 'mid-storey': 'mid-storey plant', shrub: 'shrub', ground: 'ground-layer plant', herb: 'herb-layer plant' };
+
+// Descriptions only where the studio has already written them (homepage copy).
+const EVC_DESC = {
+  47: 'The moist, fertile forest of the eastern gully slopes — Hawthorn, Kew, Surrey Hills. A peppermint-and-stringybark canopy over a grassy, lily-rich floor. One of the leafiest communities Melbourne ever grew.',
+  55: 'The open woodland of the volcanic plains — widely spaced Yellow Box and Grey Box over a sea of Kangaroo Grass and lilies. Drier, sunnier, and one of the most cleared communities in the state.'
+};
+
+// ---------- model ----------
+const offersBy = new Map();
+for (const o of offers) {
+  const k = nameKey(o.scientificName);
+  if (!offersBy.has(k)) offersBy.set(k, []);
+  offersBy.get(k).push(o);
+}
+const plants = catalogue.taxa.map(t => {
+  const layers = [...new Map(t.layers.map(layerInfo).map(l => [l.key, l])).values()];
+  return {
+    sci: t.scientificName.trim().replace(/\s+/g, ' '),
+    commons: t.commonNames,
+    common: t.commonNames[0] || t.scientificName,
+    layers,
+    evcs: t.evcs,
+    slug: slugify(t.scientificName),
+    offers: (offersBy.get(nameKey(t.scientificName)) || []).sort((a, b) => a.priceCents - b.priceCents)
+  };
+}).sort((a, b) => a.sci.localeCompare(b.sci));
+const slugs = new Set(plants.map(p => p.slug));
+if (slugs.size !== plants.length) throw new Error('Duplicate plant slug');
+
+const evcMap = new Map();
+for (const p of plants) for (const e of p.evcs) {
+  if (!evcMap.has(e.code)) evcMap.set(e.code, { code: e.code, name: e.name, slug: slugify(e.name) + '-evc-' + e.code, plants: [] });
+  evcMap.get(e.code).plants.push(p);
+}
+const evcs = [...evcMap.values()].sort((a, b) => a.name.localeCompare(b.name) || Number(a.code) - Number(b.code));
+
+const plantURL = p => '/plants/' + p.slug + '/';
+const evcURL = e => '/communities/' + e.slug + '/';
+const buyURL = p => '/catalogue.html?plant=' + encodeURIComponent(p.sci);
+
+// ---------- shared chrome ----------
+const ORG = {
+  '@type': 'GardenStore',
+  '@id': SITE + '/#nursery',
+  name: 'Plants of Place',
+  description: 'Indigenous plant micro-nursery by Gardener & Son, matching plants to the ecological vegetation class (EVC) of your address.',
+  url: SITE + '/',
+  image: SITE + '/og-image.png',
+  parentOrganization: { '@type': 'Organization', name: 'Gardener & Son', url: 'https://gardenerandson.com' },
+  address: { '@type': 'PostalAddress', streetAddress: '140 Auburn Road', addressLocality: 'Hawthorn', addressRegion: 'VIC', addressCountry: 'AU' },
+  areaServed: { '@type': 'Country', name: 'Australia' }
+};
+
+const CSS = `
+:root{--soil:#2C3526;--paper:#FFF0DC;--card:#FAF2E1;--growth:#7C9A52;--leaf:#A8C285;--brass:#B49A63;--soil-70:rgba(44,53,38,.7);--soil-15:rgba(44,53,38,.15)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--soil);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.top{background:var(--soil);color:var(--paper)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.35rem}
+.brand small{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
+.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--soil);color:var(--paper);padding:48px 0 64px}
+.crumbs{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;opacity:.7;margin-bottom:28px}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--leaf)}
+h1{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;margin:14px 0 10px;letter-spacing:-.01em}
+.sci{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);opacity:.9}
+.aka{margin-top:10px;opacity:.75;font-size:.95rem}
+.lede{max-width:62ch;margin-top:22px;font-size:1.08rem;opacity:.92}
+main{padding:56px 0 72px}
+section+section{margin-top:56px}
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;margin-bottom:18px}
+h3{font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 12px;color:var(--soil-70)}
+p+p{margin-top:12px}
+.buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 18px}
+.offer{background:var(--card);border:1px solid var(--soil-15);border-radius:4px;padding:18px 20px}
+.offer b{display:block;font-size:1.05rem}.offer .price{font-family:'Fraunces',serif;font-size:1.8rem;margin:4px 0}
+.offer small{color:var(--soil-70)}
+.cta{display:inline-block;background:var(--soil);color:var(--paper);text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600}
+.cta:hover{background:var(--growth)}
+.note{color:var(--soil-70);font-size:.88rem;margin-top:12px}
+ul.links{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
+ul.links li{border-top:1px solid var(--soil-15);padding:10px 0}
+ul.links a{text-decoration:none;display:block}
+ul.links a:hover .n{text-decoration:underline}
+ul.links .n{font-weight:500}
+ul.links .s{display:block;font-family:'Fraunces',serif;font-style:italic;color:var(--soil-70);font-size:.95rem}
+.letters{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:'IBM Plex Mono',monospace;margin-bottom:12px}
+.letters a{text-decoration:none}
+.prose{max-width:66ch}
+footer{background:var(--soil);color:var(--paper);padding:48px 0;font-size:.9rem}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+footer h4{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:10px;font-weight:400}
+footer ul{list-style:none}footer li{margin:4px 0}footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .fine{margin-top:32px;opacity:.6;font-size:.78rem}
+`;
+
+function page({ title, description, canonical, body, schema = [], hero }) {
+  return `<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${SITE}${canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plants of Place">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${SITE}${canonical}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2C3526">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,wght@0,400;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>${CSS.replace(/\n/g, '')}</style>
+${schema.map(jsonld).join('\n')}
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><b>Plants of Place</b><small>Gardener &amp; Son</small></a>
+<nav aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Preorder</a></nav>
+</div></header>
+<div class="hero"><div class="wrap">${hero}</div></div>
+<main><div class="wrap">${body}</div></main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Plants of Place</h4><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
+<div><h4>Collect from</h4><p>Auburn studio · Hawthorn<br>140 Auburn Road, Hawthorn VIC</p></div>
+<div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li></ul></div>
+<div><h4>The ecosystem</h4><ul><li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li><li><a href="https://findmyevc.com">Find My EVC</a></li><li><a href="https://ecologicalregistry.org">Ecological Registry</a></li><li><a href="https://guide.gardenerandson.com">Field Guide</a></li></ul></div>
+</div>
+<p class="fine">Gardener &amp; Son works on the unceded lands of the Wurundjeri Woi-wurrung people of the Kulin Nation. Sovereignty was never ceded.<br>Palettes drawn from Victorian EVC benchmarks.</p>
+</div></footer>
+</body>
+</html>
+`;
+}
+
+const crumbs = items => '<nav class="crumbs" aria-label="Breadcrumb">' + items.map(([n, u]) => u ? `<a href="${u}">${esc(n)}</a>` : esc(n)).join(' / ') + '</nav>';
+const crumbSchema = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(u ? { item: SITE + u } : {}) })) });
+const plantLi = p => `<li><a href="${plantURL(p)}"><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`;
+const listJoin = arr => arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+
+function write(rel, html) {
+  const file = path.join(ROOT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+// Clear previously generated pages so removed taxa don't linger.
+for (const dir of ['plants', 'communities']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+
+// ---------- plant pages ----------
+for (const p of plants) {
+  const layer = p.layers[0];
+  const noun = LAYER_NOUN[layer.key] || 'plant';
+  const n = p.evcs.length;
+  const nameFull = p.common === p.sci ? p.sci : `${p.common} (${p.sci})`;
+  const evcNames = p.evcs.map(e => e.name);
+  const title = (p.common === p.sci ? p.sci : `${p.common} (${p.sci})`) + ' | Plants of Place';
+  const tube = p.offers.find(o => o.size === 'tubestock');
+  const pot = p.offers.find(o => o.size === '14cm');
+  let description = `${nameFull}: an indigenous ${noun} of Victoria, found in ${n === 1 ? evcNames[0] : n + ' plant communities'}. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn, Melbourne.`;
+  if (description.length > 160) description = `${nameFull}: indigenous ${noun} of Victoria. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn.`;
+
+  // Companions: plants sharing the most communities.
+  const shared = new Map();
+  for (const e of p.evcs) for (const q of evcMap.get(e.code).plants) if (q !== p) shared.set(q, (shared.get(q) || 0) + 1);
+  const companions = [...shared.entries()].sort((a, b) => b[1] - a[1] || a[0].sci.localeCompare(b[0].sci)).slice(0, 12).map(x => x[0]);
+
+  const offerCards = [
+    tube && `<div class="offer"><b>Tubestock</b><div class="price">${money(tube.priceCents)}</div><small>Posted within Australia (flat $13.95 per order) or collected from Hawthorn.</small></div>`,
+    pot && `<div class="offer"><b>14 cm pot</b><div class="price">${money(pot.priceCents)}</div><small>Collect from our Auburn studio, 140 Auburn Road, Hawthorn.</small></div>`
+  ].filter(Boolean).join('');
+
+  const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) +
+    `<span class="eyebrow">${esc(p.layers.map(l => l.label).join(' · '))} · Indigenous to Victoria</span>
+<h1>${esc(p.common)}</h1>
+${p.common !== p.sci ? `<p class="sci">${esc(p.sci)}</p>` : ''}
+${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.slice(1)))}.</p>` : ''}
+<p class="lede">${esc(nameFull)} is a ${esc(noun)} indigenous to Victoria. It belongs to ${n === 1 ? 'the ' + esc(evcNames[0]) + ' plant community' : n + ' of the plant communities (EVCs) in our palettes'} — the ecological vegetation that grew here before the streets did. Plant it with the community it belongs to, layer by layer.</p>`;
+
+  const body = `
+<section aria-labelledby="buy">
+<h2 id="buy">Preorder ${esc(p.common)}</h2>
+${offerCards ? `<div class="buy">${offerCards}</div>` : ''}
+<a class="cta" href="${buyURL(p)}">Preorder in the catalogue →</a>
+<p class="note">Prices in AUD, including GST. Preorders are paid in full; we confirm availability and timing after you order.</p>
+</section>
+<section aria-labelledby="communities">
+<h2 id="communities">Plant ${n === 1 ? 'community' : 'communities'}</h2>
+<p class="prose">${esc(p.common)} is listed in the ${n === 1 ? 'planting palette' : 'planting palettes'} for ${n === 1 ? 'this ecological vegetation class' : 'these ecological vegetation classes'}. Not sure which one is yours? <a href="https://findmyevc.com">Find your EVC</a> from your address.</p>
+<ul class="links">${p.evcs.map(e => `<li><a href="${evcURL(evcMap.get(e.code))}"><span class="n">${esc(e.name)}</span><span class="s">EVC ${esc(e.code)} · ${evcMap.get(e.code).plants.length} plants</span></a></li>`).join('')}</ul>
+</section>
+${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows alongside</h2><ul class="links">${companions.map(plantLi).join('')}</ul></section>` : ''}`;
+
+  const schema = [
+    {
+      '@context': 'https://schema.org', '@type': 'Product',
+      name: p.common === p.sci ? p.sci : `${p.common} (${p.sci})`,
+      alternateName: [p.sci, ...p.commons.slice(1)].filter(x => x !== p.common),
+      description,
+      category: 'Indigenous plants',
+      url: SITE + plantURL(p),
+      brand: { '@type': 'Brand', name: 'Plants of Place' },
+      offers: p.offers.map(o => ({
+        '@type': 'Offer', sku: o.itemId, name: o.size === 'tubestock' ? 'Tubestock' : '14 cm pot',
+        price: (o.priceCents / 100).toFixed(2), priceCurrency: 'AUD',
+        availability: o.preorder ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+        url: SITE + buyURL(p), seller: { '@id': SITE + '/#nursery' }
+      }))
+    },
+    crumbSchema([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]])
+  ];
+  if (!schema[0].offers.length) delete schema[0].offers;
+  write(`plants/${p.slug}/index.html`, page({ title, description, canonical: plantURL(p), hero, body, schema }));
+}
+
+// ---------- plants A–Z ----------
+{
+  const groups = new Map();
+  for (const p of plants) { const L = p.sci[0].toUpperCase(); if (!groups.has(L)) groups.set(L, []); groups.get(L).push(p); }
+  const hero = crumbs([['Plants of Place', '/'], ['Plants', null]]) +
+    `<span class="eyebrow">Plants A–Z</span><h1>Indigenous plants of Victoria</h1>
+<p class="lede">All ${plants.length} indigenous plants in our palettes, from canopy trees to lilies and tussock grasses. Each one belongs to a plant community. Preorder as tubestock or 14 cm pots, posted or collected from Hawthorn, Melbourne.</p>`;
+  const body = `<nav class="letters" aria-label="Jump to letter">${[...groups.keys()].map(L => `<a href="#${L}">${L}</a>`).join('')}</nav>` +
+    [...groups.entries()].map(([L, ps]) => `<section aria-labelledby="${L}"><h3 id="${L}">${L}</h3><ul class="links">${ps.map(plantLi).join('')}</ul></section>`).join('');
+  write('plants/index.html', page({
+    title: 'Indigenous plants of Victoria A–Z | Plants of Place',
+    description: `Browse ${plants.length} indigenous Victorian plants by botanical and common name — trees, shrubs, grasses and lilies, each matched to its plant community. Preorder online or collect in Hawthorn.`,
+    canonical: '/plants/', hero, body,
+    schema: [crumbSchema([['Plants of Place', '/'], ['Plants', null]])]
+  }));
+}
+
+// ---------- community pages ----------
+for (const e of evcs) {
+  const byLayer = new Map();
+  for (const p of e.plants.slice().sort((a, b) => a.common.localeCompare(b.common))) {
+    const l = p.layers[0];
+    if (!byLayer.has(l.key)) byLayer.set(l.key, { label: l.label, plants: [] });
+    byLayer.get(l.key).plants.push(p);
+  }
+  const layers = [...byLayer.entries()].sort((a, b) => LAYER_ORDER.indexOf(a[0]) - LAYER_ORDER.indexOf(b[0]));
+  const desc = EVC_DESC[e.code];
+  const hero = crumbs([['Plants of Place', '/'], ['Plant communities', '/communities/'], [e.name, null]]) +
+    `<span class="eyebrow">EVC ${esc(e.code)} · Plant community</span><h1>${esc(e.name)}</h1>
+<p class="lede">${desc ? esc(desc) + ' ' : ''}The ${esc(e.name)} planting palette: ${e.plants.length} indigenous plants, from ${esc(layers[0][1].label.toLowerCase())} to ${esc(layers[layers.length - 1][1].label.toLowerCase())}.</p>`;
+  const body = `<section class="prose"><p>Ecological vegetation classes (EVCs) describe the plant communities that grew across Victoria before clearing. If your garden sits in ${esc(e.name)} (EVC ${esc(e.code)}), these are the plants that belong there. <a href="https://findmyevc.com">Check your address on Find My EVC</a>.</p></section>` +
+    layers.map(([, g]) => `<section aria-label="${esc(g.label)}"><h3>${esc(g.label)} · ${g.plants.length}</h3><ul class="links">${g.plants.map(plantLi).join('')}</ul></section>`).join('') +
+    `<section><a class="cta" href="/catalogue.html?q=${encodeURIComponent('EVC ' + e.code + ' ' + e.name)}">Preorder plants for ${esc(e.name)} →</a></section>`;
+  write(`communities/${e.slug}/index.html`, page({
+    title: `${e.name} (EVC ${e.code}) plant list | Plants of Place`,
+    description: `${e.plants.length} indigenous plants for ${e.name} (EVC ${e.code}), from canopy to herb layer. Preorder tubestock online or collect in Hawthorn, Melbourne.`,
+    canonical: evcURL(e), hero, body,
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: `${e.name} (EVC ${e.code}) plant list`, numberOfItems: e.plants.length, itemListElement: e.plants.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.common, url: SITE + plantURL(p) })) },
+      crumbSchema([['Plants of Place', '/'], ['Plant communities', '/communities/'], [e.name, null]])
+    ]
+  }));
+}
+
+// ---------- communities index ----------
+write('communities/index.html', page({
+  title: 'Victorian plant communities (EVCs) | Plants of Place',
+  description: `Indigenous plant lists for ${evcs.length} Victorian ecological vegetation classes (EVCs), from Valley Grassy Forest to Plains Grassy Woodland and Coastal Saltmarsh.`,
+  canonical: '/communities/',
+  hero: crumbs([['Plants of Place', '/'], ['Plant communities', null]]) +
+    `<span class="eyebrow">Ecological vegetation classes</span><h1>Plant communities</h1><p class="lede">Every garden begins with a place. Find the plant community your garden belongs to, then plant it layer by layer.</p>`,
+  body: `<ul class="links">${evcs.map(e => `<li><a href="${evcURL(e)}"><span class="n">${esc(e.name)}</span><span class="s">EVC ${esc(e.code)} · ${e.plants.length} plants</span></a></li>`).join('')}</ul>`,
+  schema: [crumbSchema([['Plants of Place', '/'], ['Plant communities', null]])]
+}));
+
+// ---------- 404 ----------
+write('404.html', page({
+  title: 'Page not found | Plants of Place', description: 'This page could not be found.', canonical: '/404.html',
+  hero: `<span class="eyebrow">404</span><h1>This path has gone to seed.</h1>`,
+  body: `<p class="prose">Try <a href="/plants/">all plants A–Z</a>, <a href="/communities/">plant communities</a> or the <a href="/catalogue.html">preorder catalogue</a>.</p>`
+}).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"'));
+
+// ---------- sitemap + robots ----------
+const urls = ['/', '/catalogue.html', '/plants/', '/communities/', ...evcs.map(evcURL), ...plants.map(plantURL)];
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+module.exports = { plants, evcs };
+console.log(`Built ${plants.length} plant pages, ${evcs.length} community pages, ${urls.length} sitemap URLs.`);

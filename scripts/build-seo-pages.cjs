@@ -17,6 +17,14 @@ const SITE = 'https://plantsofplace.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/email-species.json'), 'utf8'));
 const offers = JSON.parse(fs.readFileSync(path.join(ROOT, 'supabase/functions/_shared/offers.json'), 'utf8'));
+// Plant photos: commercially usable licences only (CC0, CC BY, CC BY-SA), credited per photo.
+const IMG_FILE = path.join(ROOT, 'data/plant-images.json');
+const images = fs.existsSync(IMG_FILE) ? JSON.parse(fs.readFileSync(IMG_FILE, 'utf8')).photos : {};
+const LICENCES = {
+  'cc0': ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
+  'cc-by': ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
+  'cc-by-sa': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/']
+};
 
 const nameKey = v => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase();
 const slugify = v => nameKey(v).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -59,6 +67,7 @@ const plants = catalogue.taxa.map(t => {
     layers,
     evcs: t.evcs,
     slug: slugify(t.scientificName),
+    img: (img => img && LICENCES[img.license] ? img : null)(images[t.scientificName]),
     offers: (offersBy.get(nameKey(t.scientificName)) || []).sort((a, b) => a.priceCents - b.priceCents)
   };
 }).sort((a, b) => a.sci.localeCompare(b.sci));
@@ -98,7 +107,7 @@ a{color:inherit}
 .top{background:var(--soil);color:var(--paper)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
 .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
-.brand b{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.35rem}
+.brand b{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.35rem;-webkit-text-stroke:.028em currentColor;paint-order:stroke fill;letter-spacing:.012em}
 .brand small{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
 .top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
 .top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
@@ -122,6 +131,15 @@ p+p{margin-top:12px}
 .cta{display:inline-block;background:var(--soil);color:var(--paper);text-decoration:none;padding:14px 22px;font-weight:600}
 .cta:hover{background:var(--growth)}
 .note{color:var(--soil-70);font-size:.88rem;margin-top:12px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.photo{margin:0}.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:rgba(255,240,220,.08)}
+.photo figcaption,.credit{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.04em;opacity:.7;margin-top:8px;line-height:1.5}
+.photo figcaption a,.credit a{color:inherit}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.photo{order:-1}.photo img{aspect-ratio:4/3}}
+ul.links a.has-th{display:grid;grid-template-columns:56px 1fr;gap:0 14px;align-items:center}
+ul.links .th{grid-row:span 2;width:56px;height:56px;background:var(--card);overflow:hidden}
+ul.links .th img{width:100%;height:100%;object-fit:cover;display:block}
+.credits{list-style:none;font-size:.88rem}.credits li{border-top:1px solid var(--soil-15);padding:8px 0}
 ul.links{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
 ul.links li{border-top:1px solid var(--soil-15);padding:10px 0}
 ul.links a{text-decoration:none;display:block}
@@ -138,7 +156,7 @@ footer ul{list-style:none}footer li{margin:4px 0}footer a{text-decoration:none}f
 footer .fine{margin-top:32px;opacity:.6;font-size:.78rem}
 `;
 
-function page({ title, description, canonical, body, schema = [], hero }) {
+function page({ title, description, canonical, body, schema = [], hero, ogImage }) {
   return `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -153,7 +171,7 @@ function page({ title, description, canonical, body, schema = [], hero }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${canonical}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${ogImage || SITE + '/og-image.png'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2C3526">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -174,7 +192,7 @@ ${schema.map(jsonld).join('\n')}
 <div class="cols">
 <div><h4>Plants of Place</h4><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
 <div><h4>Collect from</h4><p>Auburn studio · Hawthorn<br>140 Auburn Road, Hawthorn VIC</p></div>
-<div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li></ul></div>
+<div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li></ul></div>
 <div><h4>The ecosystem</h4><ul><li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li><li><a href="https://findmyevc.com">Find My EVC</a></li><li><a href="https://ecologicalregistry.org">Ecological Registry</a></li><li><a href="https://guide.gardenerandson.com">Field Guide</a></li></ul></div>
 </div>
 <p class="fine">Gardener &amp; Son works on the unceded lands of the Wurundjeri Woi-wurrung people of the Kulin Nation. Sovereignty was never ceded.<br>Palettes drawn from Victorian EVC benchmarks.</p>
@@ -186,7 +204,15 @@ ${schema.map(jsonld).join('\n')}
 
 const crumbs = items => '<nav class="crumbs" aria-label="Breadcrumb">' + items.map(([n, u]) => u ? `<a href="${u}">${esc(n)}</a>` : esc(n)).join(' / ') + '</nav>';
 const crumbSchema = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(u ? { item: SITE + u } : {}) })) });
-const plantLi = p => `<li><a href="${plantURL(p)}"><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`;
+const credit = img => {
+  const [lic, licUrl] = LICENCES[img.license];
+  const who = String(img.attribution || '').replace(/^\(c\)\s*/i, '').replace(/,\s*some rights reserved.*$/i, '').replace(/,\s*no rights reserved.*$/i, '').trim() || 'iNaturalist contributor';
+  return `Photo: <a href="https://www.inaturalist.org/photos/${img.photo_id}" rel="nofollow">${esc(who)}</a> · <a href="${licUrl}" rel="license nofollow">${lic}</a> · via iNaturalist`;
+};
+const thumb = (img, size = 'small') => img ? img.url.replace(/\/medium\./, '/' + size + '.') : '';
+const plantLi = p => p.img
+  ? `<li><a class="has-th" href="${plantURL(p)}"><span class="th"><img src="${thumb(p.img)}" alt="" loading="lazy" width="56" height="56"></span><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`
+  : `<li><a href="${plantURL(p)}"><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`;
 const listJoin = arr => arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
 
 function write(rel, html) {
@@ -195,7 +221,7 @@ function write(rel, html) {
   fs.writeFileSync(file, html);
 }
 // Clear previously generated pages so removed taxa don't linger.
-for (const dir of ['plants', 'communities']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+for (const dir of ['plants', 'communities', 'credits']) fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
 
 // ---------- plant pages ----------
 for (const p of plants) {
@@ -220,12 +246,14 @@ for (const p of plants) {
     pot && `<div class="offer"><b>14 cm pot</b><div class="price">${money(pot.priceCents)}</div><small>Collect from our Auburn studio, 140 Auburn Road, Hawthorn.</small></div>`
   ].filter(Boolean).join('');
 
-  const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) +
-    `<span class="eyebrow">${esc(p.layers.map(l => l.label).join(' · '))} · Indigenous to Victoria</span>
+  const heroText = `<span class="eyebrow">${esc(p.layers.map(l => l.label).join(' · '))} · Indigenous to Victoria</span>
 <h1>${esc(p.common)}</h1>
 ${p.common !== p.sci ? `<p class="sci">${esc(p.sci)}</p>` : ''}
 ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.slice(1)))}.</p>` : ''}
 <p class="lede">${esc(nameFull)} is a ${esc(noun)} indigenous to Victoria. It belongs to ${n === 1 ? 'the ' + esc(evcNames[0]) + ' plant community' : n + ' of the plant communities (EVCs) in our palettes'} — the ecological vegetation that grew here before the streets did. Plant it with the community it belongs to, layer by layer.</p>`;
+  const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) + (p.img
+    ? `<div class="hero-grid"><div>${heroText}</div><figure class="photo"><img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"><figcaption>${credit(p.img)}</figcaption></figure></div>`
+    : heroText);
 
   const body = `
 <section aria-labelledby="buy">
@@ -248,6 +276,7 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
       alternateName: [p.sci, ...p.commons.slice(1)].filter(x => x !== p.common),
       description,
       category: 'Indigenous plants',
+      ...(p.img ? { image: p.img.url } : {}),
       url: SITE + plantURL(p),
       brand: { '@type': 'Brand', name: 'Plants of Place' },
       offers: p.offers.map(o => ({
@@ -260,7 +289,7 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
     crumbSchema([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]])
   ];
   if (!schema[0].offers.length) delete schema[0].offers;
-  write(`plants/${p.slug}/index.html`, page({ title, description, canonical: plantURL(p), hero, body, schema }));
+  write(`plants/${p.slug}/index.html`, page({ title, description, canonical: plantURL(p), hero, body, schema, ogImage: p.img ? p.img.url : null }));
 }
 
 // ---------- plants A–Z ----------
@@ -318,6 +347,19 @@ write('communities/index.html', page({
   schema: [crumbSchema([['Plants of Place', '/'], ['Plant communities', null]])]
 }));
 
+// ---------- photo credits ----------
+{
+  const withImg = plants.filter(p => p.img);
+  write('credits/index.html', page({
+    title: 'Photo credits | Plants of Place',
+    description: 'Credits and licences for the plant photographs used on Plants of Place, sourced from iNaturalist contributors.',
+    canonical: '/credits/',
+    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Plant photographs come from the iNaturalist community and are used under the licence each photographer chose (CC0, CC BY or CC BY-SA). Field photographs are by Gardener &amp; Son.</p>`,
+    body: `<ul class="credits">${withImg.map(p => `<li><a href="${plantURL(p)}">${esc(p.common)}</a> <span class="s">${esc(p.sci)}</span><br><span class="credit">${credit(p.img)}</span></li>`).join('')}</ul>`,
+    schema: [crumbSchema([['Plants of Place', '/'], ['Photo credits', null]])]
+  }));
+}
+
 // ---------- 404 ----------
 write('404.html', page({
   title: 'Page not found | Plants of Place', description: 'This page could not be found.', canonical: '/404.html',
@@ -326,7 +368,7 @@ write('404.html', page({
 }).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"'));
 
 // ---------- sitemap + robots ----------
-const urls = ['/', '/catalogue.html', '/plants/', '/communities/', ...evcs.map(evcURL), ...plants.map(plantURL)];
+const urls = ['/', '/catalogue.html', '/plants/', '/communities/', '/credits/', ...evcs.map(evcURL), ...plants.map(plantURL)];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

@@ -37,6 +37,7 @@
 
   const doc = root.document;
   let taxa = [];
+  let photos = {};
   let selected = null;
   const byId = id => doc.getElementById(id);
   function element(tag, className, value) {
@@ -54,6 +55,13 @@
       card.href = 'catalogue.html?plant=' + encodeURIComponent(taxon.scientificName);
       card.dataset.plant = taxon.scientificName;
       if (selected && nameKey(selected.scientificName) === nameKey(taxon.scientificName)) card.setAttribute('aria-current', 'true');
+      const photo = photos[taxon.scientificName];
+      if (photo) {
+        const frame = element('span', 'plant-photo');
+        const img = doc.createElement('img');
+        img.src = photo.url.replace('/medium.', '/small.'); img.alt = ''; img.loading = 'lazy';
+        frame.append(img); card.append(frame);
+      }
       card.append(element('h3', '', taxon.scientificName));
       if (taxon.commonNames.length) card.append(element('p', 'plant-common', taxon.commonNames.join(' · ')));
       card.append(element('p', 'plant-meta', taxon.layers.join(' · ') + '\n' + taxon.evcs.length + (taxon.evcs.length === 1 ? ' plant community' : ' plant communities')));
@@ -115,6 +123,10 @@
     selectFromURL(true);
   });
   root.addEventListener('popstate', () => selectFromURL(false));
+  root.fetch('data/plant-images.json', { credentials: 'omit' }).then(r => r.ok ? r.json() : {}).then(d => {
+    photos = (d && d.photos) || {};
+    if (taxa.length) renderList();
+  }).catch(() => {});
   root.fetch('data/email-species.json', { credentials: 'omit' }).then(response => {
     if (!response.ok) throw new Error('Catalogue unavailable');
     return response.json();

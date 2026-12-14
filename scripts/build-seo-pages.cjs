@@ -107,7 +107,7 @@ a{color:inherit}
 .top{background:var(--soil);color:var(--paper)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
 .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
-.brand b{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.35rem;-webkit-text-stroke:.028em currentColor;paint-order:stroke fill;letter-spacing:.012em}
+.brand b{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.35rem;display:inline-block;padding:.14em .3em .18em;line-height:1;background:var(--paper);color:var(--soil);align-self:flex-start;-webkit-text-stroke:.028em currentColor;paint-order:stroke fill;letter-spacing:.012em}
 .brand small{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
 .top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
 .top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}

@@ -137,7 +137,7 @@
   .finder-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px;display:block}
   .finder-row{display:flex;border:1px solid var(--paper-45);background:rgba(255,240,220,.05)}
   .finder-row input{
-    flex:1;background:transparent;border:none;outline:none;color:var(--paper);
+    flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--paper);
     font-family:'IBM Plex Sans';font-size:1rem;padding:17px 18px;
   }
   .finder-row input::placeholder{color:var(--paper-45)}
@@ -147,6 +147,7 @@
     text-transform:uppercase;padding:0 26px;transition:background .2s;white-space:nowrap;
   }
   .finder-row button:hover{background:var(--leaf);color:var(--soil)}
+  @media(max-width:480px){.finder-row{flex-direction:column}.finder-row button{padding:16px 18px}.finder-row input{font-size:16px}}
   .chips{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
   .chip{
     font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.05em;

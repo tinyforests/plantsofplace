@@ -109,9 +109,14 @@
     min-height:100svh;display:flex;align-items:center;
     padding:120px clamp(20px,5vw,56px) 70px;position:relative;overflow:hidden;
   }
+  /* hero film */
+  .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;z-index:0}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(44,53,38,.94) 0%,rgba(44,53,38,.78) 42%,rgba(44,53,38,.38) 100%),
+               linear-gradient(0deg,rgba(44,53,38,.85) 0%,rgba(44,53,38,0) 35%)}
   /* concentric geometry */
   .hero .rings{position:absolute;right:-14vw;top:50%;transform:translateY(-50%);
-    width:min(80vh,780px);height:min(80vh,780px);opacity:.5;pointer-events:none}
+    width:min(80vh,780px);height:min(80vh,780px);opacity:.5;pointer-events:none;z-index:1}
   .hero .rings circle{fill:none;stroke:var(--paper-15);stroke-width:1}
   .hero-inner{max-width:var(--maxw);margin:0 auto;width:100%;position:relative;z-index:2}
   .hero .eyebrow{color:var(--leaf);margin-bottom:26px;opacity:0;animation:rise .9s .1s forwards}
@@ -132,7 +137,7 @@
   .finder-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px;display:block}
   .finder-row{display:flex;border:1px solid var(--paper-45);background:rgba(255,240,220,.05)}
   .finder-row input{
-    flex:1;background:transparent;border:none;outline:none;color:var(--paper);
+    flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--paper);
     font-family:'IBM Plex Sans';font-size:1rem;padding:17px 18px;
   }
   .finder-row input::placeholder{color:var(--paper-45)}
@@ -142,6 +147,7 @@
     text-transform:uppercase;padding:0 26px;transition:background .2s;white-space:nowrap;
   }
   .finder-row button:hover{background:var(--leaf);color:var(--soil)}
+  @media(max-width:480px){.finder-row{flex-direction:column}.finder-row button{padding:16px 18px}.finder-row input{font-size:16px}}
   .chips{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
   .chip{
     font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.05em;
@@ -225,6 +231,19 @@
   .price-line .per{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soil-45)}
 
   /* ---------- ETHOS STRIP ---------- */
+  /* field photos */
+  .field{background:var(--paper);padding:80px 0 90px}
+  .field-head{max-width:var(--maxw);margin:0 auto 30px;padding:0 clamp(20px,5vw,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .field-head .eyebrow{color:var(--growth);display:block;margin-bottom:12px}
+  .field-head h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,2.6rem);max-width:20ch}
+  .field-head p{max-width:38ch;color:var(--soil-70)}
+  .field-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 clamp(20px,5vw,56px);max-width:1500px;margin:0 auto}
+  .field-strip figure{margin:0;position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/4;background:var(--card)}
+  .field-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+  .field-strip figure:hover img{transform:scale(1.04)}
+  .field-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:linear-gradient(0deg,rgba(44,53,38,.75),rgba(44,53,38,0))}
+  @media(max-width:900px){.field-strip{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.field-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.field-strip figure{flex:0 0 72%;scroll-snap-align:start;aspect-ratio:3/4!important}}
   .ethos{background:var(--soil);color:var(--paper);padding:90px clamp(20px,5vw,56px);text-align:center}
   .ethos .eyebrow{color:var(--leaf);margin-bottom:24px}
   .ethos p{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(1.4rem,3.4vw,2.3rem);line-height:1.25;max-width:22ch;margin:0 auto;color:var(--paper)}
@@ -344,6 +363,9 @@
 
 <!-- HERO -->
 <header class="hero" id="top">
+  <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="media/hero-orchid-grassland.jpg" aria-hidden="true">
+    <source src="media/hero-orchid-grassland.mp4" type="video/mp4">
+  </video>
   <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
     <circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="110"/>
     <circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="198"/>
@@ -395,6 +417,22 @@
     <!-- bands injected -->
   </div>
 </main>
+
+<!-- FIELD -->
+<section class="field" aria-labelledby="fieldTitle">
+  <div class="field-head">
+    <div><span class="eyebrow">Where these plants live</span><h2 id="fieldTitle">Grassland, gully and creekline.</h2></div>
+    <p>Every plant we grow comes from a community like these: walked, watched and propagated from local seed.</p>
+  </div>
+  <div class="field-strip">
+    <figure><img src="media/orchid.jpg" width="900" height="1195" loading="lazy" alt="A pink orchid spike rising from a grassy woodland floor"><figcaption>The grassy floor</figcaption></figure>
+    <figure><img src="media/fern-gully.jpg" width="900" height="1195" loading="lazy" alt="Tree ferns and a pale eucalypt trunk against a rock wall in a gully"><figcaption>Fern gully</figcaption></figure>
+    <figure><img src="media/creek.jpg" width="900" height="1195" loading="lazy" alt="A rocky creek running through a forested gully"><figcaption>Creekline</figcaption></figure>
+    <figure><img src="media/in-the-grass.jpg" width="900" height="1195" loading="lazy" alt="Someone bending low to look closely at plants in a grassy woodland"><figcaption>Looking closely</figcaption></figure>
+    <figure><img src="media/path.jpg" width="900" height="1195" loading="lazy" alt="A narrow track through dense forest understorey"><figcaption>Understorey</figcaption></figure>
+    <figure><img src="media/everlasting.jpg" width="900" height="1195" loading="lazy" alt="A cream everlasting daisy among leaf litter"><figcaption>In the leaf litter</figcaption></figure>
+  </div>
+</section>
 
 <!-- ETHOS -->
 <section class="ethos">
@@ -679,6 +717,10 @@ function closeDrawer(){
   document.body.style.overflow='';
 }
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ---------------- HERO FILM ---------------- */
+(function(){const v=document.querySelector('.hero-media');if(!v)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause&&v.pause();}})();
 
 /* ---------------- SCROLL EFFECTS ---------------- */
 const nav=document.getElementById('nav');

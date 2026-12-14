@@ -1,0 +1,2078 @@
+{
+"source": "iNaturalist (api.inaturalist.org), photos licensed CC0, CC BY or CC BY-SA only; NonCommercial licences excluded because Plants of Place sells plants.",
+"retrieved": "2026-12-14",
+"photos": {
+"Acacia acinacea": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746328485/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 746328485,
+"inat_taxon": "Acacia acinacea"
+},
+"Acacia aculeatissima": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/97252124/medium.jpeg",
+"license": "cc-by",
+"attribution": "Elspeth Swan",
+"photo_id": 97252124,
+"inat_taxon": "Acacia aculeatissima"
+},
+"Acacia dealbata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/389791787/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 389791787,
+"inat_taxon": "Acacia dealbata"
+},
+"Acacia implexa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1509627/medium.jpg",
+"license": "cc-by",
+"attribution": "Tony Ladson",
+"photo_id": 1509627,
+"inat_taxon": "Acacia implexa"
+},
+"Acacia mearnsii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/730681135/medium.jpg",
+"license": "cc-by",
+"attribution": "Jared Shorma",
+"photo_id": 730681135,
+"inat_taxon": "Acacia mearnsii"
+},
+"Acacia melanoxylon": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/615186161/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 615186161,
+"inat_taxon": "Acacia melanoxylon"
+},
+"Acacia myrtifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/603542950/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 603542950,
+"inat_taxon": "Acacia myrtifolia"
+},
+"Acacia paradoxa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152381548/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 152381548,
+"inat_taxon": "Acacia paradoxa"
+},
+"Acacia pycnantha": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/608606122/medium.jpg",
+"license": "cc-by",
+"attribution": "Donald Davesne",
+"photo_id": 608606122,
+"inat_taxon": "Acacia pycnantha"
+},
+"Acacia retinodes": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/374713463/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 374713463,
+"inat_taxon": "Acacia retinodes"
+},
+"Acacia sophorae": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475676086/medium.jpg",
+"license": "cc-by",
+"attribution": "Caleb Catto",
+"photo_id": 475676086,
+"inat_taxon": "Acacia longifolia sophorae"
+},
+"Acacia stricta": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/744006305/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 744006305,
+"inat_taxon": "Acacia stricta"
+},
+"Acacia verniciflua": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/465075392/medium.jpg",
+"license": "cc-by",
+"attribution": "ttsquid",
+"photo_id": 465075392,
+"inat_taxon": "Acacia verniciflua"
+},
+"Acacia verticillata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75672037/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75672037,
+"inat_taxon": "Acacia verticillata"
+},
+"Acaena novae-zelandiae": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74466191/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74466191,
+"inat_taxon": "Acaena novae-zelandiae"
+},
+"Acrotriche serrulata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/194183856/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 194183856,
+"inat_taxon": "Acrotriche serrulata"
+},
+"Adiantum aethiopicum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/321994540/medium.jpeg",
+"license": "cc-by",
+"attribution": "Ian Rainbow",
+"photo_id": 321994540,
+"inat_taxon": "Adiantum aethiopicum"
+},
+"Allocasuarina littoralis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96546720/medium.jpeg",
+"license": "cc-by",
+"attribution": "Max Campbell",
+"photo_id": 96546720,
+"inat_taxon": "Allocasuarina littoralis"
+},
+"Allocasuarina luehmannii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31950107/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 31950107,
+"inat_taxon": "Allocasuarina luehmannii"
+},
+"Allocasuarina verticillata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/284006473/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 284006473,
+"inat_taxon": "Allocasuarina verticillata"
+},
+"Alyxia buxifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/35639725/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 35639725,
+"inat_taxon": "Alyxia buxifolia"
+},
+"Arthropodium strictum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/765713509/medium.jpg",
+"license": "cc-by",
+"attribution": "Rosalie Lawrence",
+"photo_id": 765713509,
+"inat_taxon": "Arthropodium strictum"
+},
+"Arthropodium strictum s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/765713509/medium.jpg",
+"license": "cc-by",
+"attribution": "Rosalie Lawrence",
+"photo_id": 765713509,
+"inat_taxon": "Arthropodium strictum"
+},
+"Astroloma humifusum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/622367560/medium.jpg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 622367560,
+"inat_taxon": "Styphelia humifusa"
+},
+"Atriplex cinerea": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155308900/medium.jpg",
+"license": "cc-by",
+"attribution": "Oliver S.",
+"photo_id": 155308900,
+"inat_taxon": "Atriplex cinerea"
+},
+"Atriplex semibaccata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/624879780/medium.jpg",
+"license": "cc0",
+"attribution": "Connor Margetts",
+"photo_id": 624879780,
+"inat_taxon": "Atriplex semibaccata"
+},
+"Australopyrum pectinatum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345143093/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 345143093,
+"inat_taxon": "Australopyrum pectinatum"
+},
+"Austrocynoglossum latifolium": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/471974569/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 471974569,
+"inat_taxon": "Hackelia latifolia"
+},
+"Austrodanthonia caespitosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/177213896/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 177213896,
+"inat_taxon": "Rytidosperma caespitosum"
+},
+"Austrostipa mollis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257538712/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 257538712,
+"inat_taxon": "Austrostipa mollis"
+},
+"Austrostipa muelleri": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/354138454/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 354138454,
+"inat_taxon": "Austrostipa muelleri"
+},
+"Austrostipa rudis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/473100675/medium.jpeg",
+"license": "cc-by",
+"attribution": "plantlookymagee",
+"photo_id": 473100675,
+"inat_taxon": "Austrostipa rudis"
+},
+"Austrostipa spp.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3031351/medium.JPG",
+"license": "cc-by",
+"attribution": "Jacqui Geux",
+"photo_id": 3031351,
+"inat_taxon": "Austrostipa"
+},
+"Austrostipa stipoides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/510655124/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 510655124,
+"inat_taxon": "Austrostipa stipoides"
+},
+"Azolla filiculoides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/107323237/medium.jpg",
+"license": "cc-by",
+"attribution": "Kevin Thiele",
+"photo_id": 107323237,
+"inat_taxon": "Azolla filiculoides"
+},
+"Banksia integrifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584590649/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 584590649,
+"inat_taxon": "Banksia integrifolia"
+},
+"Banksia marginata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30623385/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 30623385,
+"inat_taxon": "Banksia marginata"
+},
+"Baumea articulata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75661162/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75661162,
+"inat_taxon": "Machaerina articulata"
+},
+"Bedfordia arborescens": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/252320170/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 252320170,
+"inat_taxon": "Bedfordia arborescens"
+},
+"Billardiera scandens": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/332473196/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 332473196,
+"inat_taxon": "Billardiera scandens"
+},
+"Blechnum cartilagineum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475674098/medium.jpg",
+"license": "cc-by",
+"attribution": "Caleb Catto",
+"photo_id": 475674098,
+"inat_taxon": "Oceaniopteris cartilaginea"
+},
+"Blechnum nudum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434301840/medium.jpeg",
+"license": "cc-by",
+"attribution": "Elspeth Swan",
+"photo_id": 434301840,
+"inat_taxon": "Blechnum nudum"
+},
+"Blechnum wattsii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/454280899/medium.jpeg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 454280899,
+"inat_taxon": "Blechnum wattsii"
+},
+"Bossiaea prostrata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466866271/medium.jpeg",
+"license": "cc-by",
+"attribution": "Eamonn Culhane",
+"photo_id": 466866271,
+"inat_taxon": "Bossiaea prostrata"
+},
+"Brachyscome multifida": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/139817388/medium.jpeg",
+"license": "cc-by",
+"attribution": "Ben Fisher",
+"photo_id": 139817388,
+"inat_taxon": "Brachyscome multifida"
+},
+"Bulbine bulbosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/236629464/medium.jpg",
+"license": "cc-by",
+"attribution": "Harry Rose",
+"photo_id": 236629464,
+"inat_taxon": "Bulbine bulbosa"
+},
+"Burchardia umbellata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762924830/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 762924830,
+"inat_taxon": "Burchardia umbellata"
+},
+"Bursaria spinosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30089164/medium.jpeg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 30089164,
+"inat_taxon": "Bursaria spinosa"
+},
+"Callistemon sieberi": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/472561335/medium.jpg",
+"license": "cc-by",
+"attribution": "Lesley Marrion-Cole",
+"photo_id": 472561335,
+"inat_taxon": "Melaleuca paludicola"
+},
+"Calocephalus lacteus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/515512916/medium.jpg",
+"license": "cc-by",
+"attribution": "plantlookymagee",
+"photo_id": 515512916,
+"inat_taxon": "Calocephalus lacteus"
+},
+"Calystegia soldanella": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/113394767/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 113394767,
+"inat_taxon": "Calystegia soldanella"
+},
+"Carex breviculmis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/63466453/medium.jpeg",
+"license": "cc0",
+"attribution": "葉子",
+"photo_id": 63466453,
+"inat_taxon": "Carex breviculmis"
+},
+"Carex gaudichaudiana": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74435055/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74435055,
+"inat_taxon": "Carex gaudichaudiana"
+},
+"Carpobrotus rossii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/25466398/medium.jpg",
+"license": "cc-by",
+"attribution": "Rolf Lawrenz",
+"photo_id": 25466398,
+"inat_taxon": "Carpobrotus rossii"
+},
+"Cassinia aculeata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/453723428/medium.jpeg",
+"license": "cc-by",
+"attribution": "Zara",
+"photo_id": 453723428,
+"inat_taxon": "Cassinia aculeata"
+},
+"Cassinia longifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30194714/medium.jpeg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 30194714,
+"inat_taxon": "Cassinia longifolia"
+},
+"Cassytha glabella": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31978766/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 31978766,
+"inat_taxon": "Cassytha glabella"
+},
+"Cassytha pubescens s.s.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/698934602/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 698934602,
+"inat_taxon": "Cassytha pubescens"
+},
+"Centella cordifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/547871282/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 547871282,
+"inat_taxon": "Centella cordifolia"
+},
+"Chrysocephalum apiculatum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/337327459/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 337327459,
+"inat_taxon": "Chrysocephalum apiculatum"
+},
+"Chrysocephalum semipapposum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/512781879/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 512781879,
+"inat_taxon": "Chrysocephalum semipapposum"
+},
+"Clematis aristata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/619499269/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 619499269,
+"inat_taxon": "Clematis aristata"
+},
+"Clematis microphylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/212678500/medium.jpg",
+"license": "cc-by",
+"attribution": "Andrew Allen",
+"photo_id": 212678500,
+"inat_taxon": "Clematis microphylla"
+},
+"Comesperma volubile": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/342860425/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 342860425,
+"inat_taxon": "Comesperma volubile"
+},
+"Convolvulus angustissimus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/246659341/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 246659341,
+"inat_taxon": "Convolvulus angustissimus"
+},
+"Coprosma quadrifida": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/603875268/medium.jpg",
+"license": "cc-by",
+"attribution": "Rosalie Lawrence",
+"photo_id": 603875268,
+"inat_taxon": "Coprosma quadrifida"
+},
+"Correa alba": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/478185221/medium.jpg",
+"license": "cc-by",
+"attribution": "Lesley Marrion-Cole",
+"photo_id": 478185221,
+"inat_taxon": "Correa alba"
+},
+"Correa reflexa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44027361/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 44027361,
+"inat_taxon": "Correa reflexa"
+},
+"Crassula helmsii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/371614888/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 371614888,
+"inat_taxon": "Crassula helmsii"
+},
+"Cyathea australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93732169/medium.jpg",
+"license": "cc-by",
+"attribution": "Paul Whitington",
+"photo_id": 93732169,
+"inat_taxon": "Cyathea australis"
+},
+"Cyperus lucidus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74933550/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74933550,
+"inat_taxon": "Cyperus lucidus"
+},
+"Daviesia latifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/157075600/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 157075600,
+"inat_taxon": "Daviesia latifolia"
+},
+"Daviesia leptophylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/430632155/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 430632155,
+"inat_taxon": "Daviesia leptophylla"
+},
+"Deyeuxia quadriseta": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109144136/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 109144136,
+"inat_taxon": "Pentapogon quadrisetus"
+},
+"Dianella longifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110179335/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 110179335,
+"inat_taxon": "Dianella longifolia"
+},
+"Dianella revoluta": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328428014/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 328428014,
+"inat_taxon": "Dianella revoluta"
+},
+"Dianella revoluta s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328428014/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 328428014,
+"inat_taxon": "Dianella revoluta"
+},
+"Dianella revoluta s.s.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328428014/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 328428014,
+"inat_taxon": "Dianella revoluta"
+},
+"Dianella tasmanica": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463291239/medium.jpeg",
+"license": "cc-by",
+"attribution": "Michael McBain",
+"photo_id": 463291239,
+"inat_taxon": "Dianella tasmanica"
+},
+"Dichelachne rara": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/62225177/medium.jpg",
+"license": "cc-by-sa",
+"attribution": "Oscar Grant",
+"photo_id": 62225177,
+"inat_taxon": "Pentapogon rarus"
+},
+"Dicksonia antarctica": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/206009487/medium.jpg",
+"license": "cc-by",
+"attribution": "Zara",
+"photo_id": 206009487,
+"inat_taxon": "Dicksonia antarctica"
+},
+"Dillwynia cinerascens s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96419357/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 96419357,
+"inat_taxon": "Dillwynia cinerascens"
+},
+"Dillwynia glaberrima": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/245057870/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 245057870,
+"inat_taxon": "Dillwynia glaberrima"
+},
+"Dillwynia sericea": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/744005897/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 744005897,
+"inat_taxon": "Dillwynia sericea"
+},
+"Dipodium punctatum s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345332017/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 345332017,
+"inat_taxon": "Dipodium punctatum"
+},
+"Disphyma crassifolium": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/301037900/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 301037900,
+"inat_taxon": "Disphyma crassifolium"
+},
+"Distichlis distichophylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/356433803/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 356433803,
+"inat_taxon": "Distichlis distichophylla"
+},
+"Dodonaea viscosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56745796/medium.jpeg",
+"license": "cc-by",
+"attribution": "Andrew Thornhill",
+"photo_id": 56745796,
+"inat_taxon": "Dodonaea viscosa"
+},
+"Eleocharis acuta": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165526440/medium.jpeg",
+"license": "cc-by",
+"attribution": "Elspeth Swan",
+"photo_id": 165526440,
+"inat_taxon": "Eleocharis acuta"
+},
+"Empodisma minus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/532837508/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 532837508,
+"inat_taxon": "Empodisma minus"
+},
+"Enchylaena tomentosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/175542553/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 175542553,
+"inat_taxon": "Enchylaena tomentosa"
+},
+"Epacris impressa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285257607/medium.jpg",
+"license": "cc-by",
+"attribution": "Connor Margetts",
+"photo_id": 285257607,
+"inat_taxon": "Epacris impressa"
+},
+"Epacris microphylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12414052/medium.jpg",
+"license": "cc-by",
+"attribution": "Murray NZ",
+"photo_id": 12414052,
+"inat_taxon": "Epacris microphylla"
+},
+"Epilobium billardierianum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/73938292/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Lindorff",
+"photo_id": 73938292,
+"inat_taxon": "Epilobium billardiereanum"
+},
+"Eucalyptus baxteri": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267278242/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 267278242,
+"inat_taxon": "Eucalyptus baxteri"
+},
+"Eucalyptus baxteri s.s.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267278242/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 267278242,
+"inat_taxon": "Eucalyptus baxteri"
+},
+"Eucalyptus camaldulensis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/479780458/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 479780458,
+"inat_taxon": "Eucalyptus camaldulensis"
+},
+"Eucalyptus cephalocarpa s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110083763/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 110083763,
+"inat_taxon": "Eucalyptus cephalocarpa"
+},
+"Eucalyptus cephalocarpa s.s.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110083763/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 110083763,
+"inat_taxon": "Eucalyptus cephalocarpa"
+},
+"Eucalyptus cypellocarpa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/436884973/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 436884973,
+"inat_taxon": "Eucalyptus cypellocarpa"
+},
+"Eucalyptus delegatensis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460389387/medium.jpg",
+"license": "cc-by",
+"attribution": "Tom Fletcher",
+"photo_id": 460389387,
+"inat_taxon": "Eucalyptus delegatensis"
+},
+"Eucalyptus dives": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/243896369/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 243896369,
+"inat_taxon": "Eucalyptus dives"
+},
+"Eucalyptus goniocalyx s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/323761111/medium.jpg",
+"license": "cc-by",
+"attribution": "Eamonn Culhane",
+"photo_id": 323761111,
+"inat_taxon": "Eucalyptus goniocalyx"
+},
+"Eucalyptus leucoxylon": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/73988808/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Lindorff",
+"photo_id": 73988808,
+"inat_taxon": "Eucalyptus leucoxylon"
+},
+"Eucalyptus macrorhyncha": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/743146176/medium.jpg",
+"license": "cc-by",
+"attribution": "Eamonn Culhane",
+"photo_id": 743146176,
+"inat_taxon": "Eucalyptus macrorhyncha"
+},
+"Eucalyptus melliodora": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/567716356/medium.jpg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 567716356,
+"inat_taxon": "Eucalyptus melliodora"
+},
+"Eucalyptus microcarpa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320349556/medium.jpeg",
+"license": "cc-by",
+"attribution": "Sid Miller",
+"photo_id": 320349556,
+"inat_taxon": "Eucalyptus microcarpa"
+},
+"Eucalyptus obliqua": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476186428/medium.jpg",
+"license": "cc-by",
+"attribution": "ttsquid",
+"photo_id": 476186428,
+"inat_taxon": "Eucalyptus obliqua"
+},
+"Eucalyptus ovata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74325982/medium.jpeg",
+"license": "cc-by",
+"attribution": "Lorraine Phelan",
+"photo_id": 74325982,
+"inat_taxon": "Eucalyptus ovata"
+},
+"Eucalyptus polyanthemos": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/380416298/medium.jpg",
+"license": "cc-by",
+"attribution": "Jenny O'Connell",
+"photo_id": 380416298,
+"inat_taxon": "Eucalyptus polyanthemos"
+},
+"Eucalyptus radiata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484421251/medium.jpeg",
+"license": "cc-by",
+"attribution": "ttsquid",
+"photo_id": 484421251,
+"inat_taxon": "Eucalyptus radiata"
+},
+"Eucalyptus radiata s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484421251/medium.jpeg",
+"license": "cc-by",
+"attribution": "ttsquid",
+"photo_id": 484421251,
+"inat_taxon": "Eucalyptus radiata"
+},
+"Eucalyptus regnans": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/389503546/medium.jpg",
+"license": "cc-by",
+"attribution": "Donald Davesne",
+"photo_id": 389503546,
+"inat_taxon": "Eucalyptus regnans"
+},
+"Eucalyptus rubida": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484422387/medium.jpeg",
+"license": "cc-by",
+"attribution": "ttsquid",
+"photo_id": 484422387,
+"inat_taxon": "Eucalyptus rubida"
+},
+"Eucalyptus tricarpa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75747837/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75747837,
+"inat_taxon": "Eucalyptus tricarpa"
+},
+"Eucalyptus viminalis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/413288174/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 413288174,
+"inat_taxon": "Eucalyptus viminalis"
+},
+"Eucalyptus willisii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75670397/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75670397,
+"inat_taxon": "Eucalyptus willisii"
+},
+"Euchiton collinus s.s.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/50827862/medium.jpg",
+"license": "cc-by-sa",
+"attribution": "DavidFrancis34",
+"photo_id": 50827862,
+"inat_taxon": "Euchiton collinus"
+},
+"Exocarpos cupressiformis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/373681872/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 373681872,
+"inat_taxon": "Exocarpos cupressiformis"
+},
+"Ficinia nodosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/557432234/medium.jpg",
+"license": "cc-by",
+"attribution": "Andrew Gilbert",
+"photo_id": 557432234,
+"inat_taxon": "Ficinia nodosa"
+},
+"Gahnia clarkei": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74918282/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74918282,
+"inat_taxon": "Gahnia clarkei"
+},
+"Gahnia filum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/252902611/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 252902611,
+"inat_taxon": "Gahnia filum"
+},
+"Gahnia radula": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/141123501/medium.jpeg",
+"license": "cc-by",
+"attribution": "Andrew Allen",
+"photo_id": 141123501,
+"inat_taxon": "Gahnia radula"
+},
+"Gahnia sieberiana": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/347237214/medium.jpg",
+"license": "cc-by",
+"attribution": "Eric Knight",
+"photo_id": 347237214,
+"inat_taxon": "Gahnia sieberiana"
+},
+"Gahnia trifida": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/610901430/medium.jpg",
+"license": "cc-by",
+"attribution": "David Thompson",
+"photo_id": 610901430,
+"inat_taxon": "Gahnia trifida"
+},
+"Glycine clandestina": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74928906/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74928906,
+"inat_taxon": "Glycine clandestina"
+},
+"Gompholobium ecostatum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/164911107/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 164911107,
+"inat_taxon": "Gompholobium ecostatum"
+},
+"Gonocarpus tetragynus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165100854/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 165100854,
+"inat_taxon": "Gonocarpus tetragynus"
+},
+"Goodenia geniculata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434186233/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 434186233,
+"inat_taxon": "Goodenia geniculata"
+},
+"Goodenia lanata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/581992649/medium.jpg",
+"license": "cc-by",
+"attribution": "Elspeth Swan",
+"photo_id": 581992649,
+"inat_taxon": "Goodenia lanata"
+},
+"Goodenia ovata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/315707290/medium.jpeg",
+"license": "cc-by",
+"attribution": "Ian Rainbow",
+"photo_id": 315707290,
+"inat_taxon": "Goodenia ovata"
+},
+"Gratiola peruviana": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/343652025/medium.jpeg",
+"license": "cc-by",
+"attribution": "Elspeth Swan",
+"photo_id": 343652025,
+"inat_taxon": "Gratiola peruviana"
+},
+"Grevillea alpina": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60754718/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 60754718,
+"inat_taxon": "Grevillea alpina"
+},
+"Gymnoschoenus sphaerocephalus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/78330/medium.jpg",
+"license": "cc-by",
+"attribution": "John Tann",
+"photo_id": 78330,
+"inat_taxon": "Gymnoschoenus sphaerocephalus"
+},
+"Hakea rostrata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/576858596/medium.jpg",
+"license": "cc0",
+"attribution": "Connor Margetts",
+"photo_id": 576858596,
+"inat_taxon": "Hakea rostrata"
+},
+"Haloragis brownii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/623427897/medium.jpg",
+"license": "cc-by",
+"attribution": "Ann Bentley",
+"photo_id": 623427897,
+"inat_taxon": "Haloragis brownii"
+},
+"Hardenbergia violacea": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/291656083/medium.jpg",
+"license": "cc-by",
+"attribution": "Connor Margetts",
+"photo_id": 291656083,
+"inat_taxon": "Hardenbergia violacea"
+},
+"Helichrysum scorpioides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/433762129/medium.jpeg",
+"license": "cc-by",
+"attribution": "J. Sayers",
+"photo_id": 433762129,
+"inat_taxon": "Coronidium scorpioides"
+},
+"Hibbertia obtusifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/244341273/medium.jpg",
+"license": "cc-by",
+"attribution": "T. Hammer",
+"photo_id": 244341273,
+"inat_taxon": "Hibbertia obtusifolia"
+},
+"Hibbertia riparia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162868914/medium.jpg",
+"license": "cc-by",
+"attribution": "T. Hammer",
+"photo_id": 162868914,
+"inat_taxon": "Hibbertia riparia"
+},
+"Hibbertia stricta s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/228374638/medium.jpeg",
+"license": "cc-by-sa",
+"attribution": "Greg Tasney",
+"photo_id": 228374638,
+"inat_taxon": "Hibbertia stricta"
+},
+"Histiopteris incisa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/243428483/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 243428483,
+"inat_taxon": "Histiopteris incisa"
+},
+"Hovea heterophylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/741385064/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 741385064,
+"inat_taxon": "Hovea heterophylla"
+},
+"Hydrocotyle hirta": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155575394/medium.jpeg",
+"license": "cc-by",
+"attribution": "Ian Rainbow",
+"photo_id": 155575394,
+"inat_taxon": "Hydrocotyle hirta"
+},
+"Hydrocotyle laxiflora": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75645565/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75645565,
+"inat_taxon": "Hydrocotyle laxiflora"
+},
+"Hydrocotyle pterocarpa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/348235877/medium.jpg",
+"license": "cc-by",
+"attribution": "Barry Langdon-Lassagne",
+"photo_id": 348235877,
+"inat_taxon": "Hydrocotyle pterocarpa"
+},
+"Hydrocotyle sibthorpioides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259324879/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 259324879,
+"inat_taxon": "Hydrocotyle sibthorpioides"
+},
+"Hymenanthera dentata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74449377/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74449377,
+"inat_taxon": "Melicytus dentatus"
+},
+"Hymenanthera dentata s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74449377/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74449377,
+"inat_taxon": "Melicytus dentatus"
+},
+"Hypericum gramineum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345620386/medium.jpg",
+"license": "cc-by",
+"attribution": "Nathan Aaron",
+"photo_id": 345620386,
+"inat_taxon": "Hypericum gramineum"
+},
+"Hypolaena fastigiata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/437231025/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 437231025,
+"inat_taxon": "Hypolaena fastigiata"
+},
+"Imperata cylindrica": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74463361/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74463361,
+"inat_taxon": "Imperata cylindrica"
+},
+"Indigofera australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460137285/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 460137285,
+"inat_taxon": "Indigofera australis"
+},
+"Isolepis inundata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75679587/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75679587,
+"inat_taxon": "Isolepis inundata"
+},
+"Isolepis marginata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/235899123/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 235899123,
+"inat_taxon": "Ficinia marginata"
+},
+"Isolepis nodosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/557432234/medium.jpg",
+"license": "cc-by",
+"attribution": "Andrew Gilbert",
+"photo_id": 557432234,
+"inat_taxon": "Ficinia nodosa"
+},
+"Isopogon ceratophyllus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/321105855/medium.jpg",
+"license": "cc-by",
+"attribution": "Connor Margetts",
+"photo_id": 321105855,
+"inat_taxon": "Isopogon ceratophyllus"
+},
+"Joycea pallida": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/488095405/medium.jpeg",
+"license": "cc-by",
+"attribution": "Luke Cooper",
+"photo_id": 488095405,
+"inat_taxon": "Rytidosperma pallidum"
+},
+"Juncus amabilis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/243323002/medium.jpeg",
+"license": "cc-by",
+"attribution": "Leon Perrie",
+"photo_id": 243323002,
+"inat_taxon": "Juncus amabilis"
+},
+"Juncus holoschoenus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74461842/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74461842,
+"inat_taxon": "Juncus holoschoenus"
+},
+"Juncus kraussii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/687657949/medium.jpg",
+"license": "cc-by",
+"attribution": "Joe Dillon",
+"photo_id": 687657949,
+"inat_taxon": "Juncus kraussii"
+},
+"Juncus pallidus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/347171244/medium.jpg",
+"license": "cc-by",
+"attribution": "Eric Knight",
+"photo_id": 347171244,
+"inat_taxon": "Juncus pallidus"
+},
+"Kennedia prostrata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/744006422/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 744006422,
+"inat_taxon": "Kennedia prostrata"
+},
+"Kunzea ericoides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28580745/medium.jpg",
+"license": "cc-by",
+"attribution": "Chris Ecroyd",
+"photo_id": 28580745,
+"inat_taxon": "Kunzea ericoides"
+},
+"Lagenophora stipitata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/615695772/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 615695772,
+"inat_taxon": "Lagenophora stipitata"
+},
+"Lemna disperma": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/216682634/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 216682634,
+"inat_taxon": "Lemna disperma"
+},
+"Lepidosperma elatius": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/561281243/medium.jpg",
+"license": "cc-by",
+"attribution": "Ian Rainbow",
+"photo_id": 561281243,
+"inat_taxon": "Lepidosperma elatius"
+},
+"Lepidosperma filiforme": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475694476/medium.jpeg",
+"license": "cc-by",
+"attribution": "sblumen",
+"photo_id": 475694476,
+"inat_taxon": "Lepidosperma filiforme"
+},
+"Lepidosperma laterale": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/405988204/medium.jpeg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 405988204,
+"inat_taxon": "Lepidosperma laterale"
+},
+"Lepidosperma longitudinale": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74461736/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74461736,
+"inat_taxon": "Lepidosperma longitudinale"
+},
+"Lepidosperma semiteres": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/199222676/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 199222676,
+"inat_taxon": "Lepidosperma semiteres"
+},
+"Leptinella reptans s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/29176295/medium.jpg",
+"license": "cc-by-sa",
+"attribution": "Miguel de Salas",
+"photo_id": 29176295,
+"inat_taxon": "Leptinella reptans"
+},
+"Leptorhynchos squamatus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74912423/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74912423,
+"inat_taxon": "Leptorhynchos squamatus"
+},
+"Leptorhynchos tenuifolius": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/682678165/medium.jpg",
+"license": "cc-by",
+"attribution": "Jared Shorma",
+"photo_id": 682678165,
+"inat_taxon": "Leptorhynchos tenuifolius"
+},
+"Leptospermum continentale": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/684632034/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 684632034,
+"inat_taxon": "Leptospermum continentale"
+},
+"Leptospermum laevigatum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/86160292/medium.jpg",
+"license": "cc-by",
+"attribution": "Kevin Thiele",
+"photo_id": 86160292,
+"inat_taxon": "Gaudium laevigatum"
+},
+"Leptospermum lanigerum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31215526/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 31215526,
+"inat_taxon": "Leptospermum lanigerum"
+},
+"Leptospermum myrsinoides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/513932957/medium.jpg",
+"license": "cc-by",
+"attribution": "ttsquid",
+"photo_id": 513932957,
+"inat_taxon": "Gaudium myrsinoides"
+},
+"Leucochrysum albicans": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106372009/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 106372009,
+"inat_taxon": "Leucochrysum albicans"
+},
+"Leucophyta brownii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/459157265/medium.jpeg",
+"license": "cc-by-sa",
+"attribution": "jirau",
+"photo_id": 459157265,
+"inat_taxon": "Leucophyta brownii"
+},
+"Leucopogon australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/211916157/medium.jpg",
+"license": "cc-by",
+"attribution": "Guy Taseski",
+"photo_id": 211916157,
+"inat_taxon": "Leucopogon australis"
+},
+"Leucopogon parviflorus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/25894957/medium.jpg",
+"license": "cc0",
+"attribution": "Peter de Lange",
+"photo_id": 25894957,
+"inat_taxon": "Leucopogon parviflorus"
+},
+"Leucopogon virgatus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/439596224/medium.jpeg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 439596224,
+"inat_taxon": "Leucopogon virgatus"
+},
+"Lindsaea linearis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229371244/medium.jpg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 229371244,
+"inat_taxon": "Lindsaea linearis"
+},
+"Lobelia anceps": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/342051669/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 342051669,
+"inat_taxon": "Lobelia anceps"
+},
+"Lobelia pedunculata s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74314603/medium.jpeg",
+"license": "cc-by",
+"attribution": "Lorraine Phelan",
+"photo_id": 74314603,
+"inat_taxon": "Lobelia pedunculata"
+},
+"Lobelia pratioides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345960979/medium.jpg",
+"license": "cc-by",
+"attribution": "Nathan Aaron",
+"photo_id": 345960979,
+"inat_taxon": "Lobelia pratioides"
+},
+"Lomandra filiformis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/595479463/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 595479463,
+"inat_taxon": "Lomandra filiformis"
+},
+"Lomandra longifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/757842942/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 757842942,
+"inat_taxon": "Lomandra longifolia"
+},
+"Lomandra nana": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751089334/medium.jpg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 751089334,
+"inat_taxon": "Lomandra nana"
+},
+"Lomandra sororia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/409170056/medium.jpg",
+"license": "cc-by",
+"attribution": "Kym Nicolson",
+"photo_id": 409170056,
+"inat_taxon": "Lomandra sororia"
+},
+"Lycopodium deuterodensum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/607911548/medium.jpg",
+"license": "cc0",
+"attribution": "Connor Margetts",
+"photo_id": 607911548,
+"inat_taxon": "Lycopodium deuterodensum"
+},
+"Lycopus australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74920285/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74920285,
+"inat_taxon": "Lycopus australis"
+},
+"Lythrum salicaria": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/256300273/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 256300273,
+"inat_taxon": "Lythrum salicaria"
+},
+"Mazus pumilio": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74434871/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74434871,
+"inat_taxon": "Mazus pumilio"
+},
+"Melaleuca ericifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74459562/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74459562,
+"inat_taxon": "Melaleuca ericifolia"
+},
+"Melaleuca squarrosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/324599894/medium.jpg",
+"license": "cc-by",
+"attribution": "T. Hammer",
+"photo_id": 324599894,
+"inat_taxon": "Melaleuca squarrosa"
+},
+"Mentha australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254539047/medium.jpeg",
+"license": "cc-by",
+"attribution": "Josh",
+"photo_id": 254539047,
+"inat_taxon": "Mentha australis"
+},
+"Microlaena stipoides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75312161/medium.jpeg",
+"license": "cc-by",
+"attribution": "guymer",
+"photo_id": 75312161,
+"inat_taxon": "Microlaena stipoides"
+},
+"Mimulus repens": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1184801/medium.jpg",
+"license": "cc-by",
+"attribution": "Jon Sullivan",
+"photo_id": 1184801,
+"inat_taxon": "Thyridia repens"
+},
+"Monotoca scoparia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75947550/medium.jpeg",
+"license": "cc-by",
+"attribution": "Thomas Nataprawira",
+"photo_id": 75947550,
+"inat_taxon": "Monotoca scoparia"
+},
+"Myoporum insulare": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/289882200/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 289882200,
+"inat_taxon": "Myoporum insulare"
+},
+"Myoporum petiolatum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75749690/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75749690,
+"inat_taxon": "Myoporum petiolatum"
+},
+"Myriophyllum crispatum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31166276/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 31166276,
+"inat_taxon": "Myriophyllum crispatum"
+},
+"Nertera granadensis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/188047878/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 188047878,
+"inat_taxon": "Nertera granadensis"
+},
+"Notelaea ligustrina": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/678069437/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 678069437,
+"inat_taxon": "Notelaea ligustrina"
+},
+"Olearia argophylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176225817/medium.jpeg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 176225817,
+"inat_taxon": "Olearia argophylla"
+},
+"Olearia lirata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/301075317/medium.jpg",
+"license": "cc-by",
+"attribution": "Elspeth Swan",
+"photo_id": 301075317,
+"inat_taxon": "Olearia lirata"
+},
+"Olearia teretifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75704957/medium.jpeg",
+"license": "cc-by",
+"attribution": "Russell Best",
+"photo_id": 75704957,
+"inat_taxon": "Olearia teretifolia"
+},
+"Opercularia varia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/364679454/medium.jpeg",
+"license": "cc0",
+"attribution": "corunastylis",
+"photo_id": 364679454,
+"inat_taxon": "Opercularia varia"
+},
+"Oxalis exilis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/743700850/medium.jpg",
+"license": "cc-by",
+"attribution": "Jared Shorma",
+"photo_id": 743700850,
+"inat_taxon": "Oxalis exilis"
+},
+"Oxalis perennans": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74436043/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74436043,
+"inat_taxon": "Oxalis perennans"
+},
+"Ozothamnus ferrugineus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/97854918/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 97854918,
+"inat_taxon": "Ozothamnus ferrugineus"
+},
+"Ozothamnus turbinatus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/358411016/medium.jpg",
+"license": "cc-by",
+"attribution": "Saira Manns",
+"photo_id": 358411016,
+"inat_taxon": "Ozothamnus turbinatus"
+},
+"Pelargonium australe": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30741252/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 30741252,
+"inat_taxon": "Pelargonium australe"
+},
+"Persicaria decipiens": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31165463/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 31165463,
+"inat_taxon": "Persicaria decipiens"
+},
+"Persicaria praetermissa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/376172712/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 376172712,
+"inat_taxon": "Persicaria praetermissa"
+},
+"Persicaria subsessilis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/474489223/medium.jpg",
+"license": "cc-by",
+"attribution": "yatesy",
+"photo_id": 474489223,
+"inat_taxon": "Persicaria subsessilis"
+},
+"Phragmites australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/34787286/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 34787286,
+"inat_taxon": "Phragmites australis"
+},
+"Phyllanthus hirtellus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/228369298/medium.jpeg",
+"license": "cc-by-sa",
+"attribution": "Greg Tasney",
+"photo_id": 228369298,
+"inat_taxon": "Phyllanthus hirtellus"
+},
+"Pimelea humilis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/97855311/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 97855311,
+"inat_taxon": "Pimelea humilis"
+},
+"Platylobium obtusangulum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/51596687/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 51596687,
+"inat_taxon": "Platylobium obtusangulum"
+},
+"Poa ensiformis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/140572740/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 140572740,
+"inat_taxon": "Poa ensiformis"
+},
+"Poa labillardierei": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/309498525/medium.jpg",
+"license": "cc-by",
+"attribution": "Ayesha Burdett",
+"photo_id": 309498525,
+"inat_taxon": "Poa labillardierei"
+},
+"Poa morrisii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/585102344/medium.jpg",
+"license": "cc-by",
+"attribution": "Josh",
+"photo_id": 585102344,
+"inat_taxon": "Poa morrisii"
+},
+"Poa poiformis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171377484/medium.jpg",
+"license": "cc-by-sa",
+"attribution": "Miguel de Salas",
+"photo_id": 171377484,
+"inat_taxon": "Poa poiformis"
+},
+"Poa sieberiana": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/755243364/medium.jpg",
+"license": "cc-by",
+"attribution": "Jacob Moore",
+"photo_id": 755243364,
+"inat_taxon": "Poa sieberiana"
+},
+"Polystichum proliferum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74911576/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74911576,
+"inat_taxon": "Polystichum proliferum"
+},
+"Pomaderris aspera": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/159328520/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 159328520,
+"inat_taxon": "Pomaderris aspera"
+},
+"Pomaderris racemosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253483905/medium.jpeg",
+"license": "cc-by",
+"attribution": "J. Sayers",
+"photo_id": 253483905,
+"inat_taxon": "Pomaderris racemosa"
+},
+"Poranthera microphylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/327125222/medium.jpg",
+"license": "cc-by",
+"attribution": "Connor Margetts",
+"photo_id": 327125222,
+"inat_taxon": "Poranthera microphylla"
+},
+"Prostanthera lasianthos": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/240254130/medium.jpg",
+"license": "cc-by",
+"attribution": "Guy Taseski",
+"photo_id": 240254130,
+"inat_taxon": "Prostanthera lasianthos"
+},
+"Pteridium esculentum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/452392932/medium.jpeg",
+"license": "cc-by-sa",
+"attribution": "jirau",
+"photo_id": 452392932,
+"inat_taxon": "Pteridium esculentum"
+},
+"Pterostylis longifolia s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165273268/medium.jpg",
+"license": "cc-by",
+"attribution": "Eamonn Culhane",
+"photo_id": 165273268,
+"inat_taxon": "Pterostylis longifolia"
+},
+"Pultenaea daphnoides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/370489/medium.jpg",
+"license": "cc-by",
+"attribution": "Melburnian",
+"photo_id": 370489,
+"inat_taxon": "Pultenaea daphnoides"
+},
+"Pultenaea humilis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165571834/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 165571834,
+"inat_taxon": "Pultenaea humilis"
+},
+"Ranunculus lappaceus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/442234932/medium.jpg",
+"license": "cc-by",
+"attribution": "Eamonn Culhane",
+"photo_id": 442234932,
+"inat_taxon": "Ranunculus lappaceus"
+},
+"Rhagodia candolleana": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30740646/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 30740646,
+"inat_taxon": "Rhagodia candolleana"
+},
+"Rubus parvifolius": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112652378/medium.jpeg",
+"license": "cc-by",
+"attribution": "Ian Rainbow",
+"photo_id": 112652378,
+"inat_taxon": "Rubus parvifolius"
+},
+"Rumex brownii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/73938335/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Lindorff",
+"photo_id": 73938335,
+"inat_taxon": "Rumex brownii"
+},
+"Sambucus gaudichaudiana": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/56794906/medium.jpeg",
+"license": "cc-by",
+"attribution": "Lek Khauv",
+"photo_id": 56794906,
+"inat_taxon": "Sambucus gaudichaudiana"
+},
+"Samolus repens": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74438406/medium.jpeg",
+"license": "cc-by",
+"attribution": "Kevin Sparrow",
+"photo_id": 74438406,
+"inat_taxon": "Samolus repens"
+},
+"Sarcocornia quinqueflora": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456829523/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 456829523,
+"inat_taxon": "Salicornia quinqueflora"
+},
+"Schoenoplectus tabernaemontani": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/470182392/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 470182392,
+"inat_taxon": "Schoenoplectus tabernaemontani"
+},
+"Schoenus apogon": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162845182/medium.jpg",
+"license": "cc-by",
+"attribution": "Andrew Allen",
+"photo_id": 162845182,
+"inat_taxon": "Schoenus apogon"
+},
+"Schoenus breviculmis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/55167235/medium.jpeg",
+"license": "cc-by",
+"attribution": "Andrew Thornhill",
+"photo_id": 55167235,
+"inat_taxon": "Schoenus breviculmis"
+},
+"Schoenus lepidosperma": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/314237479/medium.jpeg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 314237479,
+"inat_taxon": "Schoenus lepidosperma"
+},
+"Sebaea albidiflora": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/90426467/medium.jpeg",
+"license": "cc-by-sa",
+"attribution": "James (Jim) Duggan",
+"photo_id": 90426467,
+"inat_taxon": "Sebaea albidiflora"
+},
+"Selaginella uliginosa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/289855239/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 289855239,
+"inat_taxon": "Selaginella uliginosa"
+},
+"Selliera radicans": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1195717/medium.jpg",
+"license": "cc-by",
+"attribution": "Jon Sullivan",
+"photo_id": 1195717,
+"inat_taxon": "Goodenia radicans"
+},
+"Senecio glomeratus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/201080247/medium.jpg",
+"license": "cc0",
+"attribution": "Leah Gardner",
+"photo_id": 201080247,
+"inat_taxon": "Senecio glomeratus"
+},
+"Senecio lautus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/370695014/medium.jpeg",
+"license": "cc-by",
+"attribution": "Jenny Saito",
+"photo_id": 370695014,
+"inat_taxon": "Senecio lautus"
+},
+"Senecio linearifolius": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74926185/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74926185,
+"inat_taxon": "Senecio linearifolius"
+},
+"Senecio minimus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/475722255/medium.jpg",
+"license": "cc-by-sa",
+"attribution": "Lachlan Copeland",
+"photo_id": 475722255,
+"inat_taxon": "Senecio minimus"
+},
+"Senecio quadridentatus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/300075875/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 300075875,
+"inat_taxon": "Senecio quadridentatus"
+},
+"Solanum aviculare": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/3028939/medium.jpg",
+"license": "cc0",
+"attribution": "Peter de Lange",
+"photo_id": 3028939,
+"inat_taxon": "Solanum aviculare"
+},
+"Solenogyne dominii": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96419678/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 96419678,
+"inat_taxon": "Solenogyne dominii"
+},
+"Spinifex sericeus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692449844/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 692449844,
+"inat_taxon": "Spinifex sericeus"
+},
+"Sporobolus virginicus": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/135062504/medium.jpeg",
+"license": "cc0",
+"attribution": "葉子",
+"photo_id": 135062504,
+"inat_taxon": "Sporobolus virginicus"
+},
+"Spyridium parvifolium": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/300746789/medium.jpg",
+"license": "cc-by",
+"attribution": "Connor Margetts",
+"photo_id": 300746789,
+"inat_taxon": "Spyridium parvifolium"
+},
+"Stackhousia monogyna": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/167684323/medium.jpg",
+"license": "cc-by",
+"attribution": "Lukas Clews",
+"photo_id": 167684323,
+"inat_taxon": "Stackhousia monogyna"
+},
+"Stellaria angustifolia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74912115/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74912115,
+"inat_taxon": "Stellaria angustifolia"
+},
+"Stellaria flaccida": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1328072/medium.jpg",
+"license": "cc-by",
+"attribution": "John Tann",
+"photo_id": 1328072,
+"inat_taxon": "Stellaria flaccida"
+},
+"Stellaria pungens": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/718204917/medium.jpg",
+"license": "cc-by",
+"attribution": "Peter Crowcroft",
+"photo_id": 718204917,
+"inat_taxon": "Stellaria pungens"
+},
+"Stylidium graminifolium": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165286233/medium.jpeg",
+"license": "cc-by",
+"attribution": "Jane Canaway",
+"photo_id": 165286233,
+"inat_taxon": "Stylidium graminifolium"
+},
+"Stylidium graminifolium s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165286233/medium.jpeg",
+"license": "cc-by",
+"attribution": "Jane Canaway",
+"photo_id": 165286233,
+"inat_taxon": "Stylidium graminifolium"
+},
+"Stylidium graminifolium s.s.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165286233/medium.jpeg",
+"license": "cc-by",
+"attribution": "Jane Canaway",
+"photo_id": 165286233,
+"inat_taxon": "Stylidium graminifolium"
+},
+"Suaeda australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434579171/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rod Lowther",
+"photo_id": 434579171,
+"inat_taxon": "Suaeda australis"
+},
+"Tecticornia arbuscula": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/338312791/medium.jpg",
+"license": "cc-by",
+"attribution": "Duncan Cunningham",
+"photo_id": 338312791,
+"inat_taxon": "Tecticornia arbuscula"
+},
+"Tecticornia pergranulata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/33652374/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 33652374,
+"inat_taxon": "Tecticornia pergranulata"
+},
+"Tetragonia implexicoma": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/596641881/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 596641881,
+"inat_taxon": "Tetragonia implexicoma"
+},
+"Tetrarrhena distichophylla": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/330489600/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 330489600,
+"inat_taxon": "Tetrarrhena distichophylla"
+},
+"Tetratheca ciliata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/226347199/medium.jpg",
+"license": "cc-by",
+"attribution": "Jesse de Vries",
+"photo_id": 226347199,
+"inat_taxon": "Tetratheca ciliata"
+},
+"Tetratheca labillardierei": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74013541/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Lindorff",
+"photo_id": 74013541,
+"inat_taxon": "Tetratheca labillardierei"
+},
+"Themeda triandra": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30422419/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 30422419,
+"inat_taxon": "Themeda triandra"
+},
+"Tricoryne elatior": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/449061853/medium.jpeg",
+"license": "cc-by",
+"attribution": "Dylan Wishart",
+"photo_id": 449061853,
+"inat_taxon": "Tricoryne elatior"
+},
+"Triglochin procerum": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/158944854/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 158944854,
+"inat_taxon": "Cycnogeton procerus"
+},
+"Triglochin procerum s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/158944854/medium.jpeg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 158944854,
+"inat_taxon": "Cycnogeton procerus"
+},
+"Triglochin striata": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/579830553/medium.jpg",
+"license": "cc-by",
+"attribution": "Joe Potter Butler",
+"photo_id": 579830553,
+"inat_taxon": "Triglochin striata"
+},
+"Urtica incisa": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/583178698/medium.jpg",
+"license": "cc0",
+"attribution": "iNaturalist contributor",
+"photo_id": 583178698,
+"inat_taxon": "Urtica incisa"
+},
+"Utricularia tenella": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/228817701/medium.jpeg",
+"license": "cc-by",
+"attribution": "Hugo Innes",
+"photo_id": 228817701,
+"inat_taxon": "Utricularia tenella"
+},
+"Veronica gracilis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/240196669/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 240196669,
+"inat_taxon": "Veronica gracilis"
+},
+"Veronica plebeia": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75311827/medium.jpeg",
+"license": "cc-by",
+"attribution": "guymer",
+"photo_id": 75311827,
+"inat_taxon": "Veronica plebeia"
+},
+"Viminaria juncea": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/451667606/medium.jpeg",
+"license": "cc-by",
+"attribution": "plantlookymagee",
+"photo_id": 451667606,
+"inat_taxon": "Viminaria juncea"
+},
+"Viola cleistogamoides": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27521629/medium.jpeg",
+"license": "cc0",
+"attribution": "corunastylis",
+"photo_id": 27521629,
+"inat_taxon": "Viola cleistogamoides"
+},
+"Viola hederacea": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544879628/medium.jpg",
+"license": "cc-by",
+"attribution": "grampianshiker",
+"photo_id": 544879628,
+"inat_taxon": "Viola hederacea"
+},
+"Vittadinia cervicularis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74008671/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Lindorff",
+"photo_id": 74008671,
+"inat_taxon": "Vittadinia cervicularis"
+},
+"Wahlenbergia gracilis s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768443813/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 768443813,
+"inat_taxon": "Wahlenbergia gracilis"
+},
+"Wahlenbergia gracilis s.s.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768443813/medium.jpg",
+"license": "cc-by",
+"attribution": "Bryce Watts-Parker",
+"photo_id": 768443813,
+"inat_taxon": "Wahlenbergia gracilis"
+},
+"Wahlenbergia spp.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/117203618/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 117203618,
+"inat_taxon": "Wahlenbergia"
+},
+"Wahlenbergia stricta": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/468176320/medium.jpg",
+"license": "cc-by",
+"attribution": "Peter Neish",
+"photo_id": 468176320,
+"inat_taxon": "Wahlenbergia stricta"
+},
+"Wilsonia backhousei": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/118890077/medium.jpeg",
+"license": "cc-by",
+"attribution": "Nina Kerr",
+"photo_id": 118890077,
+"inat_taxon": "Wilsonia backhousei"
+},
+"Wurmbea dioica": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74939485/medium.jpeg",
+"license": "cc-by",
+"attribution": "Chris Clarke",
+"photo_id": 74939485,
+"inat_taxon": "Wurmbea dioica"
+},
+"Xanthorrhoea australis": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30331528/medium.jpg",
+"license": "cc-by",
+"attribution": "Terra Occ",
+"photo_id": 30331528,
+"inat_taxon": "Xanthorrhoea australis"
+},
+"Xanthosia dissecta s.l.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/410100493/medium.jpeg",
+"license": "cc-by",
+"attribution": "Rosalie Lawrence",
+"photo_id": 410100493,
+"inat_taxon": "Xanthosia dissecta"
+},
+"Xerochrysum spp.": {
+"url": "https://inaturalist-open-data.s3.amazonaws.com/photos/749838139/medium.jpg",
+"license": "cc-by",
+"attribution": "Niko Ioannidis",
+"photo_id": 749838139,
+"inat_taxon": "Xerochrysum"
+}
+}
+}

@@ -135,9 +135,9 @@
   /* place finder */
   .finder{opacity:0;animation:rise 1s .55s forwards;max-width:560px}
   .finder-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px;display:block}
-  .finder-row{display:flex;border:1px solid var(--paper-45);background:rgba(255,240,220,.05)}
+  .finder-row{display:flex;gap:10px}
   .finder-row input{
-    flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--paper);
+    flex:1;min-width:0;background:rgba(255,240,220,.06);border:1px solid var(--paper-45);outline:none;color:var(--paper);
     font-family:'IBM Plex Sans';font-size:1rem;padding:17px 18px;
   }
   .finder-row input::placeholder{color:var(--paper-45)}
@@ -147,15 +147,16 @@
     text-transform:uppercase;padding:0 26px;transition:background .2s;white-space:nowrap;
   }
   .finder-row button:hover{background:var(--leaf);color:var(--soil)}
-  @media(max-width:480px){.finder-row{flex-direction:column}.finder-row button{padding:16px 18px}.finder-row input{font-size:16px}}
-  .chips{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-  .chip{
-    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.05em;
-    color:var(--paper-70);border:1px solid var(--paper-15);padding:7px 13px;
-    transition:border-color .2s,color .2s;
-  }
-  .chip:hover{border-color:var(--leaf);color:var(--paper)}
-  .chip span{color:var(--leaf)}
+  .finder-row input:focus{border-color:var(--leaf)}
+  .finder-row button:disabled{opacity:.6;cursor:progress}
+  .locate-btn{margin-top:14px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--paper-45);color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:13px 18px;background:rgba(44,53,38,.35);transition:border-color .2s,background .2s}
+  .locate-btn:hover{border-color:var(--leaf);background:rgba(44,53,38,.6)}
+  .locate-btn:disabled{opacity:.6;cursor:progress}
+  .locate-btn svg{width:15px;height:15px;stroke:var(--leaf)}
+  .finder-status{margin-top:14px;font-size:.92rem;color:var(--paper-70);min-height:1.4em}
+  .finder-status a{color:var(--leaf)}
+  @media(max-width:480px){.finder-row{flex-direction:column}.finder-row button{padding:16px 18px}.finder-row input{font-size:16px}.locate-btn{width:100%;justify-content:center}}
 
   /* ---------- PLACE BANNER ---------- */
   .place{
@@ -380,12 +381,13 @@
       <div class="finder-row">
         <input id="addr" type="text" placeholder="Enter your street address or suburb" autocomplete="off"
                onkeydown="if(event.key==='Enter')findPlace()">
-        <button onclick="findPlace()">Find my palette</button>
+        <button id="findBtn" onclick="findPlace()">Find my palette</button>
       </div>
-      <div class="chips">
-        <button class="chip" onclick="findPlace('Mont Albert')">Mont Albert <span>→ Valley Grassy Forest</span></button>
-        <button class="chip" onclick="findPlace('Sunbury')">Sunbury <span>→ Plains Grassy Woodland</span></button>
-      </div>
+      <button class="locate-btn" id="locateBtn" type="button" onclick="useMyLocation()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+        Use my location
+      </button>
+      <p class="finder-status" id="finderStatus" role="status" aria-live="polite"></p>
     </div>
   </div>
 </header>
@@ -569,12 +571,74 @@ const EVCS = {
   }
 };
 
-/* address → EVC (mock resolver; real build wires the fmevc geospatial lookup) */
-function resolveEVC(q){
-  const s=(q||'').toLowerCase();
-  const plains=['sunbury','melton','werribee','craigieburn','plains','deer park','tarneit'];
-  if(plains.some(p=>s.includes(p))) return 55;
-  return 47; // leafy east default
+/* ---------------- PLACE → EVC (same sources as findmyevc) ---------------- */
+// Address → coordinates via OpenStreetMap Nominatim; coordinates → pre-1750 EVC via the
+// Victorian Government open data WFS (NV1750_EVCBCS). Nothing is stored.
+const WFS='https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=open-data-platform:nv1750_evcbcs&srsName=EPSG:4326&outputFormat=application/json&bbox=';
+function inRing(x,y,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function inPoly(lon,lat,g){const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+  return polys.some(p=>inRing(lon,lat,p[0])&&!p.slice(1).some(h=>inRing(lon,lat,h)));}
+function centroidDist(lon,lat,g){const pts=(g.type==='Polygon'?[g.coordinates]:g.coordinates).flatMap(p=>p[0]);
+  let x=0,y=0;pts.forEach(p=>{x+=p[0];y+=p[1];});x/=pts.length;y/=pts.length;return (x-lon)**2+(y-lat)**2;}
+async function wfsFeatures(lat,lon,buf){
+  for(const bbox of [`${lat-buf},${lon-buf},${lat+buf},${lon+buf}`,`${lon-buf},${lat-buf},${lon+buf},${lat+buf}`]){
+    const r=await fetch(WFS+bbox);if(!r.ok)throw new Error('The vegetation map service did not respond.');
+    const t=await r.text();if(t.trim().startsWith('<'))throw new Error('The vegetation map service is busy. Please try again.');
+    const d=JSON.parse(t);if(d.features&&d.features.length)return d.features;
+  }
+  return [];
+}
+async function evcAt(lat,lon){
+  let fs=await wfsFeatures(lat,lon,0.01);
+  if(!fs.length)fs=await wfsFeatures(lat,lon,0.05);
+  if(!fs.length)throw new Error('We couldn\'t find a mapped plant community there. Is it in Victoria?');
+  const hit=fs.find(f=>f.geometry&&inPoly(lon,lat,f.geometry))||fs.filter(f=>f.geometry).sort((a,b)=>centroidDist(lon,lat,a.geometry)-centroidDist(lon,lat,b.geometry))[0];
+  const p=hit.properties||{};
+  return {code:String(p.evc||p.EVC),name:p.x_evcname||p.evc_name||p.EVC_NAME||''};
+}
+async function geocode(q){
+  const url='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=au&q='+encodeURIComponent(/victoria|vic\b/i.test(q)?q:q+', Victoria, Australia');
+  const r=await fetch(url,{headers:{'Accept-Language':'en-AU'}});const d=await r.json();
+  if(!d.length)throw new Error('We couldn\'t find that address. Try adding the suburb.');
+  return {lat:+d[0].lat,lon:+d[0].lon};
+}
+/* Palettes: curated ones above; any other EVC is built from the production catalogue. */
+let CATALOGUE=null;
+const LAYER_FROM={canopy:'canopy','sub-canopy':'understorey','mid-storey':'understorey',shrub:'shrub',ground:'ground',herb:'herb'};
+function layerKey(raw){const k=String(raw).toLowerCase();for(const n of Object.keys(LAYER_FROM))if(k.startsWith(n))return LAYER_FROM[n];return 'herb';}
+function evcSlug(name,code){return String(name).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-evc-'+code;}
+async function paletteFor(code,name){
+  if(EVCS[code])return EVCS[code];
+  if(!CATALOGUE){const r=await fetch('data/email-species.json');CATALOGUE=(await r.json()).taxa;}
+  const taxa=CATALOGUE.filter(t=>t.evcs.some(e=>String(e.code)===code));
+  if(!taxa.length)return null;
+  const evcName=taxa[0].evcs.find(e=>String(e.code)===code).name||name;
+  EVCS[code]={name:evcName,generated:true,
+    desc:taxa.length+' indigenous plants from the '+evcName+' benchmark palette, from canopy to the herb layer.',
+    plants:taxa.map(t=>({l:layerKey(t.layers[0]),bot:t.scientificName,com:t.commonNames[0]||t.scientificName,note:t.commonNames.slice(1).join(' · '),prov:t.layers.join(' · ')}))};
+  return EVCS[code];
+}
+function setBusy(on,msg){['findBtn','locateBtn'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=on;});
+  const s=document.getElementById('finderStatus');if(s)s.innerHTML=msg||'';}
+async function showPlaceAt(lat,lon){
+  const found=await evcAt(lat,lon);
+  const evc=await paletteFor(found.code,found.name);
+  if(!evc){setBusy(false,'Your place is <b>'+(found.name||'EVC '+found.code)+'</b> (EVC '+found.code+'). We don\'t grow that palette yet. <a href="https://findmyevc.com">See it on Find My EVC</a>.');return;}
+  setBusy(false,'');
+  showPalette(found.code);
+}
+async function findPlace(){
+  const q=document.getElementById('addr').value.trim();
+  if(!q){document.getElementById('addr').focus();return;}
+  setBusy(true,'Finding your place…');
+  try{const {lat,lon}=await geocode(q);await showPlaceAt(lat,lon);}catch(e){setBusy(false,e.message);}
+}
+function useMyLocation(){
+  if(!navigator.geolocation){setBusy(false,'Location isn\'t available in this browser. Enter your address instead.');return;}
+  setBusy(true,'Finding your location…');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{await showPlaceAt(pos.coords.latitude,pos.coords.longitude);}catch(e){setBusy(false,e.message);}
+  },()=>setBusy(false,'We couldn\'t get your location. Enter your address instead.'),{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
 }
 
 /* ---------------- STATE ---------------- */
@@ -582,16 +646,14 @@ let currentEVC=null;
 let patch={}; // Planning list for this page only; no orders or reservations.
 
 /* ---------------- PLACE + PALETTE ---------------- */
-function findPlace(preset){
-  const q = preset || document.getElementById('addr').value;
-  if(preset) document.getElementById('addr').value=preset;
-  const code = resolveEVC(q);
+function showPalette(code){
   currentEVC = code;
   const evc = EVCS[code];
 
   document.getElementById('placeCode').textContent='EVC '+code;
   document.getElementById('placeName').textContent=evc.name;
   document.getElementById('placeDesc').textContent=evc.desc;
+  if(evc.generated){const a=document.createElement('a');a.href='/communities/'+evcSlug(evc.name,code)+'/';a.textContent=' More about this community →';document.getElementById('placeDesc').append(a);}
   document.getElementById('paletteTitle').textContent=evc.name;
   document.getElementById('paletteCount').textContent=evc.plants.length+' plants · '+LAYERS.filter(L=>evc.plants.some(p=>p.l===L.key)).length+' layers';
   document.getElementById('drawerPlace').textContent='EVC '+code+' · '+evc.name;

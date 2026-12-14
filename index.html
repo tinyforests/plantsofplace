@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "GardenStore", "@id": "https://plantsofplace.com/#nursery", "name": "Plants of Place", "description": "Indigenous plant micro-nursery by Gardener & Son, matching plants to the ecological vegetation class (EVC) of your address.", "url": "https://plantsofplace.com/", "image": "https://plantsofplace.com/og-image.png", "logo": "https://plantsofplace.com/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Gardener & Son", "url": "https://gardenerandson.com"}, "address": {"@type": "PostalAddress", "streetAddress": "140 Auburn Road", "addressLocality": "Hawthorn", "addressRegion": "VIC", "addressCountry": "AU"}, "areaServed": {"@type": "Country", "name": "Australia"}, "priceRange": "$4.40–$22"}, {"@type": "WebSite", "@id": "https://plantsofplace.com/#website", "name": "Plants of Place", "url": "https://plantsofplace.com/", "publisher": {"@id": "https://plantsofplace.com/#nursery"}, "inLanguage": "en-AU"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --soil:#2C3526;        /* Plants of Place deep soil-forest green */
@@ -48,12 +48,6 @@
     font-size:16px;line-height:1.55;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
-  }
-  /* grain overlay */
-  body::before{
-    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
-    opacity:.035;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection{background:var(--growth);color:var(--paper)}
   a{color:inherit}
@@ -125,7 +119,6 @@
     font-size:clamp(2.7rem,7vw,5.6rem);line-height:.98;max-width:15ch;
     margin-bottom:8px;opacity:0;animation:rise 1s .22s forwards;
   }
-  .hero h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--leaf)}
   .hero .lede{
     font-size:clamp(1rem,1.5vw,1.18rem);color:var(--paper-70);
     max-width:46ch;margin:24px 0 40px;opacity:0;animation:rise 1s .4s forwards;
@@ -236,10 +229,10 @@
   .field{background:var(--paper);padding:80px 0 90px}
   .field-head{max-width:var(--maxw);margin:0 auto 30px;padding:0 clamp(20px,5vw,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
   .field-head .eyebrow{color:var(--growth);display:block;margin-bottom:12px}
-  .field-head h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,2.6rem);max-width:20ch}
+  .field-head h2{font-family:'Literata',Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,2.6rem);max-width:20ch}
   .field-head p{max-width:38ch;color:var(--soil-70)}
   .field-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 clamp(20px,5vw,56px);max-width:1500px;margin:0 auto}
-  .field-strip figure{margin:0;position:relative;overflow:hidden;border-radius:3px;aspect-ratio:3/4;background:var(--card)}
+  .field-strip figure{margin:0;position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
   .field-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
   .field-strip figure:hover img{transform:scale(1.04)}
   .field-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:linear-gradient(0deg,rgba(44,53,38,.75),rgba(44,53,38,0))}
@@ -247,21 +240,16 @@
   @media(max-width:560px){.field-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.field-strip figure{flex:0 0 72%;scroll-snap-align:start;aspect-ratio:3/4!important}}
   .ethos{background:var(--soil);color:var(--paper);padding:90px clamp(20px,5vw,56px);text-align:center}
   .ethos .eyebrow{color:var(--leaf);margin-bottom:24px}
-  .ethos p{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(1.4rem,3.4vw,2.3rem);line-height:1.25;max-width:22ch;margin:0 auto;color:var(--paper)}
+  .ethos p{font-family:'Literata',Georgia,serif;font-weight:400;font-size:clamp(1.4rem,3.4vw,2.3rem);line-height:1.25;max-width:22ch;margin:0 auto;color:var(--paper)}
   .ethos p b{font-style:normal;font-weight:400;color:var(--leaf)}
 
-  /* marquee */
-  .marquee{background:var(--growth);color:var(--soil);overflow:hidden;white-space:nowrap;padding:11px 0;border-top:1px solid var(--soil);border-bottom:1px solid var(--soil)}
-  .marquee div{display:inline-block;animation:scroll 32s linear infinite;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
-  .marquee span{padding:0 26px}
-  .marquee span::after{content:"✦";margin-left:52px;color:var(--soil-45)}
   @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ---------- ACKNOWLEDGEMENT OF COUNTRY ---------- */
   .aoc{background:var(--soil);color:var(--paper);padding:80px clamp(20px,5vw,56px)}
   .aoc-inner{max-width:760px;margin:0 auto}
   .aoc .eyebrow{color:var(--brass);display:block;margin-bottom:22px}
-  .aoc p{font-family:'Fraunces',serif;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.5;letter-spacing:-.01em;color:var(--paper-70)}
+  .aoc p{font-family:'Literata',Georgia,serif;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.5;letter-spacing:-.01em;color:var(--paper-70)}
   .aoc p+p{margin-top:16px}
   .aoc .last{font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin-top:26px}
 
@@ -345,7 +333,6 @@
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;scroll-behavior:auto}
     .reveal,.card{opacity:1;transform:none}
-    .marquee div{animation:none}
   }
 </style>
 </head>
@@ -372,8 +359,8 @@
     <circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="198"/>
   </svg>
   <div class="hero-inner">
-    <span class="eyebrow">Indigenous micro-nursery · propagated to Country</span>
-    <h1>The plants that <em>belong</em> here.</h1>
+    <span class="eyebrow">Native / indigenous micro-nursery</span>
+    <h1>The plants that belong here.</h1>
     <p class="lede">Every garden begins with a place. Tell us where yours is, and we'll show you the plant community that grew there before the streets did — ready to plant, layer by layer.</p>
 
     <div class="finder">
@@ -442,7 +429,6 @@
   <p>We don't sell plants. We return a <b>community</b> to the ground it came from — grown from local seed, planted in its layers.</p>
 </section>
 
-<div class="marquee" aria-hidden="true"><div id="marq"></div></div>
 
 <!-- ACKNOWLEDGEMENT OF COUNTRY -->
 <section class="aoc">
@@ -800,9 +786,6 @@ function observeCards(){
   document.querySelectorAll('.card:not(.in)').forEach(c=>io.observe(c));
 }
 
-/* marquee content */
-document.getElementById('marq').innerHTML=
-  '<span>Grown from local seed</span><span>Planted in its layers</span><span>Provenance, not product</span><span>Canopy to ground</span>'.repeat(2);
 </script>
 </body>
 </html>

@@ -107,19 +107,19 @@ a{color:inherit}
 .crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--leaf)}
 h1{font-family:'Abril Fatface',serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;margin:14px 0 10px;letter-spacing:-.01em}
-.sci{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);opacity:.9}
+.sci{font-family:'IBM Plex Mono',monospace;font-size:clamp(1rem,1.8vw,1.2rem);letter-spacing:.02em;opacity:.85}
 .aka{margin-top:10px;opacity:.75;font-size:.95rem}
 .lede{max-width:62ch;margin-top:22px;font-size:1.08rem;opacity:.92}
 main{padding:56px 0 72px}
 section+section{margin-top:56px}
-h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;margin-bottom:18px}
+h2{font-family:'Literata',Georgia,serif;font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;margin-bottom:18px}
 h3{font-family:'IBM Plex Mono',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;margin:28px 0 12px;color:var(--soil-70)}
 p+p{margin-top:12px}
 .buy{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:8px 0 18px}
-.offer{background:var(--card);border:1px solid var(--soil-15);border-radius:4px;padding:18px 20px}
-.offer b{display:block;font-size:1.05rem}.offer .price{font-family:'Fraunces',serif;font-size:1.8rem;margin:4px 0}
+.offer{background:var(--card);border:1px solid var(--soil-15);padding:18px 20px}
+.offer b{display:block;font-size:1.05rem}.offer .price{font-family:'Literata',Georgia,serif;font-size:1.8rem;margin:4px 0}
 .offer small{color:var(--soil-70)}
-.cta{display:inline-block;background:var(--soil);color:var(--paper);text-decoration:none;padding:14px 22px;border-radius:999px;font-weight:600}
+.cta{display:inline-block;background:var(--soil);color:var(--paper);text-decoration:none;padding:14px 22px;font-weight:600}
 .cta:hover{background:var(--growth)}
 .note{color:var(--soil-70);font-size:.88rem;margin-top:12px}
 ul.links{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
@@ -127,7 +127,7 @@ ul.links li{border-top:1px solid var(--soil-15);padding:10px 0}
 ul.links a{text-decoration:none;display:block}
 ul.links a:hover .n{text-decoration:underline}
 ul.links .n{font-weight:500}
-ul.links .s{display:block;font-family:'Fraunces',serif;font-style:italic;color:var(--soil-70);font-size:.95rem}
+ul.links .s{display:block;font-family:'IBM Plex Mono',monospace;color:var(--soil-70);font-size:.8rem;margin-top:2px}
 .letters{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:'IBM Plex Mono',monospace;margin-bottom:12px}
 .letters a{text-decoration:none}
 .prose{max-width:66ch}
@@ -159,7 +159,7 @@ function page({ title, description, canonical, body, schema = [], hero }) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,wght@0,400;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>${CSS.replace(/\n/g, '')}</style>
 ${schema.map(jsonld).join('\n')}
 </head>

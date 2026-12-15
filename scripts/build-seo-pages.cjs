@@ -6,7 +6,7 @@
 //   plants/index.html, plants/<slug>/index.html
 //   communities/index.html, communities/<code>-<slug>/index.html
 //   sitemap.xml, robots.txt, 404.html
-// Re-run after data/email-species.json or offers.json changes:
+// Re-run after catalogue, offers, photo or growing-guide data changes:
 //   node scripts/build-seo-pages.cjs
 
 const fs = require('node:fs');
@@ -17,6 +17,7 @@ const SITE = 'https://plantsofplace.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/email-species.json'), 'utf8'));
 const offers = JSON.parse(fs.readFileSync(path.join(ROOT, 'supabase/functions/_shared/offers.json'), 'utf8'));
+const growingGuides = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/plant-growing-guides.json'), 'utf8'));
 // Plant photos: commercially usable licences only (CC0, CC BY, CC BY-SA), credited per photo.
 const IMG_FILE = path.join(ROOT, 'data/plant-images.json');
 const images = fs.existsSync(IMG_FILE) ? JSON.parse(fs.readFileSync(IMG_FILE, 'utf8')).photos : {};
@@ -67,12 +68,23 @@ const plants = catalogue.taxa.map(t => {
     layers,
     evcs: t.evcs,
     slug: slugify(t.scientificName),
+    guide: growingGuides[t.scientificName],
     img: (img => img && LICENCES[img.license] ? img : null)(images[t.scientificName]),
     offers: (offersBy.get(nameKey(t.scientificName)) || []).sort((a, b) => a.priceCents - b.priceCents)
   };
 }).sort((a, b) => a.sci.localeCompare(b.sci));
 const slugs = new Set(plants.map(p => p.slug));
 if (slugs.size !== plants.length) throw new Error('Duplicate plant slug');
+// Check curated content before replacing any generated pages.
+for (const [scientificName, guide] of Object.entries(growingGuides)) {
+  if (!plants.some(p => p.sci === scientificName)) throw new Error('Unknown growing-guide plant: ' + scientificName);
+  for (const field of ['summary', 'size', 'light', 'soil', 'flowering', 'care']) {
+    if (typeof guide[field] !== 'string' || !guide[field].trim()) throw new Error(`Missing ${field} in growing guide for ${scientificName}`);
+  }
+  if (!Array.isArray(guide.sources) || !guide.sources.length || guide.sources.some(source => !source.title || new URL(source.url).protocol !== 'https:')) {
+    throw new Error('Missing or invalid growing-guide sources: ' + scientificName);
+  }
+}
 
 const evcMap = new Map();
 for (const p of plants) for (const e of p.evcs) {
@@ -86,6 +98,8 @@ const evcURL = e => '/communities/' + e.slug + '/';
 const buyURL = p => '/catalogue.html?plant=' + encodeURIComponent(p.sci);
 
 // ---------- shared chrome ----------
+const MAP_URL = 'https://www.google.com/maps/place/Plants+of+Place+-+Native+and+Indigenous+Plant+Nursery/data=!4m2!3m1!1s0x0:0x68a8e68800bc540a';
+const DIRECTIONS_URL = 'https://www.google.com/maps/dir/?api=1&destination=140+Auburn+Road%2C+Hawthorn+VIC+3122';
 const ORG = {
   '@type': 'GardenStore',
   '@id': SITE + '/#nursery',
@@ -94,7 +108,14 @@ const ORG = {
   url: SITE + '/',
   image: SITE + '/og-image.png',
   parentOrganization: { '@type': 'Organization', name: 'Gardener & Son', url: 'https://gardenerandson.com' },
-  address: { '@type': 'PostalAddress', streetAddress: '140 Auburn Road', addressLocality: 'Hawthorn', addressRegion: 'VIC', addressCountry: 'AU' },
+  address: { '@type': 'PostalAddress', streetAddress: '140 Auburn Road', addressLocality: 'Hawthorn', addressRegion: 'VIC', postalCode: '3122', addressCountry: 'AU' },
+  telephone: '+61406059866',
+  geo: { '@type': 'GeoCoordinates', latitude: -37.8229131, longitude: 145.0448035 },
+  hasMap: MAP_URL,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sunday'], opens: '10:00', closes: '15:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '13:00' }
+  ],
   areaServed: { '@type': 'Country', name: 'Australia' }
 };
 
@@ -149,6 +170,13 @@ ul.links .s{display:block;font-family:'IBM Plex Mono',monospace;color:var(--soil
 .letters{display:flex;flex-wrap:wrap;gap:6px 12px;font-family:'IBM Plex Mono',monospace;margin-bottom:12px}
 .letters a{text-decoration:none}
 .prose{max-width:66ch}
+.growing-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:24px 0;max-width:900px}
+.growing-facts div{border-top:1px solid var(--soil-15);padding:16px 0}
+.growing-facts dt{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--soil-70);margin-bottom:6px}
+.growing-facts dd{margin:0}
+.guide-sources{font-size:.8rem;color:var(--soil-70);margin-top:18px;max-width:75ch}
+.guide-sources ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}
+@media(max-width:600px){.growing-facts{grid-template-columns:1fr}.top .wrap{align-items:flex-start;flex-direction:column}.top nav{gap:10px 16px}}
 footer{background:var(--soil);color:var(--paper);padding:48px 0;font-size:.9rem}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
 footer h4{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:10px;font-weight:400}
@@ -179,19 +207,19 @@ function page({ title, description, canonical, body, schema = [], hero, ogImage 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <style>${CSS.replace(/\n/g, '')}</style>
-${schema.map(jsonld).join('\n')}
+${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n')}
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><b>Plants of Place</b><small>Gardener &amp; Son</small></a>
-<nav aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Preorder</a></nav>
+<nav aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Preorder</a><a href="/#visit">Visit Hawthorn</a></nav>
 </div></header>
 <div class="hero"><div class="wrap">${hero}</div></div>
 <main><div class="wrap">${body}</div></main>
 <footer><div class="wrap">
 <div class="cols">
 <div><h4>Plants of Place</h4><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
-<div><h4>Collect from</h4><p>Auburn studio · Hawthorn<br>140 Auburn Road, Hawthorn VIC</p></div>
+<div><h4>Visit our Hawthorn nursery</h4><p>140 Auburn Road<br>Hawthorn VIC 3122</p><p><a href="tel:+61406059866">0406 059 866</a><br>Mon–Fri &amp; Sun: 10 am–3 pm<br>Saturday: 9 am–1 pm</p><p><a href="${esc(DIRECTIONS_URL)}">Get directions →</a><br><a href="/#visit">Visiting and collection details</a></p></div>
 <div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li></ul></div>
 <div><h4>The ecosystem</h4><ul><li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li><li><a href="https://findmyevc.com">Find My EVC</a></li><li><a href="https://ecologicalregistry.org">Ecological Registry</a></li><li><a href="https://guide.gardenerandson.com">Field Guide</a></li></ul></div>
 </div>
@@ -214,6 +242,12 @@ const plantLi = p => p.img
   ? `<li><a class="has-th" href="${plantURL(p)}"><span class="th"><img src="${thumb(p.img)}" alt="" loading="lazy" width="56" height="56"></span><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`
   : `<li><a href="${plantURL(p)}"><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`;
 const listJoin = arr => arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+const growingGuide = p => p.guide ? `<section aria-labelledby="growing">
+<h2 id="growing">Growing ${esc(p.common)}</h2>
+<dl class="growing-facts">${[['Mature size', 'size'], ['Light', 'light'], ['Soil and moisture', 'soil'], ['Flowering', 'flowering']].map(([label, field]) => `<div><dt>${label}</dt><dd>${esc(p.guide[field])}</dd></div>`).join('')}</dl>
+<div class="prose"><h3>Planting and care</h3><p>${esc(p.guide.care)}</p></div>
+<div class="guide-sources"><p>Growing references</p><ul>${p.guide.sources.map(source => `<li><a href="${esc(source.url)}">${esc(source.title)}</a></li>`).join('')}</ul></div>
+</section>` : '';
 
 function write(rel, html) {
   const file = path.join(ROOT, rel);
@@ -235,6 +269,7 @@ for (const p of plants) {
   const pot = p.offers.find(o => o.size === '14cm');
   let description = `${nameFull}: an indigenous ${noun} of Victoria, found in ${n === 1 ? evcNames[0] : n + ' plant communities'}. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn, Melbourne.`;
   if (description.length > 160) description = `${nameFull}: indigenous ${noun} of Victoria. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn.`;
+  if (p.guide) description = `${nameFull}: growing guide, size, light, soil and care. Preorder for collection in Hawthorn, Melbourne.`;
 
   // Companions: plants sharing the most communities.
   const shared = new Map();
@@ -250,17 +285,19 @@ for (const p of plants) {
 <h1>${esc(p.common)}</h1>
 ${p.common !== p.sci ? `<p class="sci">${esc(p.sci)}</p>` : ''}
 ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.slice(1)))}.</p>` : ''}
-<p class="lede">${esc(nameFull)} is a ${esc(noun)} indigenous to Victoria. It belongs to ${n === 1 ? 'the ' + esc(evcNames[0]) + ' plant community' : n + ' of the plant communities (EVCs) in our palettes'} — the ecological vegetation that grew here before the streets did. Plant it with the community it belongs to, layer by layer.</p>`;
+<p class="lede">${p.guide ? esc(p.guide.summary) : `${esc(nameFull)} is a ${esc(noun)} indigenous to Victoria. It belongs to ${n === 1 ? 'the ' + esc(evcNames[0]) + ' plant community' : n + ' of the plant communities (EVCs) in our palettes'} — the ecological vegetation that grew here before the streets did. Plant it with the community it belongs to, layer by layer.`}</p>`;
   const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) + (p.img
     ? `<div class="hero-grid"><div>${heroText}</div><figure class="photo"><img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"><figcaption>${credit(p.img)}</figcaption></figure></div>`
     : heroText);
 
   const body = `
+${growingGuide(p)}
 <section aria-labelledby="buy">
 <h2 id="buy">Preorder ${esc(p.common)}</h2>
 ${offerCards ? `<div class="buy">${offerCards}</div>` : ''}
 <a class="cta" href="${buyURL(p)}">Preorder in the catalogue →</a>
 <p class="note">Prices in AUD, including GST. Preorders are paid in full; we confirm availability and timing after you order.</p>
+<p class="note">Need plants for a particular date? Call <a href="tel:+61406059866">0406 059 866</a> before ordering to ask about current availability and collection timing.</p>
 </section>
 <section aria-labelledby="communities">
 <h2 id="communities">Plant ${n === 1 ? 'community' : 'communities'}</h2>

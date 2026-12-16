@@ -116,7 +116,8 @@ const ORG = {
     { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sunday'], opens: '10:00', closes: '15:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '13:00' }
   ],
-  areaServed: { '@type': 'Country', name: 'Australia' }
+  areaServed: { '@type': 'Country', name: 'Australia' },
+  hasMerchantReturnPolicy: {"@type":"MerchantReturnPolicy","merchantReturnLink":"https://plantsofplace.com/ordering/#returns"}
 };
 
 const CSS = `
@@ -220,7 +221,7 @@ ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n
 <div class="cols">
 <div><h4>Plants of Place</h4><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
 <div><h4>Visit our Hawthorn nursery</h4><p>140 Auburn Road<br>Hawthorn VIC 3122</p><p><a href="tel:+61406059866">0406 059 866</a><br>Mon–Fri &amp; Sun: 10 am–3 pm<br>Saturday: 9 am–1 pm</p><p><a href="${esc(DIRECTIONS_URL)}">Get directions →</a><br><a href="/#visit">Visiting and collection details</a></p></div>
-<div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li></ul></div>
+<div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="/ordering/">Delivery, collection &amp; returns</a></li></ul></div>
 <div><h4>The ecosystem</h4><ul><li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li><li><a href="https://findmyevc.com">Find My EVC</a></li><li><a href="https://ecologicalregistry.org">Ecological Registry</a></li><li><a href="https://guide.gardenerandson.com">Field Guide</a></li></ul></div>
 </div>
 <p class="fine">Gardener &amp; Son works on the unceded lands of the Wurundjeri Woi-wurrung people of the Kulin Nation. Sovereignty was never ceded.<br>Palettes drawn from Victorian EVC benchmarks.</p>
@@ -296,7 +297,7 @@ ${growingGuide(p)}
 <h2 id="buy">Preorder ${esc(p.common)}</h2>
 ${offerCards ? `<div class="buy">${offerCards}</div>` : ''}
 <a class="cta" href="${buyURL(p)}">Preorder in the catalogue →</a>
-<p class="note">Prices in AUD, including GST. Preorders are paid in full; we confirm availability and timing after you order.</p>
+<p class="note">Prices in AUD, including GST. Preorders are paid in full; we confirm availability and timing after you order. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately. <a href="/ordering/">Delivery, collection &amp; returns</a>.</p>
 <p class="note">Need plants for a particular date? Call <a href="tel:+61406059866">0406 059 866</a> before ordering to ask about current availability and collection timing.</p>
 </section>
 <section aria-labelledby="communities">
@@ -404,8 +405,24 @@ write('404.html', page({
   body: `<p class="prose">Try <a href="/plants/">all plants A–Z</a>, <a href="/communities/">plant communities</a> or the <a href="/catalogue.html">preorder catalogue</a>.</p>`
 }).replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"'));
 
+// ---------- ordering policy ----------
+write('ordering/index.html', page({
+  title: 'Delivery, collection and returns | Plants of Place',
+  description: 'Tubestock postage, Auburn nursery collection, preorder timing and live plant return policy.',
+  canonical: '/ordering/',
+  hero: crumbs([['Plants of Place', '/'], ['Delivery, collection and returns', null]]) + `<span class="eyebrow">Ordering plants</span><h1>Delivery, collection &amp; returns</h1>`,
+  body: `<section class="prose" id="delivery"><h2>Postage and collection</h2>
+<p>Tubestock postage is $13.95 AUD including GST per posted order, not per plant. Tubestock may also be collected from our Auburn nursery. 14 cm pots are collection only; orders containing both sizes must be collected.</p>
+<p>Preorders are paid in full. We confirm availability and timing after you order. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately.</p>
+<p>Collection is from 140 Auburn Road, Hawthorn VIC 3122. We will confirm when your plants are ready to collect.</p></section>
+<section class="prose" id="returns"><h2>Returns and plant quality</h2><p>We do not accept change-of-mind returns on live plants. If your plants are damaged, unhealthy on arrival or your order is incorrect, please contact us so we can assess the issue and arrange the appropriate remedy. Your rights under the Australian Consumer Law, including consumer guarantees, are not affected by this policy.</p>
+<p>If there is a problem with your order, call <a href="tel:+61406059866">0406 059 866</a> and have your order details available.</p></section>
+<section><a class="cta" href="/catalogue.html">Browse the plant catalogue →</a></section>`,
+  schema: [crumbSchema([['Plants of Place', '/'], ['Delivery, collection and returns', null]])]
+}));
+
 // ---------- sitemap + robots ----------
-const urls = ['/', '/catalogue.html', '/plants/', '/communities/', '/credits/', ...evcs.map(evcURL), ...plants.map(plantURL)];
+const urls = ['/', '/catalogue.html', '/plants/', '/communities/', '/credits/', '/ordering/', ...evcs.map(evcURL), ...plants.map(plantURL)];
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);

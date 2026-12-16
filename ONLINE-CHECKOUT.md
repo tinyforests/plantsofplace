@@ -29,6 +29,8 @@ at 140 Auburn Road, Hawthorn. 14cm pots are pickup only there (Counter studio
 per variant. Adding the same variant combines its quantity. Any 14cm pot makes
 the whole cart pickup only; tubestock-only carts can be posted or collected.
 Postage is charged once per posted checkout. Lead times are confirmed after ordering.
+Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately.
+No change-of-mind live plant returns; quality and order issues are assessed individually without limiting Australian Consumer Law rights. Public policy: https://plantsofplace.com/ordering/.
 Online preorders do not reserve or decrement Counter's on-hand stock.
 
 The catalogue and Counter display GST-inclusive prices. Stripe separately

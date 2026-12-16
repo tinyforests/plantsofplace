@@ -358,6 +358,7 @@
     .reveal,.card{opacity:1;transform:none}
   }
 </style>
+<script src="plant-gallery.js?v=615c61012374" defer></script>
 </head>
 <body>
 
@@ -514,6 +515,7 @@
         <li><a href="/communities/valley-grassy-forest-evc-47/">Valley Grassy Forest</a></li>
         <li><a href="/communities/plains-grassy-woodland-evc-55/">Plains Grassy Woodland</a></li>
         <li><a href="catalogue.html">Preorder catalogue</a></li>
+        <li><a href="/credits/">Photo credits</a></li>
         <li><a href="/ordering/">Delivery, collection &amp; returns</a></li>
       </ul>
     </div>
@@ -682,7 +684,17 @@ function useMyLocation(){
 
 /* Plant photos (CC0 / CC BY / CC BY-SA via iNaturalist; credits at /credits/) */
 let PHOTOS={};
-if(typeof fetch==='function'){fetch('data/plant-images.json').then(r=>r.ok?r.json():{photos:{}}).then(d=>{PHOTOS=d.photos||{};if(currentEVC&&EVCS[currentEVC])buildPalette(EVCS[currentEVC]);}).catch(()=>{});}
+if(typeof fetch==='function') fetch('data/plant-images.json').then(r=>r.ok?r.json():{photos:{}}).then(d=>{
+  PHOTOS=d.photos||{};
+  // A slow reference file must never replace an already loaded studio photo.
+  document.querySelectorAll('#strata .card .glyph').forEach(glyph=>{
+    const card=glyph.closest('.card'), photo=PHOTOS[card.querySelector('.bot').textContent];
+    if(!photo) return;
+    const img=document.createElement('img');
+    img.loading='lazy';img.alt=card.querySelector('.com').textContent;img.src=photo.url.replace('/medium.','/small.');
+    glyph.className='card-photo';glyph.replaceChildren(img);
+  });
+}).catch(()=>{});
 
 /* ---------------- STATE ---------------- */
 let currentEVC=null;
@@ -725,6 +737,7 @@ function buildPalette(evc){
     strata.appendChild(band);
   });
   observeCards();
+  window.PlantGallery?.refresh();
 }
 
 function cardHTML(p){

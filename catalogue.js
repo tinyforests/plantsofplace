@@ -47,6 +47,33 @@
     return node;
   }
 
+  function cardReference(card) {
+    const photo = photos[card.dataset.plant];
+    if (!photo || card.querySelector('.plant-photo')) return;
+    const frame = element('span', 'plant-photo');
+    const img = doc.createElement('img');
+    img.loading = 'lazy'; img.alt = ''; img.src = photo.url.replace('/medium.', '/small.');
+    frame.append(img); card.prepend(frame);
+  }
+
+  function selectedReference() {
+    const figure = byId('selected-photo').querySelector('figure');
+    const photo = selected && photos[selected.scientificName];
+    if (!photo || !figure || !figure.hidden) return;
+    const img = doc.createElement('img');
+    img.alt = selected.scientificName; img.src = photo.url;
+    const caption = doc.createElement('figcaption');
+    const source = element('a', '', photo.attribution || 'iNaturalist contributor');
+    source.href = 'https://www.inaturalist.org/photos/' + photo.photo_id;
+    const licence = element('a', '', photo.license.toUpperCase().replaceAll('-', ' '));
+    licence.href = photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+      : 'https://creativecommons.org/licenses/' + photo.license.slice(3) + '/4.0/';
+    licence.rel = 'license';
+    caption.append(source, ' · ', licence, ' · via iNaturalist');
+    figure.append(img, caption);
+    figure.hidden = false;
+  }
+
   function renderList() {
     const visible = filterPlants(taxa, byId('plant-search').value);
     const fragment = doc.createDocumentFragment();
@@ -55,13 +82,7 @@
       card.href = 'catalogue.html?plant=' + encodeURIComponent(taxon.scientificName);
       card.dataset.plant = taxon.scientificName;
       if (selected && nameKey(selected.scientificName) === nameKey(taxon.scientificName)) card.setAttribute('aria-current', 'true');
-      const photo = photos[taxon.scientificName];
-      if (photo) {
-        const frame = element('span', 'plant-photo');
-        const img = doc.createElement('img');
-        img.src = photo.url.replace('/medium.', '/small.'); img.alt = ''; img.loading = 'lazy';
-        frame.append(img); card.append(frame);
-      }
+      cardReference(card);
       card.append(element('h3', '', taxon.scientificName));
       if (taxon.commonNames.length) card.append(element('p', 'plant-common', taxon.commonNames.join(' · ')));
       card.append(element('p', 'plant-meta', taxon.layers.join(' · ') + '\n' + taxon.evcs.length + (taxon.evcs.length === 1 ? ' plant community' : ' plant communities')));
@@ -72,11 +93,13 @@
     byId('no-results').hidden = visible.length !== 0;
     byId('catalogue-count').textContent = visible.length === taxa.length ? taxa.length + ' plants' : visible.length + ' of ' + taxa.length + ' plants';
     byId('clear-search').hidden = !byId('plant-search').value;
+    root.PlantGallery?.refresh();
   }
 
   function selectFromURL(focus) {
     const route = plantParameter(root.location.search);
     selected = route.invalid ? null : findPlant(taxa, route.name);
+    byId('selected-photo').replaceChildren();
     byId('selected-plant').hidden = !selected;
     byId('plant-not-found').hidden = !!selected || (!route.name && !route.invalid);
     if (selected) {
@@ -84,6 +107,11 @@
       byId('selected-common').textContent = selected.commonNames.join(' · ');
       byId('selected-common').hidden = selected.commonNames.length === 0;
       byId('selected-layer').textContent = selected.layers.join(' · ');
+      const figure = element('figure', 'selection-photo');
+      figure.dataset.plantGallery = selected.scientificName;
+      figure.hidden = true;
+      byId('selected-photo').append(figure);
+      selectedReference();
       const list = doc.createDocumentFragment();
       selected.evcs.forEach(evc => {
         const item = element('li');
@@ -100,7 +128,11 @@
       byId('missing-name').textContent = route.invalid ? 'This plant link is incomplete. Please choose a plant below.' : route.name;
       doc.title = 'Plant catalogue — Plants of Place';
     }
-    renderList();
+    byId('plant-list').querySelectorAll('.plant-card').forEach(card => {
+      if (selected && card.dataset.plant === selected.scientificName) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+    });
+    root.PlantGallery?.refresh();
     // Selecting a plant leaves the independent saved cart intact.
     root.dispatchEvent(new CustomEvent('plantsofplace:selection', {
       detail: { plant: selected, catalogueURL: selected ? catalogueURL(selected.scientificName) : null }
@@ -125,7 +157,8 @@
   root.addEventListener('popstate', () => selectFromURL(false));
   root.fetch('data/plant-images.json', { credentials: 'omit' }).then(r => r.ok ? r.json() : {}).then(d => {
     photos = (d && d.photos) || {};
-    if (taxa.length) renderList();
+    selectedReference();
+    byId('plant-list').querySelectorAll('.plant-card').forEach(cardReference);
   }).catch(() => {});
   root.fetch('data/email-species.json', { credentials: 'omit' }).then(response => {
     if (!response.ok) throw new Error('Catalogue unavailable');
@@ -138,6 +171,7 @@
     // Community pages link here with ?q=EVC <code> to pre-filter the list.
     const query = new URLSearchParams(root.location.search).get('q');
     if (query) byId('plant-search').value = query.slice(0, 80);
+    renderList();
     selectFromURL(false);
   }).catch(() => {
     byId('catalogue-error').hidden = false;

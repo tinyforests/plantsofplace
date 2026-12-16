@@ -11,8 +11,12 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
+const galleryAsset = file => '/' + file + '?v=' + crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 12);
+const galleryStyles = galleryAsset('plant-gallery.css');
+const galleryScript = galleryAsset('plant-gallery.js');
 const SITE = 'https://plantsofplace.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/email-species.json'), 'utf8'));
@@ -186,6 +190,8 @@ footer .fine{margin-top:32px;opacity:.6;font-size:.78rem}
 `;
 
 function page({ title, description, canonical, body, schema = [], hero, ogImage }) {
+  const detail = canonical.startsWith('/plants/') && canonical !== '/plants/';
+  const photos = detail || canonical === '/plants/' || (canonical.startsWith('/communities/') && canonical !== '/communities/');
   return `<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -207,7 +213,7 @@ function page({ title, description, canonical, body, schema = [], hero, ogImage 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<style>${CSS.replace(/\n/g, '')}</style>
+<style>${CSS.replace(/\n/g, '')}</style>${detail ? '\n<link rel="stylesheet" href="' + galleryStyles + '">' : ''}${photos ? '\n<script src="' + galleryScript + '" defer></script>' : ''}
 ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n')}
 </head>
 <body>
@@ -287,9 +293,11 @@ for (const p of plants) {
 ${p.common !== p.sci ? `<p class="sci">${esc(p.sci)}</p>` : ''}
 ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.slice(1)))}.</p>` : ''}
 <p class="lede">${p.guide ? esc(p.guide.summary) : `${esc(nameFull)} is a ${esc(noun)} indigenous to Victoria. It belongs to ${n === 1 ? 'the ' + esc(evcNames[0]) + ' plant community' : n + ' of the plant communities (EVCs) in our palettes'} — the ecological vegetation that grew here before the streets did. Plant it with the community it belongs to, layer by layer.`}</p>`;
-  const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) + (p.img
-    ? `<div class="hero-grid"><div>${heroText}</div><figure class="photo"><img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"><figcaption>${credit(p.img)}</figcaption></figure></div>`
-    : heroText);
+  const reference = p.img
+    ? `<img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"><figcaption>${credit(p.img)}</figcaption>`
+    : '';
+  const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) +
+    `<div${p.img ? ' class="hero-grid"' : ''}><div>${heroText}</div><figure class="photo" data-plant-gallery="${esc(p.sci)}"${p.img ? '' : ' hidden'}>${reference}</figure></div>`;
 
   const body = `
 ${growingGuide(p)}
@@ -390,9 +398,9 @@ write('communities/index.html', page({
   const withImg = plants.filter(p => p.img);
   write('credits/index.html', page({
     title: 'Photo credits | Plants of Place',
-    description: 'Credits and licences for the plant photographs used on Plants of Place, sourced from iNaturalist contributors.',
+    description: 'Plant photography by Gardener & Son and credits for botanical reference photographs from iNaturalist contributors.',
     canonical: '/credits/',
-    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Plant photographs come from the iNaturalist community and are used under the licence each photographer chose (CC0, CC BY or CC BY-SA). Field photographs are by Gardener &amp; Son.</p>`,
+    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Gardener &amp; Son photographs plants at the Auburn studio and in the field. Where a studio photograph is unavailable, we use botanical reference photographs from iNaturalist. The credits and licences below apply to those reference photographs.</p>`,
     body: `<ul class="credits">${withImg.map(p => `<li><a href="${plantURL(p)}">${esc(p.common)}</a> <span class="s">${esc(p.sci)}</span><br><span class="credit">${credit(p.img)}</span></li>`).join('')}</ul>`,
     schema: [crumbSchema([['Plants of Place', '/'], ['Photo credits', null]])]
   }));

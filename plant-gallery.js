@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
 
-  // Only the published species gallery is read. No Counter session, stock or customer data.
+  // Only published size galleries are read. No Counter session, stock or customer data.
   const origin = 'https://etusezzqkjvbyackadag.supabase.co';
   const publicKey = 'sb_publishable_l39cEER1HlCOOZ_rBXS9HQ_EElvijk5';
   const bucket = origin + '/storage/v1/object/public/plant-species-photos/';
@@ -14,30 +14,43 @@
     for (const row of rows) {
       const name = row && row.scientific_name;
       if (typeof name !== 'string' || !name || !Array.isArray(row.image_urls)) continue;
+      const size = row.plant_size;
+      if (size !== '14cm' && size !== 'tubestock') continue;
       const photos = [];
       let folder;
       for (const url of row.image_urls) {
         if (typeof url !== 'string' || !url.startsWith(bucket) || !path.test(url.slice(bucket.length))) continue;
-        // All slots of one species must come from the same species directory.
+        // Each pot size has a separate gallery directory.
         folder ||= url.slice(0, url.lastIndexOf('/') + 1);
         if (!url.startsWith(folder)) continue;
         if (!photos.includes(url)) photos.push(url);
         if (photos.length === 3) break;
       }
-      if (photos.length) byName.set(name, photos);
+      if (!photos.length) continue;
+      if (!byName.has(name)) byName.set(name, new Map());
+      byName.get(name).set(size, { size, urls: photos });
     }
     return byName;
   }
 
+  // Only cards and general species pages may choose a representative size.
+  // A specific selection with no photos keeps its botanical reference.
+  function galleryFor(index, name, size) {
+    const sizes = index.get(name);
+    if (!sizes) return;
+    if (size === undefined) return sizes.get('14cm') || sizes.get('tubestock');
+    return sizes.get(size);
+  }
+
   async function publishedPhotos(fetch) {
-    const response = await fetch(origin + '/rest/v1/rpc/plant_species_gallery', {
+    const response = await fetch(origin + '/rest/v1/rpc/plant_size_gallery', {
       method: 'POST', headers: { apikey: publicKey, 'Content-Type': 'application/json' },
       body: '{}', credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
     });
     return galleries(response.ok ? await response.json() : []);
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { galleries, publishedPhotos };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { galleries, galleryFor, publishedPhotos };
   const doc = root.document;
   if (!doc || !root.fetch) return;
 
@@ -74,11 +87,18 @@
     };
   }
 
-  function detail(figure, name, urls) {
+  function detail(figure) {
+    if (started.has(figure)) return;
+    const name = figure.dataset.plantGallery;
+    const gallery = galleryFor(photos, name, figure.dataset.plantSize);
+    if (!gallery) return;
+    started.add(figure);
+    const urls = gallery.urls.slice();
+    const label = gallery.size === '14cm' ? '14 cm pot' : 'Tubestock';
     const stage = doc.createElement('div');
     stage.className = 'studio-stage';
     const caption = doc.createElement('figcaption');
-    caption.textContent = 'Gardener & Son · Auburn studio';
+    caption.textContent = label + ' · Gardener & Son · Auburn studio';
     const position = doc.createElement('span');
     position.className = 'studio-position';
     position.setAttribute('aria-live', 'polite');
@@ -104,7 +124,7 @@
     });
     const navigate = load(figure, urls, (img, available, index) => {
       pending = false;
-      img.alt = name + ' at the Auburn studio';
+      img.alt = name + ' · ' + label + ' at the Auburn studio';
       stage.style.setProperty('--photo-ratio', String(img.naturalWidth / img.naturalHeight));
       if (!stage.isConnected) {
         figure.replaceChildren(stage, caption);
@@ -121,8 +141,8 @@
     });
   }
 
-  function thumbnail(card, urls) {
-    load(card, urls, img => {
+  function thumbnail(card, name) {
+    load(card, galleryFor(photos, name).urls.slice(), img => {
       img.alt = '';
       const home = card.classList.contains('card');
       const list = card.classList.contains('plant-card');
@@ -142,19 +162,13 @@
       if (!isIntersecting || !target.isConnected || started.has(target)) continue;
       observer.unobserve(target);
       started.add(target);
-      thumbnail(target, photos.get(target.dataset.studioSpecies).slice());
+      thumbnail(target, target.dataset.studioSpecies);
     }
   }, { rootMargin: '300px' });
 
   function refresh() {
     if (!photos.size) return;
-    for (const figure of doc.querySelectorAll('figure[data-plant-gallery]')) {
-      const name = figure.dataset.plantGallery;
-      if (!started.has(figure) && photos.has(name)) {
-        started.add(figure);
-        detail(figure, name, photos.get(name).slice());
-      }
-    }
+    doc.querySelectorAll('figure[data-plant-gallery]').forEach(detail);
     observer?.disconnect();
     for (const card of doc.querySelectorAll('.plant-card[data-plant], #strata .card, ul.links a[href^="/plants/"]')) {
       if (started.has(card)) continue;
@@ -165,12 +179,12 @@
         observer.observe(card);
       } else {
         started.add(card);
-        thumbnail(card, photos.get(name).slice());
+        thumbnail(card, name);
       }
     }
   }
 
-  root.PlantGallery = { refresh };
+  root.PlantGallery = { refresh, detail };
   publishedPhotos(root.fetch.bind(root)).then(data => {
     photos = data;
     refresh();

@@ -24,6 +24,28 @@ async function add(ui, name = 'Themeda triandra', size = 'tubestock', quantity =
 }
 const snapshot = ui => JSON.parse(JSON.stringify(ui.state.cart));
 
+test('size selection works independently of availability and survives a stock retry', async () => {
+  const plant = taxa.find(t => t.scientificName === 'Themeda triandra');
+  const pot = payloadFor(plant.scientificName).offers.find(o => o.size === '14cm');
+  let available = [];
+  const ui = controller(async () => response({ enabled: true, offers: available }));
+  await ui.selectPlant(plant);
+  assert.equal(ui.state.size, 'tubestock');
+  assert.equal(ui.state.status, 'unavailable');
+  ui.choose('size', '14cm');
+  assert.equal(ui.state.size, '14cm');
+  assert.equal(ui.addToCart(), false);
+  available = [pot];
+  await ui.selectPlant(plant, ui.state.size);
+  assert.equal(ui.selectedOffer().size, '14cm');
+  assert.equal(ui.state.cart.length, 0);
+  ui.choose('size', 'tubestock');
+  assert.equal(ui.addToCart(), false);
+  ui.choose('size', '14cm');
+  assert.equal(ui.addToCart(), true);
+  assert.equal(ui.state.fulfilment, 'pickup');
+});
+
 test('successful Add to cart reveals the rendered cart without a focus jump, respecting reduced motion', async () => {
   for (const reducedMotion of [false, true]) {
     const movements = [], focus = [], elements = {

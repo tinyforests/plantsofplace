@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { galleries, publishedPhotos } = require('../plant-gallery.js');
+const { galleries, galleryFor, publishedPhotos } = require('../plant-gallery.js');
 const { taxa } = require('../data/email-species.json');
 const { photos } = require('../data/plant-images.json');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
@@ -12,16 +12,39 @@ const origin = 'https://etusezzqkjvbyackadag.supabase.co';
 const bucket = origin + '/storage/v1/object/public/plant-species-photos/';
 const species = '7abca5dd-3163-41be-84de-ec9fd3d54966';
 const shots = [1, 2, 3, 4].map(n => bucket + species + '/e9579989-56b8-4399-998e-4d492cca86a' + n + '.jpg');
-const row = (image_urls, scientific_name = 'Eucalyptus radiata') => ({ scientific_name, image_urls });
+const tubeShots = shots.map(url => url.replace(species, 'c593738b-e377-42a4-ac72-177e88a5bfd1'));
+const name = 'Eucalyptus radiata';
+const row = (image_urls, scientific_name = name, plant_size = '14cm') => ({ scientific_name, plant_size, image_urls });
 
 test('published galleries preserve exact qualifiers, photo order and three unique slots', () => {
   const other = shots[3].replace(species, 'c593738b-e377-42a4-ac72-177e88a5bfd1');
   const result = galleries([row([shots[2], shots[2], other, ...shots]), row([other], 'Eucalyptus radiata s.l.')]);
-  assert.deepEqual(result.get('Eucalyptus radiata'), [shots[2], shots[0], shots[1]]);
-  assert.deepEqual(result.get('Eucalyptus radiata s.l.'), [other]);
+  assert.deepEqual(galleryFor(result, name, '14cm').urls, [shots[2], shots[0], shots[1]]);
+  assert.deepEqual(galleryFor(result, 'Eucalyptus radiata s.l.', '14cm').urls, [other]);
   assert.equal(result.has('Eucalyptus radiata ssp. radiata'), false);
   assert.equal(result.has('eucalyptus radiata'), false);
   assert.equal(galleries(null).size, 0);
+});
+
+test('each exact name and size has its own three slots, with 14 cm preferred only for general views', () => {
+  const both = [row(shots), row(tubeShots, name, 'tubestock')];
+  for (const rows of [both, both.slice().reverse()]) {
+    const index = galleries(rows);
+    assert.deepEqual(galleryFor(index, name, 'tubestock'), { size: 'tubestock', urls: tubeShots.slice(0, 3) });
+    assert.deepEqual(galleryFor(index, name, '14cm'), { size: '14cm', urls: shots.slice(0, 3) });
+    assert.equal(galleryFor(index, name).size, '14cm');
+    assert.equal(galleryFor(index, name, '14 cm'), undefined);
+    assert.equal(galleryFor(index, name, ''), undefined);
+  }
+});
+
+test('a missing size retains the reference, including species with photos in just one size', () => {
+  const index = galleries([row(shots), row(tubeShots, name + ' s.l.', 'tubestock')]);
+  assert.equal(galleryFor(index, name, 'tubestock'), undefined);
+  assert.equal(galleryFor(index, name + ' s.l.', '14cm'), undefined);
+  assert.equal(galleryFor(index, name + ' s.l.').size, 'tubestock');
+  assert.equal(galleryFor(index, name + ' ssp. radiata'), undefined);
+  assert.equal(galleries([{ scientific_name: name, image_urls: shots }, row(shots, name, '14 cm'), row(shots, name, 'Tubestock')]).size, 0);
 });
 
 test('invalid rows and URLs outside the exact public species folder format are ignored', () => {
@@ -39,7 +62,7 @@ test('invalid rows and URLs outside the exact public species folder format are i
 
 test('gallery uses only the public RPC and sends no customer or session data', async () => {
   const result = await publishedPhotos(async (url, options) => {
-    assert.equal(url, origin + '/rest/v1/rpc/plant_species_gallery');
+    assert.equal(url, origin + '/rest/v1/rpc/plant_size_gallery');
     assert.equal(options.method, 'POST');
     assert.equal(options.body, '{}');
     assert.equal(options.credentials, 'omit');

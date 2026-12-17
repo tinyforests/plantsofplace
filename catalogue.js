@@ -69,9 +69,22 @@
     licence.href = photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/'
       : 'https://creativecommons.org/licenses/' + photo.license.slice(3) + '/4.0/';
     licence.rel = 'license';
-    caption.append(source, ' · ', licence, ' · via iNaturalist');
+    caption.append('Botanical reference · ', source, ' · ', licence, ' · via iNaturalist');
     figure.append(img, caption);
     figure.hidden = false;
+  }
+
+  function showSelectedSize() {
+    if (!selected) return;
+    // Detach the old figure immediately. Any in-flight image from the previous
+    // size or species can no longer replace this reference when it finishes.
+    const figure = element('figure', 'selection-photo');
+    figure.dataset.plantGallery = selected.scientificName;
+    figure.dataset.plantSize = doc.querySelector('input[name="plant-size"]:checked')?.value || 'tubestock';
+    figure.hidden = true;
+    byId('selected-photo').replaceChildren(figure);
+    selectedReference();
+    root.PlantGallery?.detail?.(figure);
   }
 
   function renderList() {
@@ -107,11 +120,6 @@
       byId('selected-common').textContent = selected.commonNames.join(' · ');
       byId('selected-common').hidden = selected.commonNames.length === 0;
       byId('selected-layer').textContent = selected.layers.join(' · ');
-      const figure = element('figure', 'selection-photo');
-      figure.dataset.plantGallery = selected.scientificName;
-      figure.hidden = true;
-      byId('selected-photo').append(figure);
-      selectedReference();
       const list = doc.createDocumentFragment();
       selected.evcs.forEach(evc => {
         const item = element('li');
@@ -132,13 +140,15 @@
       if (selected && card.dataset.plant === selected.scientificName) card.setAttribute('aria-current', 'true');
       else card.removeAttribute('aria-current');
     });
-    root.PlantGallery?.refresh();
     // Selecting a plant leaves the independent saved cart intact.
     root.dispatchEvent(new CustomEvent('plantsofplace:selection', {
       detail: { plant: selected, catalogueURL: selected ? catalogueURL(selected.scientificName) : null }
     }));
+    // The purchase controller sets the checked radio synchronously on selection.
+    showSelectedSize();
   }
 
+  doc.querySelectorAll('input[name="plant-size"]').forEach(input => input.addEventListener('change', showSelectedSize));
   byId('search-form').addEventListener('submit', event => event.preventDefault());
   byId('plant-search').addEventListener('input', renderList);
   byId('clear-search').addEventListener('click', () => {

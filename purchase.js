@@ -146,10 +146,10 @@
         return await response.json();
       } finally { clearTimeout(timer); this.checkoutRequests.delete(abort); }
     }
-    async selectPlant(plant) {
+    async selectPlant(plant, size = 'tubestock') {
       const generation = ++this.generation;
       this.cancelAttempt();
-      Object.assign(this.state, { plant, status: this.endpoint && plant ? 'loading' : 'disabled', offers: [], size: 'tubestock', quantity: '1', selectionError: '' });
+      Object.assign(this.state, { plant, status: this.endpoint && plant ? 'loading' : 'disabled', offers: [], size, quantity: '1', selectionError: '' });
       this.emit();
       if (!this.endpoint || !plant) return;
       try {
@@ -379,7 +379,8 @@
   root.addEventListener('pageshow', event => { if (event.persisted) { controller.cancelAttempt(); renderReturnNotice(); controller.emit(); } });
   doc.querySelectorAll('input[name="plant-size"]').forEach(input => input.addEventListener('change', () => controller.choose('size', input.value)));
   id('plant-quantity').addEventListener('input', event => controller.choose('quantity', event.target.value));
-  id('availability-retry').addEventListener('click', () => controller.selectPlant(controller.state.plant));
+  // A stock retry must keep the chosen size and its photos in sync.
+  id('availability-retry').addEventListener('click', () => controller.selectPlant(controller.state.plant, controller.state.size));
   bindCartNavigation(controller, root);
   id('cart-form').addEventListener('submit', event => { event.preventDefault(); controller.checkout(); });
   id('cart-fulfilment').addEventListener('change', event => controller.chooseFulfilment(event.target.value));

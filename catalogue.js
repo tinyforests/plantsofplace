@@ -334,7 +334,10 @@
     photos = (d && d.photos) || {};
     selectedReference();
     byId('plant-list').querySelectorAll('.plant-card').forEach(cardReference);
-  }).catch(() => {});
+  }).catch(() => {}).finally(() => {
+    byId('plant-list').setAttribute('data-references-ready', '');
+    root.PlantGallery?.refresh();
+  });
   root.fetch('data/email-species.json', { credentials: 'omit' }).then(response => {
     if (!response.ok) throw new Error('Catalogue unavailable');
     return response.json();

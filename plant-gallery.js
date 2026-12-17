@@ -56,6 +56,10 @@
 
   let photos = new Map();
   const started = new WeakSet();
+  // On the home page and catalogue the reference map loads asynchronously.
+  // Static pages already contain the credited photographs at first paint.
+  const dynamic = doc.querySelector('#strata, #plant-list');
+  const waitingForReferences = () => dynamic && !dynamic.hasAttribute('data-references-ready');
 
   // Keep the existing photograph and credit together until a replacement has loaded.
   function load(target, urls, display) {
@@ -88,7 +92,7 @@
   }
 
   function detail(figure) {
-    if (started.has(figure)) return;
+    if (waitingForReferences() || started.has(figure) || figure.querySelector('img')) return;
     const name = figure.dataset.plantGallery;
     const gallery = galleryFor(photos, name, figure.dataset.plantSize);
     if (!gallery) return;
@@ -167,11 +171,11 @@
   }, { rootMargin: '300px' });
 
   function refresh() {
-    if (!photos.size) return;
+    if (!photos.size || waitingForReferences()) return;
     doc.querySelectorAll('figure[data-plant-gallery]').forEach(detail);
     observer?.disconnect();
     for (const card of doc.querySelectorAll('.plant-card[data-plant], #strata .card, ul.links a[href^="/plants/"]')) {
-      if (started.has(card)) continue;
+      if (started.has(card) || card.querySelector('.card-photo img, .plant-photo img, .th img')) continue;
       const name = card.dataset.plant || card.querySelector('.bot, .s')?.textContent;
       if (!photos.has(name)) continue;
       if (observer) {

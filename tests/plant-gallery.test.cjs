@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const vm = require('node:vm');
 const { galleries, galleryFor, publishedPhotos } = require('../plant-gallery.js');
 const { taxa } = require('../data/email-species.json');
 const { photos } = require('../data/plant-images.json');
@@ -74,6 +75,29 @@ test('gallery uses only the public RPC and sends no customer or session data', a
   });
   assert.equal(result.size, 1);
   assert.equal((await publishedPhotos(async () => ({ ok: false }))).size, 0);
+});
+
+test('a fast studio response waits for the botanical image and leaves its credit intact', async () => {
+  let ready = false;
+  const requested = [];
+  const target = { dataset:{ plantGallery:name, plant:name }, querySelector:() => ready ? {} : null };
+  const document = {
+    querySelector:() => ({ hasAttribute:() => ready }),
+    querySelectorAll:() => [target],
+    createElement:tag => { requested.push(tag); return {}; }
+  };
+  const window = { document, fetch:async () => ({ ok:true, json:async () => [row(shots)] }) };
+  vm.runInNewContext(read('plant-gallery.js'), { window });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(requested, []);
+  ready = true;
+  window.PlantGallery.refresh();
+  window.PlantGallery.detail(target);
+  assert.deepEqual(requested, []);
+  // Check the same gallery is actually available for an unillustrated card.
+  document.querySelectorAll = selector => selector.startsWith('figure') ? [] : [{ ...target, querySelector:() => null }];
+  window.PlantGallery.refresh();
+  assert.deepEqual(requested, ['img']);
 });
 
 test('all static species retain their botanical reference and exact gallery identity, even without photos', () => {

@@ -358,7 +358,7 @@
     .reveal,.card{opacity:1;transform:none}
   }
 </style>
-<script src="plant-gallery.js?v=77c6899cd82a" defer></script>
+<script src="plant-gallery.js?v=16a2fd287024" defer></script>
 <script src="plant-order.js?v=9fc1a6527b3a" defer></script>
 </head>
 <body>
@@ -687,7 +687,7 @@ function useMyLocation(){
 let PHOTOS={};
 if(typeof fetch==='function') fetch('data/plant-images.json').then(r=>r.ok?r.json():{photos:{}}).then(d=>{
   PHOTOS=d.photos||{};
-  // A slow reference file must never replace an already loaded studio photo.
+  // Populate botanical photographs before considering a studio fallback.
   document.querySelectorAll('#strata .card .glyph').forEach(glyph=>{
     const card=glyph.closest('.card'), photo=PHOTOS[card.querySelector('.bot').textContent];
     if(!photo) return;
@@ -695,7 +695,10 @@ if(typeof fetch==='function') fetch('data/plant-images.json').then(r=>r.ok?r.jso
     img.loading='lazy';img.alt=card.querySelector('.com').textContent;img.src=photo.url.replace('/medium.','/small.');
     glyph.className='card-photo';glyph.replaceChildren(img);
   });
-}).catch(()=>{});
+}).catch(()=>{}).finally(()=>{
+  document.getElementById('strata').setAttribute('data-references-ready','');
+  window.PlantGallery?.refresh();
+});
 
 /* ---------------- STATE ---------------- */
 let currentEVC=null;

@@ -400,7 +400,7 @@ write('communities/index.html', page({
     title: 'Photo credits | Plants of Place',
     description: 'Plant photography by Gardener & Son and credits for botanical reference photographs from iNaturalist contributors.',
     canonical: '/credits/',
-    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Gardener &amp; Son photographs plants at the Auburn studio and in the field. Where a studio photograph is unavailable, we use botanical reference photographs from iNaturalist. The credits and licences below apply to those reference photographs.</p>`,
+    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Our botanical reference photographs come from iNaturalist contributors, credited below with their licences. Where there is no reference photograph, we may show a plant photographed at our Auburn studio.</p>`,
     body: `<ul class="credits">${withImg.map(p => `<li><a href="${plantURL(p)}">${esc(p.common)}</a> <span class="s">${esc(p.sci)}</span><br><span class="credit">${credit(p.img)}</span></li>`).join('')}</ul>`,
     schema: [crumbSchema([['Plants of Place', '/'], ['Photo credits', null]])]
   }));

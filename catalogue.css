@@ -9,4 +9,11 @@
 @media(max-width:640px){.content-width,.intro-inner,.selected-inner{width:calc(100% - 40px)}.site-header{padding:20px;gap:16px;min-height:96px}.brand>span{font-size:1.3rem}.brand small{font-size:.6875rem}.nav-link{font-size:.8125rem;max-width:9ch;text-align:right}.intro-inner{padding:44px 0 48px}.intro-copy{font-size:1rem;max-width:35ch}h1{font-size:3rem;max-width:11ch}.rings{right:-270px;top:20px}.selected-inner{grid-template-columns:1fr;gap:28px;padding:36px 0}.plant-heading h2{font-size:2.125rem}.common-name{font-size:1.375rem;margin-bottom:18px}.availability{padding:20px}.catalogue{padding-block:40px 50px}.catalogue-heading{display:block;margin-bottom:26px}.count{margin-top:14px}.plant-list{grid-template-columns:1fr}.plant-card{min-height:155px;padding:23px 20px}.plant-card .plant-common{margin-bottom:14px}.search-row input{padding:14px 12px}.footer-inner{display:block}.footer-inner>p{margin-top:25px}.site-footer{padding:32px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plant-card{transition:none}}
 
+.catalogue-tools{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;margin-bottom:32px}
+.catalogue-tools .search-form{flex:1 1 360px;margin-bottom:0}
+#plant-order-control{font:.8125rem/1.5 'IBM Plex Mono',monospace}
+#plant-order{display:block;margin-top:10px;width:100%;padding:15px 40px 15px 14px;min-height:56px;border:1px solid var(--soil);border-radius:0;background:var(--card);color:var(--soil);font:1rem/1.55 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}
+#plant-order:focus-visible{outline:3px solid var(--growth);outline-offset:3px}
+@media(max-width:640px){#plant-order-control{width:100%}}
+
 .plant-photo{display:block;margin:-27px -24px 18px;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}.plant-photo img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.plant-photo{margin:-23px -20px 16px}}

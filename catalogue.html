@@ -19,13 +19,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- Refresh these asset hashes with node scripts/version-catalogue-assets.cjs after edits. -->
-  <link rel="stylesheet" href="catalogue.css?v=aad4ce78bb47">
+  <link rel="stylesheet" href="catalogue.css?v=e21ec09de9f8">
   <link rel="stylesheet" href="purchase.css?v=c9dcb28834d7">
   <link rel="stylesheet" href="plant-gallery.css?v=4cabe223e234">
   <script src="commerce-config.js?v=be5bde4d30a6" defer></script>
   <script src="purchase.js?v=6fefc5290cb3" defer></script>
   <script src="plant-gallery.js?v=77c6899cd82a" defer></script>
-  <script src="catalogue.js?v=61110d6cde53" defer></script>
+  <script src="plant-order.js?v=9fc1a6527b3a" defer></script>
+  <script src="catalogue.js?v=d966095396bc" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to plant catalogue</a>
@@ -109,10 +110,18 @@
         <div><p class="eyebrow">The plant catalogue</p><h2 id="catalogue-title">Find your plants.</h2></div>
         <p id="catalogue-count" class="count" aria-live="polite">Loading plants…</p>
       </div>
-      <form id="search-form" role="search" class="search-form">
-        <label for="plant-search">Search by botanical name, common name or plant community</label>
-        <div class="search-row"><input id="plant-search" name="search" type="search" placeholder="Try Kangaroo Grass or Themeda" autocomplete="off" disabled><button type="button" id="clear-search" hidden>Clear</button></div>
-      </form>
+      <div class="catalogue-tools">
+        <form id="search-form" role="search" class="search-form">
+          <label for="plant-search">Search by botanical name, common name or plant community</label>
+          <div class="search-row"><input id="plant-search" name="search" type="search" placeholder="Try Kangaroo Grass or Themeda" autocomplete="off" disabled><button type="button" id="clear-search" hidden>Clear</button></div>
+        </form>
+        <label id="plant-order-control" for="plant-order" hidden>Sort by
+          <select id="plant-order">
+            <option value="recent">Recently updated</option>
+            <option value="name">Botanical name A–Z</option>
+          </select>
+        </label>
+      </div>
       <div id="catalogue-error" class="load-error" role="alert" hidden><h3>The plant catalogue couldn’t load.</h3><p>Please refresh this page to try again.</p></div>
       <p id="no-results" class="no-results" hidden>No plants match this search. Try a shorter botanical or common name.</p>
       <div id="plant-list" class="plant-list"></div>

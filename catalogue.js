@@ -87,6 +87,10 @@
     root.PlantGallery?.detail?.(figure);
   }
 
+  function applyOrder() {
+    if (byId('plant-order').value === 'recent') root.PlantOrder?.apply(byId('plant-list'));
+  }
+
   function renderList() {
     const visible = filterPlants(taxa, byId('plant-search').value);
     const fragment = doc.createDocumentFragment();
@@ -102,6 +106,7 @@
       fragment.append(card);
     });
     byId('plant-list').replaceChildren(fragment);
+    applyOrder();
     byId('plant-list').hidden = visible.length === 0;
     byId('no-results').hidden = visible.length !== 0;
     byId('catalogue-count').textContent = visible.length === taxa.length ? taxa.length + ' plants' : visible.length + ' of ' + taxa.length + ' plants';
@@ -151,6 +156,12 @@
   doc.querySelectorAll('input[name="plant-size"]').forEach(input => input.addEventListener('change', showSelectedSize));
   byId('search-form').addEventListener('submit', event => event.preventDefault());
   byId('plant-search').addEventListener('input', renderList);
+  byId('plant-order').addEventListener('change', renderList);
+  root.PlantOrder?.ready.then(available => {
+    if (!available) return;
+    byId('plant-order-control').hidden = false;
+    applyOrder();
+  });
   byId('clear-search').addEventListener('click', () => {
     byId('plant-search').value = '';
     renderList();

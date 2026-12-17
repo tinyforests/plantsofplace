@@ -359,6 +359,7 @@
   }
 </style>
 <script src="plant-gallery.js?v=77c6899cd82a" defer></script>
+<script src="plant-order.js?v=9fc1a6527b3a" defer></script>
 </head>
 <body>
 
@@ -719,6 +720,13 @@ function showPalette(code){
   setTimeout(()=>{document.getElementById('place').scrollIntoView({behavior:'smooth'});},260);
 }
 
+// Preserve the ecological layers when a visitor opens a palette before
+// the recently updated plant order arrives.
+window.addEventListener('DOMContentLoaded',()=>{
+  window.PlantOrder?.ready.then(available=>{
+    if(available)document.querySelectorAll('#strata .grid').forEach(window.PlantOrder.apply);
+  });
+});
 function buildPalette(evc){
   const strata=document.getElementById('strata');
   strata.querySelectorAll('.band').forEach(b=>b.remove());
@@ -735,6 +743,7 @@ function buildPalette(evc){
       </div>
       <div class="grid">${ps.map(p=>cardHTML(p)).join('')}</div>`;
     strata.appendChild(band);
+    window.PlantOrder?.apply(band.querySelector('.grid'));
   });
   observeCards();
   window.PlantGallery?.refresh();

@@ -172,13 +172,17 @@
     const img = doc.createElement('img');
     img.alt = selected.scientificName; img.src = photo.url;
     const caption = doc.createElement('figcaption');
-    const source = element('a', '', photo.attribution || 'iNaturalist contributor');
-    source.href = 'https://www.inaturalist.org/photos/' + photo.photo_id;
+    const atlas = photo.ala_id;
+    const provider = atlas ? 'Atlas of Living Australia' : 'iNaturalist';
+    const source = element('a', '', photo.attribution || provider);
+    source.href = atlas ? 'https://images.ala.org.au/image/' + atlas : 'https://www.inaturalist.org/photos/' + photo.photo_id;
     const licence = element('a', '', photo.license.toUpperCase().replaceAll('-', ' '));
-    licence.href = photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/'
+    licence.href = photo.license === 'cc-by-3.0-au' ? 'https://creativecommons.org/licenses/by/3.0/au/'
+      : photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/'
       : 'https://creativecommons.org/licenses/' + photo.license.slice(3) + '/4.0/';
     licence.rel = 'license';
-    caption.append('Botanical reference · ', source, ' · ', licence, ' · via iNaturalist');
+    caption.append('Botanical reference · ', source, ' · ', licence, ' · via ' + provider);
+    if (photo.note) caption.append(' · ' + photo.note);
     figure.append(img, caption);
     figure.hidden = false;
   }

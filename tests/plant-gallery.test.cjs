@@ -100,7 +100,27 @@ test('a fast studio response waits for the botanical image and leaves its credit
   assert.deepEqual(requested, ['img']);
 });
 
-test('all static species retain their botanical reference and exact gallery identity, even without photos', () => {
+test('every original catalogue entry has a licensed botanical reference for both sites', () => {
+  assert.deepEqual(new Set(Object.keys(photos)), new Set(taxa.map(t => t.scientificName)));
+  for (const [name, photo] of Object.entries(photos)) {
+    assert.ok(photo.attribution.trim(), name);
+    if (photo.ala_id) {
+      assert.match(photo.ala_id, /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
+      const file = 'media/botanical/' + photo.ala_id + '.jpg';
+      assert.equal(photo.url, 'https://plantsofplace.com/' + file);
+      assert.ok(fs.statSync(path.join(__dirname, '..', file)).size > 0);
+      assert.ok(['cc-by', 'cc-by-3.0-au'].includes(photo.license), name);
+    } else {
+      assert.ok(['cc0', 'cc-by', 'cc-by-sa'].includes(photo.license), name);
+      const url = new URL(photo.url);
+      assert.equal(url.origin, 'https://inaturalist-open-data.s3.amazonaws.com');
+      assert.equal(url.pathname.split('/')[2], String(photo.photo_id));
+      assert.match(url.pathname, /^\/photos\/\d+\/medium\.jpe?g$/i);
+    }
+  }
+});
+
+test('all static species retain their botanical reference and exact gallery identity', () => {
   const asset = file => file + '?v=' + crypto.createHash('sha256').update(read(file)).digest('hex').slice(0, 12);
   const script = asset('plant-gallery.js');
   const style = asset('plant-gallery.css');
@@ -111,15 +131,13 @@ test('all static species retain their botanical reference and exact gallery iden
     const [, name, hidden, content] = html.match(/<figure class="photo" data-plant-gallery="([^"]+)"( hidden)?>(.*?)<\/figure>/);
     names.add(name);
     assert.ok(html.includes(script) && html.includes(style));
-    if (!photos[name]) {
-      assert.equal(hidden, ' hidden');
-      assert.equal(content, '');
-    } else {
-      assert.equal(hidden, undefined);
-      assert.ok(content.includes(photos[name].url));
-      assert.ok(content.includes('inaturalist.org/photos/' + photos[name].photo_id));
-      assert.ok(content.includes('rel="license nofollow"'));
-    }
+    assert.equal(hidden, undefined);
+    const ref = photos[name];
+    assert.ok(content.includes(ref.url));
+    const source = ref.ala_id ? 'images.ala.org.au/image/' + ref.ala_id : 'inaturalist.org/photos/' + ref.photo_id;
+    assert.ok(content.includes(source), name);
+    if (ref.note) assert.ok(content.includes(ref.note), name);
+    assert.ok(content.includes('rel="license nofollow"'));
   }
   assert.deepEqual(names, new Set(taxa.map(t => t.scientificName)));
   for (const file of ['index.html', 'catalogue.html', 'plants/index.html', 'communities/valley-grassy-forest-evc-47/index.html']) {

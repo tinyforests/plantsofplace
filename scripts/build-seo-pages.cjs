@@ -28,6 +28,7 @@ const images = fs.existsSync(IMG_FILE) ? JSON.parse(fs.readFileSync(IMG_FILE, 'u
 const LICENCES = {
   'cc0': ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
   'cc-by': ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
+  'cc-by-3.0-au': ['CC BY 3.0 AU', 'https://creativecommons.org/licenses/by/3.0/au/'],
   'cc-by-sa': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/']
 };
 
@@ -242,7 +243,9 @@ const crumbSchema = items => ({ '@context': 'https://schema.org', '@type': 'Brea
 const credit = img => {
   const [lic, licUrl] = LICENCES[img.license];
   const who = String(img.attribution || '').replace(/^\(c\)\s*/i, '').replace(/,\s*some rights reserved.*$/i, '').replace(/,\s*no rights reserved.*$/i, '').trim() || 'iNaturalist contributor';
-  return `Photo: <a href="https://www.inaturalist.org/photos/${img.photo_id}" rel="nofollow">${esc(who)}</a> · <a href="${licUrl}" rel="license nofollow">${lic}</a> · via iNaturalist`;
+  const provider = img.ala_id ? 'Atlas of Living Australia' : 'iNaturalist';
+  const source = img.ala_id ? 'https://images.ala.org.au/image/' + img.ala_id : 'https://www.inaturalist.org/photos/' + img.photo_id;
+  return `Photo: <a href="${esc(source)}" rel="nofollow">${esc(who)}</a> · <a href="${licUrl}" rel="license nofollow">${lic}</a> · via ${provider}${img.note ? ' · ' + esc(img.note) : ''}`;
 };
 const thumb = (img, size = 'small') => img ? img.url.replace(/\/medium\./, '/' + size + '.') : '';
 const plantLi = p => p.img
@@ -294,7 +297,7 @@ ${p.common !== p.sci ? `<p class="sci">${esc(p.sci)}</p>` : ''}
 ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.slice(1)))}.</p>` : ''}
 <p class="lede">${p.guide ? esc(p.guide.summary) : `${esc(nameFull)} is a ${esc(noun)} indigenous to Victoria. It belongs to ${n === 1 ? 'the ' + esc(evcNames[0]) + ' plant community' : n + ' of the plant communities (EVCs) in our palettes'} — the ecological vegetation that grew here before the streets did. Plant it with the community it belongs to, layer by layer.`}</p>`;
   const reference = p.img
-    ? `<img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"><figcaption>${credit(p.img)}</figcaption>`
+    ? `<img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"${p.img.ala_id ? ' style="aspect-ratio:auto;height:auto"' : ''}><figcaption>${credit(p.img)}</figcaption>`
     : '';
   const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) +
     `<div${p.img ? ' class="hero-grid"' : ''}><div>${heroText}</div><figure class="photo" data-plant-gallery="${esc(p.sci)}"${p.img ? '' : ' hidden'}>${reference}</figure></div>`;
@@ -398,9 +401,9 @@ write('communities/index.html', page({
   const withImg = plants.filter(p => p.img);
   write('credits/index.html', page({
     title: 'Photo credits | Plants of Place',
-    description: 'Plant photography by Gardener & Son and credits for botanical reference photographs from iNaturalist contributors.',
+    description: 'Credits for botanical photographs from iNaturalist and the Atlas of Living Australia.',
     canonical: '/credits/',
-    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Our botanical reference photographs come from iNaturalist contributors, credited below with their licences. Where there is no reference photograph, we may show a plant photographed at our Auburn studio.</p>`,
+    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Our botanical photographs come from contributors to iNaturalist and the Atlas of Living Australia. Each credit links to the original record and its licence. We also photograph plants at our Auburn studio.</p>`,
     body: `<ul class="credits">${withImg.map(p => `<li><a href="${plantURL(p)}">${esc(p.common)}</a> <span class="s">${esc(p.sci)}</span><br><span class="credit">${credit(p.img)}</span></li>`).join('')}</ul>`,
     schema: [crumbSchema([['Plants of Place', '/'], ['Photo credits', null]])]
   }));

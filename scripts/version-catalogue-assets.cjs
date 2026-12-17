@@ -10,6 +10,10 @@ for (const asset of ['catalogue.css', 'purchase.css', 'plant-gallery.css', 'comm
   const pattern = new RegExp('(["\\\'])' + asset.replace('.', '\\.') + '(?:\\?v=[a-f0-9]+)?(["\\\'])', 'g');
   if (!pattern.test(html)) throw new Error('Missing catalogue asset: ' + asset);
   html = html.replace(pattern, '$1' + asset + '?v=' + hash + '$2');
+  if (asset === 'catalogue.js') {
+    const index = path.join(root, 'plants/index.html');
+    fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace(/src="\/catalogue\.js(?:\?v=[a-f0-9]+)?"/g, 'src="/catalogue.js?v=' + hash + '"'));
+  }
   if (asset === 'plant-gallery.js' || asset === 'plant-order.js') {
     const home = path.join(root, 'index.html');
     fs.writeFileSync(home, fs.readFileSync(home, 'utf8').replace(pattern, '$1' + asset + '?v=' + hash + '$2'));

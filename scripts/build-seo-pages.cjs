@@ -345,7 +345,7 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
   const hero = crumbs([['Plants of Place', '/'], ['Plants', null]]) +
     `<span class="eyebrow">Plants A–Z</span><h1>Indigenous plants of Victoria</h1>
 <p class="lede">All ${plants.length} indigenous plants in our palettes, from canopy trees to lilies and tussock grasses. Each one belongs to a plant community. Preorder as tubestock or 14 cm pots, posted or collected from Hawthorn, Melbourne.</p>`;
-  const body = `<nav class="letters" aria-label="Jump to letter">${[...groups.keys()].map(L => `<a href="#${L}">${L}</a>`).join('')}</nav>` +
+  const body = `<script src="${galleryAsset('catalogue.js')}" defer></script><section id="studio-index" aria-labelledby="studio-heading" hidden><h2 id="studio-heading">Auburn studio enquiries</h2><p class="prose">These additional plants are listed separately from our Victorian plant communities. Choose a plant to check sizes and enquire at the studio.</p><ul class="links"></ul></section><nav class="letters" aria-label="Jump to letter">${[...groups.keys()].map(L => `<a href="#${L}">${L}</a>`).join('')}</nav>` +
     [...groups.entries()].map(([L, ps]) => `<section aria-labelledby="${L}"><h3 id="${L}">${L}</h3><ul class="links">${ps.map(plantLi).join('')}</ul></section>`).join('');
   write('plants/index.html', page({
     title: 'Indigenous plants of Victoria A–Z | Plants of Place',

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="plants-of-place-release" content="plant-cart-20261209">
   <title>Preorder indigenous plants — plant catalogue | Plants of Place</title>
-  <meta name="description" content="Preorder indigenous Victorian plants online — 340 trees, shrubs, grasses and lilies as tubestock ($4.40) or 14 cm pots ($22). Posted Australia-wide or collected in Hawthorn, Melbourne.">
+  <meta name="description" content="Browse indigenous Victorian plants for preorder and enquire about additional plants from Gardener &amp; Son’s Auburn studio.">
   <link rel="canonical" href="https://plantsofplace.com/catalogue.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Plants of Place">
   <meta property="og:title" content="Preorder indigenous plants — Plants of Place">
-  <meta property="og:description" content="Preorder indigenous Victorian plants online — 340 trees, shrubs, grasses and lilies as tubestock ($4.40) or 14 cm pots ($22). Posted Australia-wide or collected in Hawthorn, Melbourne.">
+  <meta property="og:description" content="Browse indigenous Victorian plants for preorder and enquire about additional plants from Gardener &amp; Son’s Auburn studio.">
   <meta property="og:url" content="https://plantsofplace.com/catalogue.html">
   <meta property="og:image" content="https://plantsofplace.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,14 +19,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- Refresh these asset hashes with node scripts/version-catalogue-assets.cjs after edits. -->
-  <link rel="stylesheet" href="catalogue.css?v=e21ec09de9f8">
+  <link rel="stylesheet" href="catalogue.css?v=ff60372bd0fc">
   <link rel="stylesheet" href="purchase.css?v=c9dcb28834d7">
   <link rel="stylesheet" href="plant-gallery.css?v=4cabe223e234">
   <script src="commerce-config.js?v=be5bde4d30a6" defer></script>
   <script src="purchase.js?v=6fefc5290cb3" defer></script>
   <script src="plant-gallery.js?v=77c6899cd82a" defer></script>
   <script src="plant-order.js?v=9fc1a6527b3a" defer></script>
-  <script src="catalogue.js?v=d966095396bc" defer></script>
+  <script src="catalogue.js?v=0c948d2a7fc8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to plant catalogue</a>
@@ -54,13 +54,19 @@
           <div id="selected-photo"></div>
         </div>
         <div class="plant-detail">
+          <div id="plant-studio" class="availability" hidden>
+            <h3>Auburn studio</h3>
+            <p class="purchase-note">Email the studio to check availability and arrange collection. Prices are in AUD.</p>
+            <fieldset id="studio-sizes" class="size-options"></fieldset>
+            <a id="studio-enquiry" class="purchase-button">Enquire about this plant</a>
+          </div>
           <div id="plant-purchase" class="availability">
             <h3>Preorder for your garden.</h3>
             <p class="purchase-note">Choose a size and add it to your cart. You can keep browsing and order your plants together.</p>
             <form id="purchase-form">
               <fieldset class="size-options"><legend>Choose your size</legend>
-                <label class="size-option"><input type="radio" name="plant-size" value="tubestock" checked><span><strong>Tubestock</strong><small>Collection or postage</small></span><b>$4.40</b></label>
-                <label class="size-option"><input type="radio" name="plant-size" value="14cm"><span><strong>14 cm pot</strong><small>Auburn collection only</small></span><b>$22</b></label>
+                <label class="size-option"><input type="radio" name="plant-size" value="tubestock" checked><span><strong>Tubestock</strong><small>Collection or postage</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>$4.40</b></label>
+                <label class="size-option"><input type="radio" name="plant-size" value="14cm"><span><strong>14 cm pot</strong><small>Auburn collection only</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>$22</b></label>
               </fieldset>
               <div class="add-fields"><label for="plant-quantity">Quantity<input id="plant-quantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required></label><button id="add-to-cart" class="purchase-button" type="submit" disabled>Add to cart</button></div>
               <p id="purchase-status" class="purchase-status" role="status">Online preorders are being prepared.</p>

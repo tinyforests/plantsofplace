@@ -11,6 +11,15 @@
 
 .catalogue-tools{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;margin-bottom:32px}
 .catalogue-tools .search-form{flex:1 1 360px;margin-bottom:0}
+#studio-enquiry{text-align:center;text-decoration:none}
+#studio-sizes{min-width:0}
+#studio-sizes b{overflow-wrap:anywhere}
+.plant-card .auburn-stock,.size-option small.auburn-stock{font:500 .875rem/1.4 'IBM Plex Sans',system-ui,sans-serif;color:#38532a}
+.plant-card .auburn-stock{margin-top:6px}
+.plant-card .studio-prices{color:var(--soil);font-size:.875rem}
+.studio-prices p+p{margin-top:10px}
+.studio-prices p span{display:block;font:.875rem/1.4 'IBM Plex Sans',system-ui,sans-serif;color:var(--muted)}
+.studio-prices p .auburn-stock{margin-top:0}
 #plant-order-control{font:.8125rem/1.5 'IBM Plex Mono',monospace}
 #plant-order{display:block;margin-top:10px;width:100%;padding:15px 40px 15px 14px;min-height:56px;border:1px solid var(--soil);border-radius:0;background:var(--card);color:var(--soil);font:1rem/1.55 'IBM Plex Sans',system-ui,sans-serif;cursor:pointer}
 #plant-order:focus-visible{outline:3px solid var(--growth);outline-offset:3px}

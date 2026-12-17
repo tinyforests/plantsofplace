@@ -31,11 +31,78 @@
       return fields.some(field => words.every(word => field.includes(word)));
     });
   }
-  const api = { nameKey, catalogueURL, plantParameter, findPlant, filterPlants };
+  // The studio can describe plants outside the ecological palettes. This
+  // optional, public feed is never used to construct checkout offers.
+  async function publicRows(fetch, rpc) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch('https://etusezzqkjvbyackadag.supabase.co/rest/v1/rpc/' + rpc, {
+        method: 'POST', body: '{}', cache: 'no-store', signal: controller.signal,
+        headers: { apikey: 'sb_publishable_l39cEER1HlCOOZ_rBXS9HQ_EElvijk5', 'Content-Type': 'application/json' },
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
+      });
+      const result = response.ok ? await response.json() : [];
+      return Array.isArray(result) ? result : [];
+    } catch {
+      return [];
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  const studioListings = fetch => publicRows(fetch, 'plant_studio_listings');
+  const validSize = value => value === '14cm' || value === 'tubestock';
+  async function auburnStock(fetch) {
+    const rows = await publicRows(fetch, 'plant_in_stock');
+    const result = new Map();
+    for (const row of rows) {
+      const name = row?.scientific_name;
+      if (typeof name !== 'string' || !name || !validSize(row.plant_size)) continue;
+      if (!result.has(name)) result.set(name, new Set());
+      result.get(name).add(row.plant_size);
+    }
+    return result;
+  }
+  function mergeListings(original, rows) {
+    const known = new Set(original.map(item => nameKey(item.scientificName)));
+    const additions = new Map();
+    for (const row of rows) {
+      const name = row?.scientific_name;
+      if (typeof name !== 'string' || !name.trim() || name.length > 250 ||
+          /[\p{Cc}\p{Cs}\u2028\u2029]/u.test(name) || !Array.isArray(row.sizes)) continue;
+      const key = nameKey(name);
+      if (known.has(key)) continue;
+      for (const size of row.sizes) {
+        if (!validSize(size?.plant_size) ||
+            !Number.isSafeInteger(size.price_cents) || size.price_cents < 1) continue;
+        if (!additions.has(key)) additions.set(key, {
+          scientificName: name, commonNames: [], layers: [], evcs: [], studioSizes: []
+        });
+        const sizes = additions.get(key).studioSizes;
+        if (!sizes.some(item => item.size === size.plant_size)) {
+          sizes.push({ size: size.plant_size, cents: size.price_cents,
+            inStock: typeof size.in_stock === 'boolean' ? size.in_stock : null });
+        }
+      }
+    }
+    if (!additions.size) return original;
+    return [...original, ...additions.values()].sort((a, b) => a.scientificName.localeCompare(b.scientificName, 'en-AU'));
+  }
+  const sizeName = size => size === '14cm' ? '14 cm pot' : 'Tubestock';
+  const sizePrice = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+  const studioPrices = plant => plant.studioSizes.map(item => sizeName(item.size) + ' ' + sizePrice(item.cents)).join(' · ');
+  const stockText = value => value === true ? 'In stock at Auburn'
+    : value === false ? 'Out of stock at Auburn' : 'Enquire about availability';
+  function enquiryURL(name, size) {
+    return 'mailto:hello@gardenerandson.com?subject=' + encodeURIComponent('Plant enquiry — ' + name + ' — ' + sizeName(size));
+  }
+  const api = { nameKey, catalogueURL, plantParameter, findPlant, filterPlants, studioListings, mergeListings, studioPrices, enquiryURL, auburnStock, stockText };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
 
   const doc = root.document;
+  const listings = studioListings(root.fetch.bind(root));
+  let loadingStudio = true;
   let taxa = [];
   let photos = {};
   let selected = null;
@@ -47,7 +114,48 @@
     return node;
   }
 
+  // The A–Z reference index keeps its ecological groupings. Additional studio
+  // plants link to their live catalogue entry, with no implied plant community.
+  if (byId('studio-index')) {
+    const existing = Array.from(doc.querySelectorAll('ul.links a[href^="/plants/"] .s'),
+      item => ({ scientificName: item.textContent }));
+    listings.then(rows => {
+      const list = byId('studio-index').querySelector('ul');
+      for (const plant of mergeListings(existing, rows)) {
+        if (!plant.studioSizes) continue;
+        const item = element('li');
+        const link = element('a');
+        link.href = catalogueURL(plant.scientificName);
+        link.append(element('span', 'n', plant.scientificName), element('span', 's', studioPrices(plant)));
+        item.append(link);
+        list.append(item);
+      }
+      byId('studio-index').hidden = !list.childElementCount;
+    });
+    return;
+  }
+
+  let stock = new Map();
+  function showCardStock(card) {
+    if (card.dataset.studio || card.querySelector('.auburn-stock')) return;
+    const sizes = stock.get(card.dataset.plant);
+    if (sizes) card.append(element('p', 'auburn-stock', 'In stock at Auburn · ' + Array.from(sizes, sizeName).join(', ')));
+  }
+  function showPreorderStock() {
+    const sizes = stock.get(selected?.scientificName);
+    byId('plant-purchase').querySelectorAll('input[name="plant-size"]').forEach(input => {
+      const label = input.closest('label').querySelector('.auburn-stock');
+      label.hidden = !sizes?.has(input.value);
+    });
+  }
+  auburnStock(root.fetch.bind(root)).then(result => {
+    stock = result;
+    showPreorderStock();
+    byId('plant-list').querySelectorAll('.plant-card').forEach(showCardStock);
+  });
+
   function cardReference(card) {
+    if (!Object.hasOwn(photos, card.dataset.plant)) return;
     const photo = photos[card.dataset.plant];
     if (!photo || card.querySelector('.plant-photo')) return;
     const frame = element('span', 'plant-photo');
@@ -57,6 +165,7 @@
   }
 
   function selectedReference() {
+    if (!selected || !Object.hasOwn(photos, selected.scientificName)) return;
     const figure = byId('selected-photo').querySelector('figure');
     const photo = selected && photos[selected.scientificName];
     if (!photo || !figure || !figure.hidden) return;
@@ -74,13 +183,38 @@
     figure.hidden = false;
   }
 
+  function showStudioSizes(plant) {
+    const fieldset = byId('studio-sizes');
+    fieldset.replaceChildren(element('legend', '', 'Choose your size'));
+    const first = plant.studioSizes.find(item => item.inStock) || plant.studioSizes[0];
+    plant.studioSizes.forEach(({ size, cents, inStock }) => {
+      const label = element('label', 'size-option');
+      const input = element('input');
+      input.type = 'radio';
+      input.name = 'studio-size';
+      input.value = size;
+      input.checked = size === first.size;
+      input.addEventListener('change', showSelectedSize);
+      const copy = element('span');
+      copy.append(element('strong', '', sizeName(size)), element('small', inStock ? 'auburn-stock' : '', stockText(inStock)));
+      label.append(input, copy, element('b', '', sizePrice(cents)));
+      fieldset.append(label);
+    });
+  }
+
   function showSelectedSize() {
     if (!selected) return;
     // Detach the old figure immediately. Any in-flight image from the previous
     // size or species can no longer replace this reference when it finishes.
     const figure = element('figure', 'selection-photo');
     figure.dataset.plantGallery = selected.scientificName;
-    figure.dataset.plantSize = doc.querySelector('input[name="plant-size"]:checked')?.value || 'tubestock';
+    if (selected.studioSizes) {
+      const size = byId('studio-sizes').querySelector('input:checked').value;
+      figure.dataset.plantSize = size;
+      byId('studio-enquiry').href = enquiryURL(selected.scientificName, size);
+    } else {
+      figure.dataset.plantSize = doc.querySelector('input[name="plant-size"]:checked')?.value || 'tubestock';
+    }
     figure.hidden = true;
     byId('selected-photo').replaceChildren(figure);
     selectedReference();
@@ -102,7 +236,19 @@
       cardReference(card);
       card.append(element('h3', '', taxon.scientificName));
       if (taxon.commonNames.length) card.append(element('p', 'plant-common', taxon.commonNames.join(' · ')));
-      card.append(element('p', 'plant-meta', taxon.layers.join(' · ') + '\n' + taxon.evcs.length + (taxon.evcs.length === 1 ? ' plant community' : ' plant communities')));
+      if (taxon.studioSizes) {
+        card.dataset.studio = 'true';
+        const prices = element('div', 'plant-meta studio-prices');
+        for (const { size, cents, inStock } of taxon.studioSizes) {
+          const line = element('p', '', sizeName(size) + ' · ' + sizePrice(cents));
+          line.append(element('span', inStock ? 'auburn-stock' : '', stockText(inStock)));
+          prices.append(line);
+        }
+        card.append(prices);
+      } else {
+        card.append(element('p', 'plant-meta', taxon.layers.join(' · ') + '\n' + taxon.evcs.length + (taxon.evcs.length === 1 ? ' plant community' : ' plant communities')));
+        showCardStock(card);
+      }
       fragment.append(card);
     });
     byId('plant-list').replaceChildren(fragment);
@@ -119,8 +265,15 @@
     selected = route.invalid ? null : findPlant(taxa, route.name);
     byId('selected-photo').replaceChildren();
     byId('selected-plant').hidden = !selected;
-    byId('plant-not-found').hidden = !!selected || (!route.name && !route.invalid);
+    byId('plant-not-found').hidden = !!selected || (!route.invalid && (!route.name || loadingStudio));
     if (selected) {
+      const studio = !!selected.studioSizes;
+      byId('plant-purchase').hidden = studio;
+      byId('plant-studio').hidden = !studio;
+      if (studio) showStudioSizes(selected);
+      else showPreorderStock();
+      byId('selected-evcs').closest('details').hidden = !selected.evcs.length;
+      byId('selected-layer').hidden = !selected.layers.length;
       byId('selected-name').textContent = selected.scientificName;
       byId('selected-common').textContent = selected.commonNames.join(' · ');
       byId('selected-common').hidden = selected.commonNames.length === 0;
@@ -146,8 +299,9 @@
       else card.removeAttribute('aria-current');
     });
     // Selecting a plant leaves the independent saved cart intact.
+    const preorder = selected?.studioSizes ? null : selected;
     root.dispatchEvent(new CustomEvent('plantsofplace:selection', {
-      detail: { plant: selected, catalogueURL: selected ? catalogueURL(selected.scientificName) : null }
+      detail: { plant: preorder, catalogueURL: preorder ? catalogueURL(preorder.scientificName) : null }
     }));
     // The purchase controller sets the checked radio synchronously on selection.
     showSelectedSize();
@@ -194,6 +348,17 @@
     if (query) byId('plant-search').value = query.slice(0, 80);
     renderList();
     selectFromURL(false);
+    // Keep saved carts, prices and availability checks restricted to the
+    // original catalogue. A late response must not reset the shopper's choice.
+    listings.then(rows => {
+      loadingStudio = false;
+      const merged = mergeListings(taxa, rows);
+      if (merged !== taxa) {
+        taxa = merged;
+        renderList();
+      }
+      if (!selected && new URLSearchParams(root.location.search).has('plant')) selectFromURL(false);
+    });
   }).catch(() => {
     byId('catalogue-error').hidden = false;
     byId('catalogue-count').textContent = 'Catalogue unavailable';

@@ -12,6 +12,8 @@ test('catalogue requests fresh reviewed assets while retaining ordered deferred 
   assert.deepEqual(scripts.map(src => src.split('?')[0]), ['commerce-config.js', 'purchase.js', 'plant-gallery.js', 'plant-order.js', 'catalogue.js']);
   const order = scripts.find(src => src.startsWith('plant-order.js?'));
   assert.ok(order && fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes(order));
+  const catalogue = scripts.find(src => src.startsWith('catalogue.js?'));
+  assert.ok(catalogue && fs.readFileSync(path.join(root, 'plants/index.html'), 'utf8').includes('/' + catalogue));
   const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
   assert.deepEqual(styles.map(src => src.split('?')[0]), ['catalogue.css', 'purchase.css', 'plant-gallery.css']);
   for (const src of [...styles, ...scripts]) {

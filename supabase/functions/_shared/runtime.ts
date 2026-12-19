@@ -39,6 +39,15 @@ export function createRuntime({ testOnly = false } = {}) {
     return text ? JSON.parse(text) : null;
   }
   const db = {
+    findReturnOrder: async (sessionId: string, liveMode: boolean) => {
+      const query = '?stripe_session_id=eq.' + encodeURIComponent(sessionId) + '&stripe_livemode=eq.' + String(liveMode) + '&limit=1';
+      // Select only the non-personal fields used by the confirmation page.
+      const common = 'request_id,stripe_session_id,stripe_livemode,status,fulfilment,total_cents';
+      const cart = await api('plant_cart_orders' + query + '&select=' + common + ',line_items');
+      if (cart[0]) return cart[0];
+      const legacy = await api('plant_online_orders' + query + '&select=' + common + ',scientific_name,plant_size,quantity');
+      return legacy[0] || null;
+    },
     beginCartOrder: (purchase: any, rateKey: string, live: boolean, taxRateId: string) => api('rpc/plant_begin_cart_order', {
       p_request_id: purchase.requestId, p_lines: purchase.items.map((item: any) => ({ item_id: item.offer.itemId,
         scientific_name: item.offer.scientificName, plant_size: item.offer.size, quantity: item.quantity })),

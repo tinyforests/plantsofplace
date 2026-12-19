@@ -18,6 +18,7 @@ function fixture() {
   const applyEvent = async e => { if(events.has(e.eventId))return; events.add(e.eventId);calls.applied++;const o=await getOrder(e.orderId);if(o.status!=='paid')o.status=e.outcome; };
   const attachSession = async (id,sessionId) => { (await getOrder(id)).stripe_session_id=sessionId; };
   const db = {
+    async findReturnOrder(sessionId,liveMode){return [...orders.values()].find(o=>o.stripe_session_id===sessionId&&o.stripe_livemode===liveMode)},
     async beginCartOrder(p, _rateKey, live, taxRateId=config.gstTaxRateId) {
       const lineItems=p.items.map(({offer,quantity})=>({item_id:offer.itemId,scientific_name:offer.scientificName,plant_size:offer.size,quantity,
         unit_price_cents:offer.basePriceCents,unit_gst_cents:offer.taxCents,subtotal_cents:offer.basePriceCents*quantity,tax_cents:offer.taxCents*quantity,total_cents:offer.priceCents*quantity}));
@@ -102,6 +103,8 @@ test('server prices postage once and pickup at zero, then reuses the same sessio
     assert.deepEqual(Object.keys(data),['url']);const order=[...f.orders.values()][0];assert.equal(order.total_cents,total);
     const parameters=cartCheckoutParameters(order,config.siteUrl,config.integrationIdentifier);
     assert.ok(parameters.line_items[0].price_data.product_data.name.includes('(preorder)'));
+    assert.equal(parameters.success_url,config.siteUrl+'/thank-you.html?session_id={CHECKOUT_SESSION_ID}');
+    assert.match(parameters.cancel_url,/checkout=cancelled$/);
     assert.equal(parameters.shipping_address_collection?.allowed_countries[0],mode==='post'?'AU':undefined);
     assert.equal(parameters.line_items.length,mode==='post'?2:1);
     if(mode==='post'){assert.equal(parameters.line_items[1].price_data.unit_amount,1268);assert.equal(parameters.line_items[1].quantity,1);}
@@ -254,4 +257,16 @@ test('positive-price orders never treat no_payment_required as paid; expired and
   assert.equal(sessionOutcome({payment_status:'no_payment_required',status:'complete'},'checkout.session.completed'),'pending');
   assert.equal(sessionOutcome({payment_status:'unpaid',status:'expired'},'checkout.session.expired'),'expired');
   assert.equal(sessionOutcome({payment_status:'unpaid',status:'complete'},'checkout.session.async_payment_failed'),'failed');
+});
+
+test('return page reads only verified recorded orders, exposes no PII, and cannot mark paid',async()=>{
+  const f=fixture();await f.handler(post(purchase(tube,'pickup')));const order=[...f.orders.values()][0];const session=order.stripe_session_id;
+  const status=async id=>{const response=await f.handler(new Request('https://api.invalid/?return=1',{method:'POST',headers:{origin:config.siteUrl,'content-type':'application/json'},body:JSON.stringify({sessionId:id})}));return {status:response.status,body:await response.json()}};
+  assert.deepEqual((await status(session)).body,{status:'pending'});
+  assert.equal((await status('cs_live_abcdefghijklmnopqrstuvwxyz')).status,400);
+  assert.deepEqual((await status('cs_test_abcdefghijklmnopqrstuvwxyz')).body,{status:'unknown'});
+  assert.equal(f.calls.applied,0);
+  order.status='paid';order.customer_email='private@example.invalid';order.customer_name='Private name';order.shipping_details={address:'Private address'};
+  const data=(await status(session)).body;assert.equal(data.status,'paid');assert.equal(data.fulfilment,'pickup');assert.equal(data.totalCents,880);assert.equal(data.items.length,1);assert.equal(data.requestId,order.request_id);
+  assert.doesNotMatch(JSON.stringify(data),/Private|private@example|stripe_session|customer|address/);assert.equal(f.calls.applied,0);
 });

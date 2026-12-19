@@ -183,3 +183,7 @@ do not switch the working production endpoint to test mode.
 
 Useful references: [Stripe Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment)
 and [manual tax rates](https://docs.stripe.com/payments/checkout/use-manual-tax-rates).
+
+## Order confirmation
+
+New Checkout Sessions return to `thank-you.html?session_id={CHECKOUT_SESSION_ID}`. The page uses a read-only POST status lookup by the unguessable Stripe session ID; it does not accept a browser payment claim or perform fulfilment. Only the signed webhook can mark an order paid. The lookup returns no contact, shipping address or internal order ID, and only clears a browser cart when the recorded paid order matches its request ID. Cancellation still returns to the catalogue. Keep this page noindex and no-referrer. Deploy the page before switching the live checkout return URL.

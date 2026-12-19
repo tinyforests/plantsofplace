@@ -52,7 +52,7 @@ export function checkoutParameters(order, siteUrl, integrationIdentifier) {
       product_data: { name: order.scientific_name + ' — ' + (order.plant_size === '14cm' ? '14 cm pot' : 'Tubestock') + ' (preorder)' }
     } }],
     phone_number_collection: { enabled: true },
-    success_url: target + '&checkout=returned', cancel_url: target + '&checkout=cancelled',
+    success_url: siteUrl + '/thank-you.html?session_id={CHECKOUT_SESSION_ID}', cancel_url: target + '&checkout=cancelled',
     custom_text: { submit: { message: order.fulfilment === 'pickup'
       ? 'Preorder for collection at Gardener & Son, Auburn. We will contact you to arrange collection.'
       : 'Tubestock preorder with postage. We will contact you about fulfilment.' } }
@@ -153,6 +153,23 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
       if (origin && !config.origins.includes(origin)) throw new PublicError('origin_not_allowed', 403);
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
       if (!['GET', 'POST'].includes(request.method)) throw new PublicError('method_not_allowed', 405);
+      // A checkout return is read-only; only the signed webhook marks an order paid.
+      if (new URL(request.url).searchParams.get('return') === '1') {
+        if (request.method !== 'POST') throw new PublicError('method_not_allowed', 405);
+        if (!config.webhookReady) throw new PublicError('checkout_unavailable', 503);
+        if (!(request.headers.get('content-type') || '').startsWith('application/json')) throw new PublicError('invalid_content_type', 415);
+        let body;
+        try { body = JSON.parse(await requestBody(request, 512)); } catch (error) { if (error instanceof PublicError) throw error; throw new PublicError('invalid_json'); }
+        const pattern = new RegExp('^cs_' + (config.liveMode ? 'live' : 'test') + '_[A-Za-z0-9]{20,200}$');
+        if (!body || typeof body !== 'object' || Object.keys(body).length !== 1 || typeof body.sessionId !== 'string' || !pattern.test(body.sessionId)) throw new PublicError('invalid_session');
+        phase = 'read_return_status';
+        const order = await db.findReturnOrder(body.sessionId, config.liveMode);
+        if (!order || order.stripe_session_id !== body.sessionId || order.stripe_livemode !== config.liveMode) return json({ status: 'unknown' }, 200, cors);
+        if (order.status !== 'paid') return json({ status: ['failed','expired'].includes(order.status) ? order.status : 'pending' }, 200, cors);
+        const lines = Array.isArray(order.line_items) ? order.line_items : [{scientific_name:order.scientific_name,plant_size:order.plant_size,quantity:order.quantity}];
+        // The unguessable session ID is a capability. Return no contact/address data, Stripe or internal order IDs.
+        return json({status:'paid',requestId:order.request_id,fulfilment:order.fulfilment,totalCents:order.total_cents,items:lines.map(l=>({name:l.scientific_name,size:l.plant_size,quantity:l.quantity}))},200,cors);
+      }
       if (!config.enabled) {
         if (request.method === 'GET') return json({ enabled: false, offers: [], postageCents: null }, 200, cors);
         throw new PublicError('checkout_unavailable', 503);

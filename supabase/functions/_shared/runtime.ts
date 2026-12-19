@@ -1,4 +1,5 @@
 import StripeClient from 'npm:stripe@23.2.0';
+import { resolveRate } from './inclusive-rate.ts';
 import { PublicError } from './commerce.js';
 import { readRuntimeConfiguration } from './configuration.js';
 
@@ -16,6 +17,7 @@ export function createRuntime({ testOnly = false } = {}) {
   });
   const cryptoProvider = StripeClient.createSubtleCryptoProvider();
   const stripe = {
+    resolveInclusiveRate: () => resolveRate(client, config.gstTaxRateId, config.liveMode),
     createSession: (parameters: StripeClient.Checkout.SessionCreateParams, idempotencyKey: string) =>
       client.checkout.sessions.create(parameters, { idempotencyKey }),
     retrieveSession: (id: string) => client.checkout.sessions.retrieve(id),
@@ -42,14 +44,14 @@ export function createRuntime({ testOnly = false } = {}) {
     findReturnOrder: async (sessionId: string, liveMode: boolean) => {
       const query = '?stripe_session_id=eq.' + encodeURIComponent(sessionId) + '&stripe_livemode=eq.' + String(liveMode) + '&limit=1';
       // Select only the non-personal fields used by the confirmation page.
-      const common = 'request_id,stripe_session_id,stripe_livemode,status,fulfilment,total_cents';
+      const common = 'request_id,stripe_session_id,stripe_livemode,status,fulfilment,total_cents,tax_cents';
       const cart = await api('plant_cart_orders' + query + '&select=' + common + ',line_items');
       if (cart[0]) return cart[0];
       const legacy = await api('plant_online_orders' + query + '&select=' + common + ',scientific_name,plant_size,quantity');
       return legacy[0] || null;
     },
-    beginCartOrder: (purchase: any, rateKey: string, live: boolean, taxRateId: string) => api('rpc/plant_begin_cart_order', {
-      p_request_id: purchase.requestId, p_lines: purchase.items.map((item: any) => ({ item_id: item.offer.itemId,
+    beginCartOrder: (purchase: any, rateKey: string, live: boolean, taxRateId: string) => api('rpc/plant_begin_inclusive_cart_order', {
+      p_request_id: purchase.requestId, p_round_per_order: config.roundPerOrder, p_lines: purchase.items.map((item: any) => ({ item_id: item.offer.itemId,
         scientific_name: item.offer.scientificName, plant_size: item.offer.size, quantity: item.quantity })),
       p_fulfilment: purchase.fulfilment, p_rate_key: rateKey, p_livemode: live, p_tax_rate_id: taxRateId
     }),

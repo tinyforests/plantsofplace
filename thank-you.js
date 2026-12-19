@@ -22,6 +22,14 @@
     const list=id('items');list.replaceChildren();
     for(const line of data.items){const li=document.createElement('li');const name=document.createElement('i');name.textContent=line.name;li.append(name,document.createTextNode(' · '+(line.size==='14cm'?'14 cm pot':'Tubestock')+' × '+line.quantity));list.append(li)}
     id('total').textContent=money(data.totalCents);
+    // Use the recorded payment breakdown, including for earlier price schedules.
+    // A cached page or an older confirmation response may lack this detail.
+    const gst=id('gst');
+    if(gst){
+      const validTax=Number.isSafeInteger(data.taxCents)&&data.taxCents>0&&data.taxCents<data.totalCents;
+      gst.textContent=validTax?'Includes '+money(data.taxCents)+' GST':'';
+      gst.hidden=!validTax;
+    }
     id('next').textContent=data.fulfilment==='pickup'?'We’ll be in touch when your plants are ready to collect from our Auburn Village nursery at 140 Auburn Road, Hawthorn.':'We’ll be in touch about dispatch when your plants are ready. Delivery timing will be confirmed separately.';
     id('summary').hidden=false;id('retry').hidden=true;clearMatchingCart(data.requestId);
   }

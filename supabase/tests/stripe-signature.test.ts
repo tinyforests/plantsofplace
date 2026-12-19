@@ -26,16 +26,17 @@ Deno.test('Stripe SDK accepts a signed raw body and rejects tampering, wrong sec
 });
 
 Deno.test('real Stripe SDK serialises multi-species lines and one taxed 13.95 postage charge', async () => {
-  const parameters = cartCheckoutParameters({ id:'local-cart',cart_hash:'a'.repeat(64),fulfilment:'post',shipping_cents:1268,stripe_tax_rate_id:'txr_fixture',
+  const parameters = cartCheckoutParameters({ id:'local-cart',tax_mode:'au_gst_inclusive',cart_hash:'a'.repeat(64),fulfilment:'post',shipping_cents:1268,stripe_tax_rate_id:'txr_fixture',
     line_items:[{item_id:'local-one',scientific_name:'Themeda triandra',plant_size:'tubestock',quantity:3,unit_price_cents:400},
       {item_id:'local-two',scientific_name:'Wahlenbergia communis',plant_size:'tubestock',quantity:2,unit_price_cents:400}] },'https://plantsofplace.com','plants-of-place-jygixrma');
   let requests=0;
   const sdk = new StripeClient('local-cart-fixture', { apiVersion:'2026-11-18.endive', httpClient:StripeClient.createFetchHttpClient(async (_url,init) => {
     requests++;
     const body=new URLSearchParams(String(init?.body));
-    for(const [key,value] of Object.entries({'metadata[order_version]':'2','metadata[cart_hash]':'a'.repeat(64),
+    for(const [key,value] of Object.entries({'metadata[order_version]':'3','metadata[cart_hash]':'a'.repeat(64),
       'line_items[0][quantity]':'3','line_items[1][quantity]':'2','line_items[2][quantity]':'1',
-      'line_items[2][price_data][unit_amount]':'1268','line_items[2][price_data][tax_behavior]':'exclusive',
+      'line_items[0][price_data][unit_amount]':'400','line_items[0][price_data][tax_behavior]':'inclusive',
+      'line_items[2][price_data][unit_amount]':'1395','line_items[2][price_data][tax_behavior]':'inclusive',
       'line_items[2][tax_rates][0]':'txr_fixture','shipping_address_collection[allowed_countries][0]':'AU'})) {
       if(body.get(key)!==value)throw new Error('Cart serialization mismatch: '+key);
     }
@@ -46,7 +47,7 @@ Deno.test('real Stripe SDK serialises multi-species lines and one taxed 13.95 po
   if(requests!==1)throw new Error('Unexpected request count');
 });
 
-Deno.test('current Stripe SDK types support the exact hosted manual-GST line items', () => {
+Deno.test('Stripe SDK retains historical single-order manual-GST line items', () => {
   const typedItems: StripeClient.Checkout.SessionCreateParams.LineItem[] = [
     { quantity: 3, tax_rates: ['txr_fixture'], price_data: {
       currency: 'aud', unit_amount: 400, tax_behavior: 'exclusive',

@@ -5,8 +5,8 @@ const { taxa } = require('../data/email-species.json');
 const { studioListings, auburnStock, mergeListings, filterPlants, findPlant, studioPrices,
   stockText, enquiryURL, plantParameter, catalogueURL } = require('../catalogue.js');
 const name = 'Banksia blechnifolia';
-const pot = { plant_size: '14cm', price_cents: 2200, in_stock: true };
-const tube = { plant_size: 'tubestock', price_cents: 440, in_stock: false };
+const pot = { plant_size: '14cm', price_cents: 2000, in_stock: true };
+const tube = { plant_size: 'tubestock', price_cents: 400, in_stock: false };
 const row = (scientific_name = name, sizes = [pot]) => ({ scientific_name, sizes });
 
 test('the two public feeds share no session, query or customer information', async () => {
@@ -37,14 +37,14 @@ test('studio listings join the alphabetical catalogue once and keep ecological t
   assert.deepEqual(merged, merged.slice().sort((a, b) => a.scientificName.localeCompare(b.scientificName, 'en-AU')));
   const selected = findPlant(merged, plantParameter(new URL(catalogueURL(name)).search).name);
   assert.deepEqual(selected, { scientificName: name, commonNames: [], layers: [], evcs: [],
-    studioSizes: [{ size: '14cm', cents: 2200, inStock: true }, { size: 'tubestock', cents: 440, inStock: false }] });
-  assert.equal(studioPrices(selected), '14 cm pot $22 · Tubestock $4.40');
+    studioSizes: [{ size: '14cm', cents: 2000, inStock: true }, { size: 'tubestock', cents: 400, inStock: false }] });
+  assert.equal(studioPrices(selected), '14 cm pot $20 · Tubestock $4');
   assert.ok(filterPlants(merged, 'blech banksia').includes(selected));
   assert.deepEqual(filterPlants(merged, 'EVC 55'), filterPlants(taxa, 'EVC 55'));
 });
 
 test('invalid names, sizes and prices never create a listing or mail header', () => {
-  const invalid = [0, -1, '2200', 1.1, null, Infinity].map(price_cents => ({ ...pot, price_cents }));
+  const invalid = [0, -1, '2000', 1.1, null, Infinity].map(price_cents => ({ ...pot, price_cents }));
   assert.equal(mergeListings(taxa, [null, {}, row(name, [...invalid, null, { ...pot, plant_size: 'other' }]),
     row('  '), row('name\r\nbcc:someone@example.org'), row('\ud800'), row(name, {})]), taxa);
   const title = 'Banksia & Co?subject=spam#test';

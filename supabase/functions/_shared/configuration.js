@@ -14,14 +14,19 @@ export function readRuntimeConfiguration(env, { testOnly = false } = {}) {
   const validMode = mode === 'true' || mode === 'false';
   const keyMatchesMode = validMode && new RegExp('^[rs]k_' + (liveMode ? 'live' : 'test') + '_').test(stripeKey);
   const webhookReady = Boolean(keyMatchesMode && /^whsec_.+/.test(webhookSecret) && serviceKey && databaseUrl);
+  const rounding = env('STRIPE_GST_ROUNDING') || 'line';
+  // Both settings allow the transition. Checkout always requires a verified
+  // inclusive rate, regardless of which historic setting is present.
+  const validTaxSettings = ['line','order'].includes(rounding) &&
+    ['au_gst_inclusive','au_gst_exclusive'].includes(env('TAX_MODE'));
   const configured = webhookReady && rateSalt.length >= 32 && /^https:\/\/(?:www\.)?plantsofplace\.com$/.test(siteUrl);
   return {
     stripeKey, webhookSecret, serviceKey, databaseUrl, rateSalt,
     config: {
-      enabled: env(testOnly ? 'COMMERCE_TEST_ENABLED' : 'COMMERCE_ENABLED') === 'true' && configured && env('TAX_MODE') === 'au_gst_exclusive' && /^txr_[A-Za-z0-9]+$/.test(gstTaxRateId),
+      enabled: env(testOnly ? 'COMMERCE_TEST_ENABLED' : 'COMMERCE_ENABLED') === 'true' && configured && validTaxSettings && /^txr_[A-Za-z0-9]+$/.test(gstTaxRateId),
       // Already-paid checkouts must still be recorded while new checkout is off.
       webhookReady,
-      liveMode, siteUrl, gstTaxRateId,
+      liveMode, siteUrl, gstTaxRateId, roundPerOrder: rounding === 'order',
       origins: [siteUrl, 'https://www.plantsofplace.com', 'https://plantsofplace.com'],
       integrationIdentifier: 'plants-of-place-jygixrma'
     }

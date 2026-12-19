@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="purchase.css?v=c9dcb28834d7">
   <link rel="stylesheet" href="plant-gallery.css?v=4cabe223e234">
   <script src="commerce-config.js?v=be5bde4d30a6" defer></script>
-  <script src="purchase.js?v=6fefc5290cb3" defer></script>
+  <script src="purchase.js?v=f0890b43e3a8" defer></script>
   <script src="plant-gallery.js?v=16a2fd287024" defer></script>
   <script src="plant-order.js?v=9fc1a6527b3a" defer></script>
   <script src="catalogue.js?v=b65833379451" defer></script>
@@ -65,8 +65,8 @@
             <p class="purchase-note">Choose a size and add it to your cart. You can keep browsing and order your plants together.</p>
             <form id="purchase-form">
               <fieldset class="size-options"><legend>Choose your size</legend>
-                <label class="size-option"><input type="radio" name="plant-size" value="tubestock" checked><span><strong>Tubestock</strong><small>Collection or postage</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>$4.40</b></label>
-                <label class="size-option"><input type="radio" name="plant-size" value="14cm"><span><strong>14 cm pot</strong><small>Auburn collection only</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>$22</b></label>
+                <label class="size-option"><input type="radio" name="plant-size" value="tubestock" checked><span><strong>Tubestock</strong><small>Collection or postage</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>$4</b></label>
+                <label class="size-option"><input type="radio" name="plant-size" value="14cm"><span><strong>14 cm pot</strong><small>Auburn collection only</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>$20</b></label>
               </fieldset>
               <div class="add-fields"><label for="plant-quantity">Quantity<input id="plant-quantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required></label><button id="add-to-cart" class="purchase-button" type="submit" disabled>Add to cart</button></div>
               <p id="purchase-status" class="purchase-status" role="status">Online preorders are being prepared.</p>
@@ -103,7 +103,7 @@
           <label for="cart-fulfilment">Getting your plants</label>
           <select id="cart-fulfilment"><option value="post">Post tubestock</option><option value="pickup">Collect from Auburn</option></select>
           <p id="cart-fulfilment-note" class="cart-note">Flat postage for your whole tubestock order.</p>
-          <dl class="cart-totals"><div><dt>Plants</dt><dd id="cart-subtotal">$0.00</dd></div><div><dt id="cart-delivery-label">Postage</dt><dd id="cart-delivery">$13.95</dd></div><div class="cart-grand-total"><dt>Total <small>including GST</small></dt><dd id="cart-total">$0.00</dd></div></dl>
+          <dl class="cart-totals"><div><dt>Plants</dt><dd id="cart-subtotal">$0.00</dd></div><div><dt id="cart-delivery-label">Postage</dt><dd id="cart-delivery">$13.95</dd></div><div class="cart-grand-total"><dt>Total <small>Includes GST</small></dt><dd id="cart-total">$0.00</dd></div></dl>
           <p id="cart-error" class="purchase-error" role="alert" hidden></p>
           <button id="cart-checkout" class="purchase-button" type="submit" disabled>Continue to payment</button>
           <p class="cart-note preorder-note">Preorders are paid in full. We’ll confirm availability and timing after you order. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately. <a href="/ordering/">Delivery, collection &amp; returns</a>.</p>

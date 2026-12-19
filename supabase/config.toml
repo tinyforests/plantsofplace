@@ -14,3 +14,7 @@ verify_jwt = false
 
 [functions.plant-checkout-webhook-test]
 verify_jwt = false
+
+# Read-only deployment check, separate from customer checkout.
+[functions.plant-gst-readiness]
+verify_jwt = true

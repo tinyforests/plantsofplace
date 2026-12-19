@@ -1,6 +1,8 @@
 (function (root) {
   'use strict';
-  const PRICES = Object.freeze({ tubestock: 440, '14cm': 2200 });
+  const PRICING_VERSION = 3;
+  const PRICES = Object.freeze({ tubestock: 400, '14cm': 2000 });
+  const PRICES_CHANGED = 'Plant prices have changed. Refresh the catalogue and check your cart before paying.';
   const POSTAGE_CENTS = 1395;
   const MAX_LINES = 99;
   const STORAGE_KEY = 'plants-of-place-cart-v1';
@@ -33,7 +35,7 @@
     } catch (_) { return null; }
   }
   function validateOffers(data, scientificName) {
-    if (!data || data.enabled !== true || !Array.isArray(data.offers)) return [];
+    if (!data || data.pricingVersion !== PRICING_VERSION || data.enabled !== true || !Array.isArray(data.offers)) return [];
     const valid = data.offers.filter(offer => offer && OFFER_ID.test(offer.itemId) && key(offer.scientificName) === key(scientificName) &&
       Object.hasOwn(PRICES, offer.size) && offer.priceCents === PRICES[offer.size] && offer.preorder === true &&
       Array.isArray(offer.fulfilment) && offer.fulfilment.length > 0 &&
@@ -60,15 +62,18 @@
       return { itemId: line.itemId, scientificName: line.scientificName.trim(), size: line.size, quantity: line.quantity };
     });
     const fulfilment = items.some(line => line.size === '14cm') ? 'pickup' : data.fulfilment;
+    // Reprice a saved selection, but never reuse a request from another price
+    // schedule or automatically replace a checkout that may have been paid.
     const checkout = data.checkout && UUID.test(data.checkout.requestId) && data.checkout.fingerprint === fingerprint(items, fulfilment)
-      ? { requestId: data.checkout.requestId, fingerprint: data.checkout.fingerprint, finished: data.checkout.finished === true } : null;
+      ? { requestId: data.checkout.requestId, fingerprint: data.checkout.fingerprint, finished: data.checkout.finished === true,
+          previousPricing: data.checkout.pricingVersion !== PRICING_VERSION } : null;
     return { items, fulfilment, checkout };
   }
   function cartOrder(state) {
     if (!state.catalogueReady || !state.cart.length || state.cart.length > MAX_LINES || Object.keys(state.quantityErrors).length ||
         !['post', 'pickup'].includes(state.fulfilment) || state.cart.some(line => !validQuantity(line.quantity) || !Object.hasOwn(PRICES, line.size))) return null;
     if (state.fulfilment === 'post' && state.cart.some(line => line.size === '14cm')) return null;
-    return { items: state.cart.map(line => ({ itemId: line.itemId, quantity: line.quantity })).sort((a, b) => a.itemId.localeCompare(b.itemId)), fulfilment: state.fulfilment };
+    return { pricingVersion: PRICING_VERSION, items: state.cart.map(line => ({ itemId: line.itemId, quantity: line.quantity })).sort((a, b) => a.itemId.localeCompare(b.itemId)), fulfilment: state.fulfilment };
   }
   function orderFor(state) { return state.busy || state.checkoutFinished ? null : cartOrder(state); }
   function orderTotalCents(state) {
@@ -102,8 +107,10 @@
         this.state.fulfilment = saved.fulfilment;
         this.requestId = saved.checkout ? saved.checkout.requestId : null;
         this.requestFingerprint = saved.checkout ? saved.checkout.fingerprint : null;
-        this.state.checkoutFinished = !!(saved.checkout && saved.checkout.finished);
-        if (this.state.checkoutFinished) this.state.error = 'This checkout has already finished. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
+        this.state.checkoutFinished = !!(saved.checkout && (saved.checkout.finished || saved.checkout.previousPricing));
+        this.state.error = '';
+        if (saved.checkout?.previousPricing) this.state.error = 'Your earlier checkout used different prices. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
+        else if (this.state.checkoutFinished) this.state.error = 'This checkout has already finished. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
       }
       this.state.quantityErrors = {};
     }
@@ -120,7 +127,7 @@
       if (!this.storage) { this.state.storageNotice = 'Your cart can’t be saved on this device. Keep this page open while choosing plants.'; return; }
       try {
         this.storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, items: this.state.cart, fulfilment: this.state.fulfilment,
-          checkout: this.requestId ? { requestId: this.requestId, fingerprint: this.requestFingerprint, finished: this.state.checkoutFinished } : null }));
+          checkout: this.requestId ? { requestId: this.requestId, fingerprint: this.requestFingerprint, pricingVersion: PRICING_VERSION, finished: this.state.checkoutFinished } : null }));
       } catch (_) { this.state.storageNotice = 'Your cart can’t be saved on this device. Keep this page open while choosing plants.'; }
     }
     cancelAttempt() {
@@ -140,7 +147,7 @@
         if (!response.ok) {
           const error = new Error('Request failed');
           const body = await response.json().catch(() => null);
-          if (response.status === 409 && body && ['checkout_already_finished', 'checkout_expired'].includes(body.error)) error.code = body.error;
+          if (response.status === 409 && body && ['checkout_already_finished', 'checkout_expired', 'prices_changed'].includes(body.error)) error.code = body.error;
           throw error;
         }
         return await response.json();
@@ -156,7 +163,7 @@
         const data = await this.request(this.endpoint + '?plant=' + encodeURIComponent(plant.scientificName), { method: 'GET' });
         if (generation !== this.generation) return;
         this.state.offers = validateOffers(data, plant.scientificName);
-        this.state.status = data.enabled === false ? 'disabled' : this.state.offers.length ? 'ready' : 'unavailable';
+        this.state.status = data.enabled === false ? 'disabled' : data.pricingVersion !== PRICING_VERSION ? 'stale' : this.state.offers.length ? 'ready' : 'unavailable';
       } catch (_) {
         if (generation !== this.generation) return;
         this.state.status = 'error'; this.state.selectionError = 'We couldn’t check this plant. Please try again.';
@@ -233,7 +240,9 @@
             const name = names[cursor++];
             const data = await this.request(this.endpoint + '?plant=' + encodeURIComponent(name), { method: 'GET' }, true);
             if (!current()) return;
-            if (order.fulfilment === 'post' && data.postageCents !== POSTAGE_CENTS) throw new Error('Postage changed');
+            if (data.pricingVersion !== PRICING_VERSION || (order.fulfilment === 'post' && data.postageCents !== POSTAGE_CENTS)) {
+              throw Object.assign(new Error('Prices changed'), { code: 'prices_changed' });
+            }
             checked.set(name, validateOffers(data, name));
           }
         }));
@@ -260,7 +269,9 @@
         if (!current()) return false;
         this.checkoutRequests.forEach(abort => abort.abort()); this.checkoutRequests.clear();
         this.state.busy = false; this.state.phase = '';
-        if (error.code === 'checkout_already_finished') {
+        if (error.code === 'prices_changed') {
+          this.state.error = PRICES_CHANGED;
+        } else if (error.code === 'checkout_already_finished') {
           this.state.checkoutFinished = true;
           this.state.error = 'This checkout has already finished. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
           this.persist();
@@ -318,6 +329,7 @@
     const selected = state.offers.find(offer => offer.size === state.size);
     let status = 'Online preorders are being prepared.';
     if (state.status === 'loading') status = 'Checking this plant…';
+    if (state.status === 'stale') status = PRICES_CHANGED;
     if (state.status === 'ready' && selected) status = 'Available to preorder. Add a few, then keep exploring.';
     if (state.status === 'unavailable' || (state.status === 'ready' && !selected)) status = 'This size is temporarily unavailable to preorder.';
     if (state.status === 'error') status = 'This plant’s preorder options couldn’t be confirmed.';

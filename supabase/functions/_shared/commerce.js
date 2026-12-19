@@ -17,17 +17,19 @@ export function validatePurchase(body, offers) {
       !Number.isInteger(body.quantity) || body.quantity < 1 || body.quantity > 100) throw new PublicError('invalid_request');
   const offer = offers.find(o => o.itemId === body.itemId);
   if (!offer || !offer.preorder || !offer.fulfilment.includes(body.fulfilment)) throw new PublicError('offer_unavailable', 409);
-  const base = offer.size === 'tubestock' ? 400 : offer.size === '14cm' ? 2000 : -1;
-  if (offer.basePriceCents !== base || offer.taxCents !== base / 10 || offer.priceCents !== base + base / 10) throw new Error('Invalid trusted offer');
+  const gross = offer.size === 'tubestock' ? 400 : offer.size === '14cm' ? 2000 : -1;
+  if (gross <= 0 || offer.priceCents !== gross || offer.taxCents !== Math.round(gross/11) || offer.basePriceCents !== gross - offer.taxCents) throw new Error('Invalid trusted offer');
   return { offer, quantity: body.quantity, fulfilment: body.fulfilment, requestId: body.requestId.toLowerCase() };
 }
 export function validateCartPurchase(body, offers) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new PublicError('invalid_request');
+  if (body.pricingVersion !== 3) throw new PublicError('prices_changed', 409);
+  const { pricingVersion, ...payload } = body;
   if (!Object.hasOwn(body, 'items')) {
-    const single = validatePurchase(body, offers);
+    const single = validatePurchase(payload, offers);
     return { items: [{ offer: single.offer, quantity: single.quantity }], fulfilment: single.fulfilment, requestId: single.requestId };
   }
-  if (Object.keys(body).some(k => !['items','fulfilment','requestId'].includes(k)) || !Array.isArray(body.items) ||
+  if (Object.keys(payload).some(k => !['items','fulfilment','requestId'].includes(k)) || !Array.isArray(body.items) ||
       body.items.length < 1 || body.items.length > 99) throw new PublicError('invalid_request');
   const seen = new Set();
   const items = body.items.map(item => {
@@ -71,13 +73,15 @@ export function checkoutParameters(order, siteUrl, integrationIdentifier) {
 export function cartCheckoutParameters(order, siteUrl, integrationIdentifier) {
   const first = order.line_items[0];
   const parameters = checkoutParameters({ ...order, ...first }, siteUrl, integrationIdentifier);
-  parameters.metadata = { application: APPLICATION, order_version: '2', order_id: order.id, cart_hash: order.cart_hash };
+  const inclusive = order.tax_mode === 'au_gst_inclusive';
+  const behavior = inclusive ? 'inclusive' : 'exclusive';
+  parameters.metadata = { application: APPLICATION, order_version: inclusive ? '3' : '2', order_id: order.id, cart_hash: order.cart_hash };
   parameters.line_items = order.line_items.map(line => ({ quantity: line.quantity, tax_rates: [order.stripe_tax_rate_id], price_data: {
-    currency: 'aud', unit_amount: line.unit_price_cents, tax_behavior: 'exclusive',
+    currency: 'aud', unit_amount: line.unit_price_cents, tax_behavior: behavior,
     product_data: { name: line.scientific_name + ' — ' + (line.plant_size === '14cm' ? '14 cm pot' : 'Tubestock') + ' (preorder)' }
   } }));
   if (order.fulfilment === 'post') parameters.line_items.push({ quantity: 1, tax_rates: [order.stripe_tax_rate_id], price_data: {
-    currency: 'aud', unit_amount: order.shipping_cents, tax_behavior: 'exclusive', product_data: { name: 'Tubestock postage' }
+    currency: 'aud', unit_amount: inclusive ? POSTAGE_CENTS : order.shipping_cents, tax_behavior: behavior, product_data: { name: 'Tubestock postage' }
   } });
   return parameters;
 }
@@ -87,7 +91,7 @@ export function validateGstTaxRate(rate, expectedId, liveMode) {
   // https://docs.stripe.com/api/tax_rates/object
   const checks = { identity: rate?.id === expectedId && rate?.object === 'tax_rate', active: rate?.active === true,
     country: rate?.country === 'AU', type: rate?.tax_type === 'gst' || rate?.tax_type === null, percentage: rate?.percentage === 10,
-    exclusive: rate?.inclusive === false, display: rate?.display_name === 'GST', mode: rate?.livemode === liveMode };
+    inclusive: rate?.inclusive === true, display: rate?.display_name === 'GST', mode: rate?.livemode === liveMode };
   for (const [check, valid] of Object.entries(checks)) {
     if (!valid) throw Object.assign(new Error('Invalid GST tax rate'), { code: 'invalid_gst_' + check });
   }
@@ -99,13 +103,14 @@ export function safeDiagnostic(error, phase) {
     status: Number.isInteger(error?.statusCode) && error.statusCode >= 100 && error.statusCode <= 599 ? error.statusCode : undefined };
 }
 export function validateSession(session, order, liveMode) {
+  const inclusive = order.tax_mode === 'au_gst_inclusive';
   const identityMatches = order.cart_hash
-    ? session?.metadata?.order_version === '2' && session?.metadata?.cart_hash === order.cart_hash
+    ? session?.metadata?.order_version === (inclusive ? '3' : '2') && session?.metadata?.cart_hash === order.cart_hash
     : !session?.metadata?.order_version && session?.metadata?.item_id === order.item_id;
   if (!session || session.mode !== 'payment' || session.currency !== 'aud' || session.livemode !== liveMode || order.stripe_livemode !== liveMode ||
       session.client_reference_id !== order.id || session.metadata?.application !== APPLICATION ||
       session.metadata?.order_id !== order.id || !identityMatches ||
-      session.amount_subtotal !== order.subtotal_cents || session.total_details?.amount_tax !== order.tax_cents ||
+      session.amount_subtotal !== (inclusive ? order.total_cents : order.subtotal_cents) || session.total_details?.amount_tax !== order.tax_cents ||
       session.total_details?.amount_discount !== 0 || session.total_details?.amount_shipping !== 0 ||
       session.amount_total !== order.total_cents ||
       (order.stripe_session_id && order.stripe_session_id !== session.id)) throw new Error('Session/order mismatch');
@@ -168,16 +173,16 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
         if (order.status !== 'paid') return json({ status: ['failed','expired'].includes(order.status) ? order.status : 'pending' }, 200, cors);
         const lines = Array.isArray(order.line_items) ? order.line_items : [{scientific_name:order.scientific_name,plant_size:order.plant_size,quantity:order.quantity}];
         // The unguessable session ID is a capability. Return no contact/address data, Stripe or internal order IDs.
-        return json({status:'paid',requestId:order.request_id,fulfilment:order.fulfilment,totalCents:order.total_cents,items:lines.map(l=>({name:l.scientific_name,size:l.plant_size,quantity:l.quantity}))},200,cors);
+        return json({status:'paid',requestId:order.request_id,fulfilment:order.fulfilment,totalCents:order.total_cents,taxCents:order.tax_cents,items:lines.map(l=>({name:l.scientific_name,size:l.plant_size,quantity:l.quantity}))},200,cors);
       }
       if (!config.enabled) {
-        if (request.method === 'GET') return json({ enabled: false, offers: [], postageCents: null }, 200, cors);
+        if (request.method === 'GET') return json({ enabled: false, pricingVersion: 3, offers: [], postageCents: null }, 200, cors);
         throw new PublicError('checkout_unavailable', 503);
       }
       if (request.method === 'GET') {
         const plant = new URL(request.url).searchParams.get('plant');
         if (!plant || plant.length > 120) throw new PublicError('invalid_plant');
-        return json({ enabled: true, offers: offers.filter(o => o.scientificName === plant), postageCents: POSTAGE_CENTS,
+        return json({ enabled: true, pricingVersion: 3, offers: offers.filter(o => o.scientificName === plant), postageCents: POSTAGE_CENTS,
           postageBaseCents: POSTAGE_BASE_CENTS, postageTaxCents: POSTAGE_TAX_CENTS }, 200, cors);
       }
       if (!(request.headers.get('content-type') || '').startsWith('application/json')) throw new PublicError('invalid_content_type', 415);
@@ -185,13 +190,17 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
       try { body = JSON.parse(await requestBody(request)); } catch (error) { if (error instanceof PublicError) throw error; throw new PublicError('invalid_json'); }
       const purchase = validateCartPurchase(body, offers);
       phase = 'retrieve_tax_rate';
-      const rate = await stripe.retrieveTaxRate(config.gstTaxRateId);
+      const rateId = stripe.resolveInclusiveRate ? await stripe.resolveInclusiveRate() : config.gstTaxRateId;
+      const rate = await stripe.retrieveTaxRate(rateId);
       phase = 'validate_tax_rate';
-      validateGstTaxRate(rate, config.gstTaxRateId, config.liveMode);
+      validateGstTaxRate(rate, rateId, config.liveMode);
       phase = 'begin_order';
-      const started = await db.beginCartOrder(purchase, await hashClient(request), config.liveMode, config.gstTaxRateId);
-      if (![1,2].includes(started.version)) throw new Error('Unknown order version');
-      const order = started.order, isCart = started.version === 2;
+      const started = await db.beginCartOrder(purchase, await hashClient(request), config.liveMode, rateId);
+      const order = started.order;
+      if (started.version !== 3 || order.tax_mode !== 'au_gst_inclusive' ||
+          order.stripe_tax_rate_id !== rateId || order.stripe_livemode !== config.liveMode ||
+          order.total_cents !== purchase.items.reduce((n, i) => n + i.offer.priceCents * i.quantity,
+            purchase.fulfilment === 'post' ? POSTAGE_CENTS : 0)) throw new Error('Incorrect pricing version or amount');
       if (order.status === 'expired') throw new PublicError('checkout_expired', 409);
       if (order.status !== 'pending') throw new PublicError('checkout_already_finished', 409);
       // A request ID creates at most one Checkout Session. Retrying after a
@@ -203,7 +212,7 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
         // for a new charge if the first response was lost before attachment.
         if (Date.now() - Date.parse(order.created_at) > 23 * 60 * 60 * 1000) throw new PublicError('checkout_expired', 409);
         phase = 'create_session';
-        session = await stripe.createSession((isCart ? cartCheckoutParameters : checkoutParameters)(order, config.siteUrl, config.integrationIdentifier), (isCart ? 'pop-cart-' : 'pop-preorder-') + order.id);
+        session = await stripe.createSession(cartCheckoutParameters(order, config.siteUrl, config.integrationIdentifier), 'pop-cart-' + order.id);
       }
       phase = 'validate_session';
       validateSession(session, order, config.liveMode);
@@ -214,7 +223,7 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
         throw new PublicError('checkout_expired', 409);
       }
       phase = 'attach_session';
-      await (isCart ? db.attachCartSession : db.attachSession)(order.id, session.id);
+      await db.attachCartSession(order.id, session.id);
       return json({ url: session.url }, 200, cors);
     } catch (error) {
       if (error instanceof PublicError) return json({ error: error.code }, error.status, cors);
@@ -241,8 +250,8 @@ export function createWebhookHandler({ db, stripe, config }) {
     if (eventSession?.metadata?.application !== APPLICATION) return json({ received: true });
     try {
       const version = eventSession.metadata.order_version;
-      if (version && version !== '2') throw new Error('Unknown order version');
-      const isCart = version === '2';
+      if (version && !['2','3'].includes(version)) throw new Error('Unknown order version');
+      const isCart = version === '2' || version === '3';
       const order = await (isCart ? db.getCartOrder : db.getOrder)(eventSession.metadata.order_id);
       if (!order) throw new Error('Missing order');
       const session = await stripe.retrieveSession(eventSession.id);
@@ -254,7 +263,7 @@ export function createWebhookHandler({ db, stripe, config }) {
       if (outcome === 'paid' && order.fulfilment === 'post' && (!shipping?.address || shipping.address.country !== 'AU')) throw new Error('Missing postal address');
       await (isCart ? db.applyCartEvent : db.applyEvent)({ eventId: event.id, orderId: order.id, sessionId: session.id, cartHash: order.cart_hash,
         paymentIntent: typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id || null,
-        outcome, totalCents: session.amount_total, subtotalCents: session.amount_subtotal, taxCents: session.total_details.amount_tax,
+        outcome, totalCents: session.amount_total, subtotalCents: session.amount_total - session.total_details.amount_tax, taxCents: session.total_details.amount_tax,
         currency: session.currency, liveMode: session.livemode,
         customerName: customer.name || null, customerEmail: customer.email || null, customerPhone: customer.phone || null,
         shippingDetails: shipping });

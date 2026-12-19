@@ -54,3 +54,12 @@ test('separate test entrypoints cannot select live credentials or inherit produc
   settings=readRuntimeConfiguration(key=>values[key]||'',{testOnly:true});assert.equal(settings.stripeKey,'');assert.equal(settings.config.enabled,false);assert.equal(settings.config.webhookReady,false);
   assert.equal(readRuntimeConfiguration(key=>values[key]||'').config.liveMode,true);
 });
+
+test('inclusive checkout allows validated rollout settings and refuses unknown rounding or tax modes', () => {
+  const settings = read({TAX_MODE:'au_gst_inclusive',STRIPE_GST_ROUNDING:'order'});
+  assert.equal(settings.config.enabled,true);
+  assert.equal(settings.config.roundPerOrder,true);
+  assert.equal(read({}).config.roundPerOrder,false);
+  assert.equal(read({STRIPE_GST_ROUNDING:'unit'}).config.enabled,false);
+  assert.equal(read({TAX_MODE:'disabled'}).config.enabled,false);
+});

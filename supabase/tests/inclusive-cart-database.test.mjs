@@ -141,4 +141,61 @@ test('inclusive plant preorders in isolated PostgreSQL', async t => {
     assert.deepEqual(await begin({id,rate}),first);
     assert.equal((await begin({rate,live:true})).order.stripe_livemode,true);
   });
+
+  const pending=await begin({lines:[tube,second],rate:'d'.repeat(64)});
+  await db.query('select public.plant_attach_cart_session($1,$2)',[pending.order.id,'cs_v3_pending']);
+  const historical=()=>one('select jsonb_agg(to_jsonb(o)-\'pricing_version\' order by id) result from public.plant_cart_orders o');
+  const before=await historical();
+  await db.exec('reset role');
+  await db.exec(migration('20261221081000_plant_cart_pricing_v4.sql'));
+  await db.exec('set role service_role');
+  const v4=({id=randomUUID(),lines=[tube],fulfilment='post',rate='e'.repeat(64),round=false}={})=>
+    one("select public.plant_begin_inclusive_cart_order_v4($1,$2,$3,$4,false,'txr_fixture',$5) result",
+      [id,JSON.stringify(lines),fulfilment,rate,round]);
+  const settle=(o,key)=>one("select public.plant_apply_cart_checkout_event($1,$2,$3,'pi_paid','paid',$4,$5,$6,'aud',false,$7,'Customer',null,null,'{\"address\":{\"country\":\"AU\"}}'::jsonb) result",
+    ['evt_'+key,o.id,key,o.total_cents,o.subtotal_cents,o.tax_cents,o.cart_hash]);
+
+  await t.test('v4 preserves historical rows and settles pending v3 sessions at their original amount',async()=>{
+    assert.deepEqual(await historical(),before);
+    const retry=()=>begin({id:pending.order.request_id,lines:[tube,second]});
+    const {order:o}=await retry();
+    assert.equal(o.pricing_version,null);
+    assert.deepEqual([o.stripe_session_id,o.total_cents,o.tax_cents],['cs_v3_pending',2195,199]);
+    assert.deepEqual(await settle(o,'cs_v3_pending'),{duplicate:false,status:'paid'});
+    assert.equal((await retry()).order.status,'paid');
+    for(const id of [oldId,cartId,pending.order.request_id])await assert.rejects(v4({id}),/request_id_conflict/);
+  });
+
+  await t.test('v4 prices both pot sizes, preserves shipping, and settles once for either rounding setting',async()=>{
+    for(const round of [false,true]){
+      const lines=[{...tube,quantity:3,unit_price_cents:400,tax_cents:1},pot];
+      const mixed=await v4({lines,round,fulfilment:'pickup'});
+      assert.equal(mixed.version,4);assert.equal(mixed.order.pricing_version,4);
+      assert.equal(mixed.order.tax_mode,'au_gst_inclusive');
+      assert.deepEqual(mixed.order.line_items.map(l=>[l.unit_price_cents,l.quantity,l.tax_cents]),[[440,3,120],[2200,2,400]]);
+      assert.deepEqual([mixed.order.subtotal_cents,mixed.order.tax_cents,mixed.order.total_cents],[5200,520,5720]);
+      await assert.rejects(v4({lines,round}),/invalid_order/);
+      const id=randomUUID(),posted=await v4({id,lines:[second,tube],round});
+      assert.deepEqual(await v4({id,lines:[tube,second],round}),posted);
+      await assert.rejects(v4({id,lines:[tube,second],round:!round}),/request_id_conflict/);
+      await assert.rejects(begin({id,lines:[tube,second],round}),/request_id_conflict/);
+      await assert.rejects(cart(id),/request_id_conflict/);
+      await assert.rejects(legacy(id),/request_id_conflict/);
+      const o=posted.order,session='cs_v4_'+round;
+      assert.deepEqual([o.shipping_cents,o.shipping_gst_cents,o.subtotal_cents,o.tax_cents,o.total_cents],[1268,127,2068,207,2275]);
+      await db.query('select public.plant_attach_cart_session($1,$2)',[o.id,session]);
+      assert.deepEqual(await settle(o,session),{duplicate:false,status:'paid'});
+      assert.deepEqual(await settle(o,session),{duplicate:true,status:'paid'});
+    }
+  });
+
+  await t.test('v4 is service-only and shares the previous cart quotas without counting retries',async()=>{
+    const access=await one("select jsonb_build_array(prosecdef,has_function_privilege('anon',oid,'EXECUTE'),has_function_privilege('authenticated',oid,'EXECUTE'),has_function_privilege('service_role',oid,'EXECUTE')) result from pg_proc where proname='plant_begin_inclusive_cart_order_v4'");
+    assert.deepEqual(access,[false,false,false,true]);
+    const rate='f'.repeat(64),id=randomUUID(),first=await v4({id,rate});
+    await cart(randomUUID(),rate);await begin({rate});
+    for(let i=3;i<12;i++)await v4({rate});
+    await assert.rejects(v4({rate}),/rate_limited/);
+    assert.deepEqual(await v4({id,rate}),first);
+  });
 });

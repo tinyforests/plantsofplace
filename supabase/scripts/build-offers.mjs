@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 const source = new URL('../../data/email-species.json', import.meta.url);
 const taxa = JSON.parse(fs.readFileSync(source, 'utf8')).taxa;
 const offers = taxa.flatMap(taxon => ['tubestock', '14cm'].map(size => {
-  const priceCents = size === 'tubestock' ? 400 : 2000;
+  const priceCents = size === 'tubestock' ? 440 : 2200;
   // Informational split for one plant only. Never sum rounded unit GST in a cart.
   const taxCents = Math.round(priceCents / 11);
   return {

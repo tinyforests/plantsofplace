@@ -36,16 +36,16 @@ function fixture(rateId=config.gstTaxRateId) {
       if(orders.has(p.requestId)){
         const existing=orders.get(p.requestId);
         if(JSON.stringify(existing.line_items)!==JSON.stringify(lineItems)||existing.fulfilment!==p.fulfilment)throw new Error('Conflict');
-        return {version:3,order:existing};
+        return {version:4,order:existing};
       }
       const shipping=p.fulfilment==='post'?1268:0,shippingTax=p.fulfilment==='post'?127:0;
       const subtotal=lineItems.reduce((n,l)=>n+l.subtotal_cents,0)+shipping;
       const tax=lineItems.reduce((n,l)=>n+l.tax_cents,0)+shippingTax;
       const order={id:randomUUID(),request_id:p.requestId,line_items:lineItems,cart_hash:createHash('sha256').update(JSON.stringify(lineItems)+p.fulfilment).digest('hex'),
-        tax_mode:'au_gst_inclusive',shipping_cents:shipping,shipping_gst_cents:shippingTax,
+        pricing_version:4,tax_mode:'au_gst_inclusive',shipping_cents:shipping,shipping_gst_cents:shippingTax,
         subtotal_cents:subtotal,tax_cents:tax,total_cents:subtotal+tax,stripe_tax_rate_id:taxRateId,fulfilment:p.fulfilment,
         stripe_livemode:live,status:'pending',stripe_session_id:null,created_at:new Date().toISOString()};
-      orders.set(p.requestId,order);return {version:3,order};
+      orders.set(p.requestId,order);return {version:4,order};
     },
     attachCartSession:attachSession,attachSession,getCartOrder:getOrder,getOrder,applyCartEvent:applyEvent,applyEvent
   };
@@ -56,7 +56,7 @@ function fixture(rateId=config.gstTaxRateId) {
       assert.equal(params.ui_mode, 'hosted_page'); assert.equal(params.origin_context, 'web');
       assert.equal(params.payment_method_types, undefined); assert.equal(params.automatic_tax, undefined);
       assert.equal(params.shipping_options,undefined);
-      assert.equal(params.metadata.order_version,'3');
+      assert.equal(params.metadata.order_version,'4');
       for(const line of params.line_items){assert.deepEqual(line.tax_rates,[rateId]);assert.equal(line.price_data.tax_behavior,'inclusive');}
       assert.match(key, /^pop-cart-/); assert.match(params.integration_identifier, /-[a-z]{8}$/);
       const id = 'cs_test_' + params.client_reference_id.replaceAll('-', '');
@@ -74,7 +74,7 @@ function fixture(rateId=config.gstTaxRateId) {
   return { db, stripe, orders, sessions, calls, handler: createCommerceHandler({ offers, db, stripe, config, hashClient: async () => 'hash' }) };
 }
 const post = body => new Request('https://example.supabase.co/functions/v1/plant-commerce', { method:'POST', headers:{ origin:config.siteUrl,'content-type':'application/json'}, body:JSON.stringify(body) });
-const purchase = (offer=tube, fulfilment='post') => ({ pricingVersion:3, itemId:offer.itemId, quantity:2, fulfilment, requestId:randomUUID() });
+const purchase = (offer=tube, fulfilment='post') => ({ pricingVersion:4, itemId:offer.itemId, quantity:2, fulfilment, requestId:randomUUID() });
 const readReturn = async (f,sessionId) => {
   const response=await f.handler(new Request('https://api.invalid/?return=1',{method:'POST',headers:{origin:config.siteUrl,'content-type':'application/json'},body:JSON.stringify({sessionId})}));
   return {status:response.status,body:await response.json()};
@@ -98,10 +98,10 @@ test('trusted catalogue has 340 exact taxa and 680 stable priced preorder offers
   assert.equal(offers.length,680);assert.equal(new Set(offers.map(o=>o.itemId)).size,680);
   assert.equal(new Set(offers.map(o=>o.scientificName)).size,340);
   assert.deepEqual([...new Set(offers.map(o=>o.scientificName))].sort(),catalogue.map(t=>t.scientificName).sort());
-  for(const o of offers){assert.equal(o.preorder,true);assert.equal(o.priceCents,o.size==='tubestock'?400:2000);assert.equal(o.basePriceCents,o.size==='tubestock'?364:1818);assert.equal(o.taxCents,o.size==='tubestock'?36:182);if(o.size==='14cm')assert.deepEqual(o.fulfilment,['pickup']);}
+  for(const o of offers){assert.equal(o.preorder,true);assert.equal(o.priceCents,o.size==='tubestock'?440:2200);assert.equal(o.basePriceCents,o.size==='tubestock'?400:2000);assert.equal(o.taxCents,o.size==='tubestock'?40:200);if(o.size==='14cm')assert.deepEqual(o.fulfilment,['pickup']);}
 });
 test('missing or obsolete pricing versions require a refresh before creating an order or session',async()=>{
-  for(const pricingVersion of [undefined,2,'3']){
+  for(const pricingVersion of [undefined,2,3,'4']){
     for(const body of [{...purchase(),pricingVersion},{pricingVersion,items:[{itemId:tube.itemId,quantity:1}],fulfilment:'pickup',requestId:randomUUID()}]){
       const f=fixture(),response=await f.handler(post(body));
       assert.equal(response.status,409);
@@ -117,23 +117,23 @@ test('tampered prices, item IDs, postage, quantity and fulfilment fail before pa
 });
 test('GET exact match exposes only preorder offers; disabled configuration fails closed', async () => {
   const f=fixture();const response=await f.handler(new Request('https://api.invalid/?plant='+encodeURIComponent(tube.scientificName)));
-  const data=await response.json();assert.equal(data.pricingVersion,3);assert.equal(data.offers.length,2);assert.equal(data.postageCents,1395);assert.equal(data.postageBaseCents,1268);assert.equal(data.postageTaxCents,127);assert.ok(!JSON.stringify(data).includes('customer_email'));
-  assert.deepEqual(data.offers.map(o=>o.priceCents).sort((a,b)=>a-b),[400,2000]);
+  const data=await response.json();assert.equal(data.pricingVersion,4);assert.equal(data.offers.length,2);assert.equal(data.postageCents,1395);assert.equal(data.postageBaseCents,1268);assert.equal(data.postageTaxCents,127);assert.ok(!JSON.stringify(data).includes('customer_email'));
+  assert.deepEqual(data.offers.map(o=>o.priceCents).sort((a,b)=>a-b),[440,2200]);
   assert.equal((await (await f.handler(new Request('https://api.invalid/?plant=unknown'))).json()).offers.length,0);
   const disabled=createCommerceHandler({offers,db:f.db,stripe:f.stripe,config:{...config,enabled:false},hashClient:async()=>''});
   assert.equal((await disabled(post(purchase()))).status,503);assert.equal(f.calls.created,0);
-  assert.deepEqual(await (await disabled(new Request('https://api.invalid/?plant=x'))).json(),{enabled:false,pricingVersion:3,offers:[],postageCents:null});
+  assert.deepEqual(await (await disabled(new Request('https://api.invalid/?plant=x'))).json(),{enabled:false,pricingVersion:4,offers:[],postageCents:null});
 });
 test('server prices postage once and pickup at zero, then reuses the same session on retry', async () => {
   for(const [offer,mode,quantity,total,tax] of [
-    [tube,'pickup',1,400,36],[pot,'pickup',1,2000,182],[tube,'post',1,1795,163],
-    [tube,'post',2,2195,200],[tube,'pickup',2,800,73],[pot,'pickup',2,4000,364]
+    [tube,'pickup',1,440,40],[pot,'pickup',1,2200,200],[tube,'post',1,1835,167],
+    [tube,'post',2,2275,207],[tube,'pickup',2,880,80],[pot,'pickup',2,4400,400]
   ]){
     const f=fixture(),body={...purchase(offer,mode),quantity};const response=await f.handler(post(body));assert.equal(response.status,200);
     const data=await response.json();assert.match(data.url,/^https:\/\/checkout.stripe.com\/[cg]\/pay\/cs_/);
     assert.deepEqual(Object.keys(data),['url']);const order=[...f.orders.values()][0];assert.equal(order.total_cents,total);
     const parameters=cartCheckoutParameters(order,config.siteUrl,config.integrationIdentifier);
-    assert.equal(parameters.metadata.order_version,'3');
+    assert.equal(parameters.metadata.order_version,'4');
     assert.equal(parameters.line_items[0].quantity,quantity);
     assert.equal(parameters.line_items[0].price_data.unit_amount,offer.priceCents);
     const session=f.sessions.get(order.stripe_session_id);
@@ -168,7 +168,7 @@ test('resolved inclusive rate is validated, saved and used on every Stripe line'
   assert.equal(wrong.orders.size,0);assert.equal(wrong.calls.created,0);
 });
 test('a stale or inconsistent database response cannot start a new payment',async()=>{
-  for(const patch of [{version:2},{tax_mode:'au_gst_exclusive'},{stripe_livemode:true},{stripe_tax_rate_id:'txr_old'},{total_cents:2275}]){
+  for(const patch of [{version:2},{version:3},{pricing_version:null},{tax_mode:'au_gst_exclusive'},{stripe_livemode:true},{stripe_tax_rate_id:'txr_old'},{total_cents:2195}]){
     const f=fixture(),begin=f.db.beginCartOrder;
     f.db.beginCartOrder=async(...args)=>{
       const result=await begin(...args);
@@ -185,30 +185,30 @@ test('Dashboard manual GST rates may have null type but must retain every explic
   validateGstTaxRate(dashboardRate,config.gstTaxRateId,false);
   const f=fixture();f.stripe.retrieveTaxRate=async()=>dashboardRate;
   assert.equal((await f.handler(post({...purchase(),quantity:3}))).status,200);
-  assert.equal([...f.sessions.values()][0].amount_total,2595);
+  assert.equal([...f.sessions.values()][0].amount_total,2715);
   for(const changed of [{country:'NZ'},{percentage:0},{percentage:9},{display_name:'Tax'},
     {livemode:true},{inclusive:false},{active:false},{id:'txr_other'},{tax_type:'sales_tax'},{tax_type:'vat'},{tax_type:undefined}]) {
     assert.throws(()=>validateGstTaxRate({...dashboardRate,...changed},config.gstTaxRateId,false));
   }
 });
-test('three posted tubes charge 25.95 including 2.36 GST with rounding per extended line',async()=>{
+test('three posted tubes charge 27.15 including 2.47 GST with rounding per extended line',async()=>{
   const f=fixture();const body={...purchase(),quantity:3};assert.equal((await f.handler(post(body))).status,200);
-  const order=[...f.orders.values()][0];assert.equal(order.subtotal_cents,2359);assert.equal(order.tax_cents,236);assert.equal(order.total_cents,2595);
-  assert.equal(order.line_items[0].tax_cents,109);assert.equal(order.shipping_gst_cents,127);
-  assert.equal([...f.sessions.values()][0].total_details.amount_tax,236);
+  const order=[...f.orders.values()][0];assert.equal(order.subtotal_cents,2468);assert.equal(order.tax_cents,247);assert.equal(order.total_cents,2715);
+  assert.equal(order.line_items[0].tax_cents,120);assert.equal(order.shipping_gst_cents,127);
+  assert.equal([...f.sessions.values()][0].total_details.amount_tax,247);
 });
-test('two separate tubestock lines retain both prices; mismatched tax rounding cannot open checkout',async()=>{
+test('two separate tubestock lines retain both prices; mismatched included GST cannot open checkout',async()=>{
   const items=offers.filter(o=>o.size==='tubestock').slice(0,2).map(o=>({itemId:o.itemId,quantity:1}));
-  const body={pricingVersion:3,items,fulfilment:'post',requestId:randomUUID()};
+  const body={pricingVersion:4,items,fulfilment:'post',requestId:randomUUID()};
   const f=fixture();
   assert.equal((await f.handler(post(body))).status,200);
   const session=[...f.sessions.values()][0];
-  assert.equal(session.amount_total,2195);
-  assert.equal(session.total_details.amount_tax,199); // 36 + 36 + 127 cents
+  assert.equal(session.amount_total,2275);
+  assert.equal(session.total_details.amount_tax,207); // 40 + 40 + 127 cents
   const bad=fixture(),create=bad.stripe.createSession;
   bad.stripe.createSession=async(...args)=>{
     const session=await create(...args);
-    session.total_details.amount_tax=Math.round(session.amount_total/11);
+    session.total_details.amount_tax--;
     return session;
   };
   const response=await bad.handler(post(body));
@@ -216,7 +216,7 @@ test('two separate tubestock lines retain both prices; mismatched tax rounding c
   assert.equal([...bad.orders.values()][0].stripe_session_id,null);
 });
 test('real PurchaseController, trusted offers, database and Stripe agree on gross checkout totals', async () => {
-  for (const [size, quantity, fulfilment, expected] of [['tubestock', 3, 'post', 2595], ['14cm', 2, 'pickup', 4000]]) {
+  for (const [size, quantity, fulfilment, expected] of [['tubestock', 3, 'post', 2715], ['14cm', 2, 'pickup', 4400]]) {
     const f = fixture();
     const redirected = [];
     const controller = new PurchaseController({
@@ -243,7 +243,7 @@ test('real PurchaseController, trusted offers, database and Stripe agree on gros
     if (size === '14cm') {
       controller.chooseFulfilment('post');
       assert.equal(controller.state.fulfilment, 'pickup');
-      assert.equal(orderTotalCents(controller.state), 4000);
+      assert.equal(orderTotalCents(controller.state), 4400);
       assert.equal(f.calls.created, 1);
       assert.equal((await f.handler(post({ ...purchase(pot, 'post'), quantity }))).status, 409);
       assert.equal(f.calls.created, 1);
@@ -252,7 +252,7 @@ test('real PurchaseController, trusted offers, database and Stripe agree on gros
 });
 test('real multi-species cart and Stripe agree on one 13.95 postage charge and mixed-cart pickup',async()=>{
   const other=offers.find(o=>o.size==='tubestock'&&o.scientificName!==tube.scientificName);
-  for(const [secondOffer,expected,mode] of [[other,3395,'post'],[pot,5200,'pickup']]) {
+  for(const [secondOffer,expected,mode] of [[other,3595,'post'],[pot,5720,'pickup']]) {
     const f=fixture();let redirected=0;
     const controller=new PurchaseController({endpoint:'https://example.supabase.co/functions/v1/plant-commerce',makeId:randomUUID,
       fetcher:(url,options)=>f.handler(new Request(url,{...options,headers:{...options.headers,Origin:config.siteUrl}})),onRedirect:()=>redirected++});
@@ -264,16 +264,16 @@ test('real multi-species cart and Stripe agree on one 13.95 postage charge and m
     assert.equal(await controller.checkout(),true);assert.equal(redirected,1);
     const order=[...f.orders.values()][0],session=[...f.sessions.values()][0];
     assert.equal(order.line_items.length,2);assert.equal(order.total_cents,expected);assert.equal(session.amount_total,expected);
-    assert.equal(session.metadata.order_version,'3');assert.equal(session.metadata.cart_hash,order.cart_hash);
+    assert.equal(session.metadata.order_version,'4');assert.equal(session.metadata.cart_hash,order.cart_hash);
     assert.equal(f.calls.lastParameters.line_items.length,mode==='post'?3:2);
   }
 });
 test('cart validation rejects duplicate/tampered/oversized lines and respects the 100 Stripe line maximum',async()=>{
   const items=offers.filter(o=>o.size==='tubestock').slice(0,99).map(o=>({itemId:o.itemId,quantity:1}));
-  const body={pricingVersion:3,items,fulfilment:'post',requestId:randomUUID()};
+  const body={pricingVersion:4,items,fulfilment:'post',requestId:randomUUID()};
   const f=fixture();assert.equal((await f.handler(post(body))).status,200);assert.equal(f.calls.lastParameters.line_items.length,100);
-  assert.equal([...f.orders.values()][0].total_cents,40995);
-  assert.equal([...f.sessions.values()][0].total_details.amount_tax,99*36+127);
+  assert.equal([...f.orders.values()][0].total_cents,44955);
+  assert.equal([...f.sessions.values()][0].total_details.amount_tax,99*40+127);
   for(const invalid of [[],[items[0],items[0]],[{...items[0],priceCents:1}],[{...items[0],quantity:101}],items.concat(items[0])]) {
     const g=fixture();assert.equal((await g.handler(post({...body,items:invalid,requestId:randomUUID()}))).status,400);assert.equal(g.calls.created,0);
   }
@@ -314,7 +314,7 @@ test('webhook verifies signature, ignores foreign app, waits for actual paid sta
   session.collected_information={shipping_details:{name:'Example',address:{country:'AU',line1:'Example street'}}};
   const paid={...event,id:'evt_paid',type:'checkout.session.async_payment_succeeded'};
   assert.equal((await webhook(request(paid))).status,200);assert.equal(order.status,'paid');
-  assert.equal(f.calls.lastEvent.subtotalCents,1995);assert.equal(f.calls.lastEvent.taxCents,200);assert.equal(f.calls.lastEvent.totalCents,2195);
+  assert.equal(f.calls.lastEvent.subtotalCents,2068);assert.equal(f.calls.lastEvent.taxCents,207);assert.equal(f.calls.lastEvent.totalCents,2275);
   assert.equal((await webhook(request(paid))).status,200);assert.equal(f.calls.applied,2);
   const hash=session.metadata.cart_hash;session.metadata.cart_hash='0'.repeat(64);
   assert.equal((await webhook(request({...paid,id:'evt_wrong_cart'}))).status,500);assert.equal(f.calls.applied,2);session.metadata.cart_hash=hash;
@@ -359,6 +359,31 @@ for(const version of [1,2]){
     assert.deepEqual(old,before);assert.equal(f.calls.applied,1);assert.equal(f.calls.created,0);
   });
 }
+test('a pending v3 payment retains its original inclusive prices and recorded GST after the v4 release',async()=>{
+  const f=fixture(),id=randomUUID(),sessionId='cs_test_'+id.replaceAll('-','');
+  const old={id,request_id:randomUUID(),pricing_version:null,tax_mode:'au_gst_inclusive',stripe_tax_rate_id:'txr_original',
+    fulfilment:'pickup',stripe_livemode:false,status:'pending',stripe_session_id:sessionId,cart_hash:'b'.repeat(64),
+    line_items:[tube,pot].map((offer,i)=>({item_id:offer.itemId,scientific_name:offer.scientificName,plant_size:offer.size,
+      quantity:1,unit_price_cents:i?2000:400,tax_cents:i?182:36,total_cents:i?2000:400})),
+    shipping_cents:0,shipping_gst_cents:0,subtotal_cents:2182,tax_cents:218,total_cents:2400};
+  const session={id:sessionId,mode:'payment',currency:'aud',livemode:false,client_reference_id:id,
+    metadata:{application:'plants-of-place',order_id:id,order_version:'3',cart_hash:old.cart_hash},
+    amount_subtotal:2400,amount_total:2400,total_details:{amount_tax:218,amount_discount:0,amount_shipping:0},
+    payment_status:'paid',status:'complete'};
+  f.orders.set(old.request_id,old);f.sessions.set(sessionId,session);
+  const webhook=createWebhookHandler({db:f.db,stripe:f.stripe,config});
+  const deliver=()=>webhook(new Request('https://api.invalid/webhook',{method:'POST',headers:{'stripe-signature':'valid'},
+    body:JSON.stringify({id:'evt_old_inclusive',type:'checkout.session.completed',livemode:false,data:{object:session}})}));
+  assert.equal((await readReturn(f,sessionId)).body.status,'pending');
+  session.metadata.order_version='4';
+  assert.equal((await deliver()).status,500);assert.equal(f.calls.applied,0);
+  session.metadata.order_version='3';
+  assert.equal((await deliver()).status,200);assert.equal((await deliver()).status,200);
+  assert.equal(f.calls.created,0);assert.equal(f.calls.applied,1);assert.equal(f.calls.requestedRate,undefined);
+  const result=await readReturn(f,sessionId);
+  assert.equal(result.body.status,'paid');assert.equal(result.body.totalCents,2400);assert.equal(result.body.taxCents,218);
+  assert.deepEqual(old.line_items.map(l=>l.unit_price_cents),[400,2000]);
+});
 test('positive-price orders never treat no_payment_required as paid; expired and failed remain unpaid', () => {
   assert.equal(sessionOutcome({payment_status:'no_payment_required',status:'complete'},'checkout.session.completed'),'pending');
   assert.equal(sessionOutcome({payment_status:'unpaid',status:'expired'},'checkout.session.expired'),'expired');
@@ -373,6 +398,6 @@ test('return page reads only verified recorded orders, exposes no PII, and canno
   assert.deepEqual((await status('cs_test_abcdefghijklmnopqrstuvwxyz')).body,{status:'unknown'});
   assert.equal(f.calls.applied,0);
   order.status='paid';order.customer_email='private@example.invalid';order.customer_name='Private name';order.shipping_details={address:'Private address'};
-  const data=(await status(session)).body;assert.equal(data.status,'paid');assert.equal(data.fulfilment,'pickup');assert.equal(data.totalCents,800);assert.equal(data.taxCents,73);assert.equal(data.items.length,1);assert.equal(data.requestId,order.request_id);
+  const data=(await status(session)).body;assert.equal(data.status,'paid');assert.equal(data.fulfilment,'pickup');assert.equal(data.totalCents,880);assert.equal(data.taxCents,80);assert.equal(data.items.length,1);assert.equal(data.requestId,order.request_id);
   assert.doesNotMatch(JSON.stringify(data),/Private|private@example|stripe_session|customer|address/);assert.equal(f.calls.applied,0);
 });

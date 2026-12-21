@@ -35,7 +35,7 @@ const LICENCES = {
 const nameKey = v => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase();
 const slugify = v => nameKey(v).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const money = cents => '$' + (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
+const money = cents => '$' + (cents / 100).toFixed(2);
 const jsonld = obj => '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
 
 const LAYER_ORDER = ['canopy', 'sub-canopy', 'mid-storey', 'shrub', 'ground', 'herb'];

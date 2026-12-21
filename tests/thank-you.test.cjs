@@ -68,6 +68,20 @@ test('only the verified paid response supplies the included GST and total', asyn
   assert.equal(mixed.elements.gst.textContent, 'Includes $0.72 GST');
 });
 
+test('the current price change preserves historic payments and only displays recorded GST', async () => {
+  for (const [totalCents, taxCents, total, tax] of [
+    [2200, 200, '$22.00', '$2.00'],
+    [440, 40, '$4.40', '$0.40'],
+    [2000, 182, '$20.00', '$1.82'],
+    [400, 36, '$4.00', '$0.36']
+  ]) {
+    const size = totalCents < 1000 ? 'tubestock' : '14cm';
+    const { elements } = await render({ ...paid, totalCents, taxCents, items: [{ ...paid.items[0], size }] });
+    assert.equal(elements.total.textContent, total);
+    assert.equal(elements.gst.textContent, 'Includes ' + tax + ' GST');
+  }
+});
+
 test('older pages and missing or malformed tax details still allow a paid confirmation', async () => {
   const older = await render(paid, { oldPage: true });
   assert.equal(older.elements.summary.hidden, false);

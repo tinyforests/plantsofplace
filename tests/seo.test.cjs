@@ -48,20 +48,20 @@ test('plant pages link to the exact catalogue preorder and match published price
 });
 
 test('homepage, preorder controls, all plant pages and search metadata agree on final prices', () => {
-  assert.ok(read('index.html').includes('"priceRange":"$4–$20"'));
+  assert.ok(read('index.html').includes('"priceRange":"$4.40–$22.00"'));
   const catalogue = read('catalogue.html');
-  assert.match(catalogue, /value="tubestock".*<b>\$4<\/b>/);
-  assert.match(catalogue, /value="14cm".*<b>\$20<\/b>/);
+  assert.match(catalogue, /value="tubestock".*<b>\$4\.40<\/b>/);
+  assert.match(catalogue, /value="14cm".*<b>\$22\.00<\/b>/);
   assert.match(catalogue, /<small>Includes GST<\/small>/);
   assert.ok(catalogue.includes('Tubestock postage is $13.95 for the whole order.'));
   for (const rel of walk('plants').filter(rel => rel !== 'plants/index.html')) {
     const html = read(rel);
-    assert.ok(html.includes('<b>Tubestock</b><div class="price">$4</div>'), rel);
-    assert.ok(html.includes('<b>14 cm pot</b><div class="price">$20</div>'), rel);
+    assert.ok(html.includes('<b>Tubestock</b><div class="price">$4.40</div>'), rel);
+    assert.ok(html.includes('<b>14 cm pot</b><div class="price">$22.00</div>'), rel);
     assert.ok(html.includes('Prices in AUD, including GST.'), rel);
-    assert.doesNotMatch(html, /\$4\.40|\$22\b/, rel);
+    assert.doesNotMatch(html, /\$4(?![\d.])|\$4\.00\b|\$20\b/, rel);
     const product = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.deepEqual(product.offers.map(o => [o.name, o.price, o.priceCurrency]),
-      [['Tubestock', '4.00', 'AUD'], ['14 cm pot', '20.00', 'AUD']], rel);
+      [['Tubestock', '4.40', 'AUD'], ['14 cm pot', '22.00', 'AUD']], rel);
   }
 });

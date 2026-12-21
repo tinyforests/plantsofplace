@@ -1,6 +1,6 @@
 # Plants of Place preorder backend
 
-## Version 3 release requirements
+## Version 4 release requirements
 
 This document describes the intended deployment and the checks needed before
 enabling it. It is not a record of a live release. The
@@ -19,8 +19,8 @@ below are useful for checking a single charge.
 
 | Charge | Net cents | GST cents | Customer cents |
 | --- | ---: | ---: | ---: |
-| Tubestock | 364 | 36 | **400** |
-| 14 cm pot | 1818 | 182 | **2000** |
+| Tubestock | 400 | 40 | **440** |
+| 14 cm pot | 2000 | 200 | **2200** |
 | Tubestock postage per posted cart | 1268 | 127 | **1395** |
 
 The 680 offers keep the existing IDs for the 340 approved taxa. Each cart
@@ -45,13 +45,11 @@ Net amounts equal the gross amounts less the allocated tax. The per-unit
 `taxCents`, `basePriceCents` and `unit_gst_cents` fields are informational.
 Summing those rounded unit figures can produce an incorrect order total.
 
-Verify rounding against the merchant's Stripe configuration in the matching
-mode. Two single tubes of different species collected together cost $8.00.
-Line rounding gives $0.72 GST and order rounding gives $0.73. Two of one tube
-on a single line give $0.73 in either mode. Three tubes on one line plus postage
-cost $25.95 including $2.36 GST. Three tubes on one line and two pots on
-another cost $52.00 collected, including $4.73 GST. The site must refuse a mismatched Checkout Session before
-redirecting the buyer.
+Keep the current rounding setting. Both methods agree for version 4 prices.
+Two tubestock plants collected together cost $8.80 including $0.80 GST.
+Three tubes plus postage cost $27.15 including $2.47 GST. Three tubes and two
+pots cost $57.20 collected, including $5.20 GST. The site must refuse a
+mismatched Checkout Session before redirecting the buyer.
 
 ## Configuration and rate verification
 
@@ -108,16 +106,18 @@ Apply the Counter identity schema before these migrations in timestamp order.
 | `20261208205753_plant_online_preorders.sql` | Version 1 single-item `plant_online_orders`, event deduplication and quotas. |
 | `20261209012802_plant_cart_orders.sql` | Version 2 `plant_cart_orders`, immutable cart lines and cart event handling. |
 | `20261219081500_plant_inclusive_cart.sql` | Extends the permitted cart tax modes and adds the service-only `plant_begin_inclusive_cart_order` RPC for version 3. |
+| `20261221081000_plant_cart_pricing_v4.sql` | Adds the nullable `pricing_version` marker and service-only `plant_begin_inclusive_cart_order_v4` RPC. |
 
 The new migration preserves existing tables, legacy RPCs, defaults, payment
-events and generated fields. New version 3 rows explicitly set
-`tax_mode=au_gst_inclusive`. Prior rows retain the original amounts, including
-the $18.65 postage on applicable single-item orders and $13.95 postage on
-version 2 carts. All versions share a request-ID lock. A version 3 request
+events and generated fields. New carts set `pricing_version=4` and
+`tax_mode=au_gst_inclusive`. Earlier carts keep a null version marker.
+Their tax mode identifies version 2 (exclusive) or version 3 (inclusive).
+Version 3 sessions keep the previous $4 and $20 plant prices. All versions
+share a request-ID lock and the existing cart quotas. A version 4 request
 cannot claim an ID used by an earlier order. A retry must match the original
 lines, fulfilment, mode, verified rate and rounding method.
 
-For version 3, `line_items` stores the item ID, exact name, size, quantity,
+For versions 3 and 4, `line_items` stores the item ID, exact name, size, quantity,
 **gross** `unit_price_cents`, informational `unit_gst_cents`, net
 `subtotal_cents`, allocated `tax_cents`, gross `total_cents` and
 `round_per_order`. Version 2 stored the unit price **before** GST.
@@ -133,7 +133,7 @@ changes are outside the read-only preorder queue.
 
 ## Public API and retry behaviour
 
-`GET /plant-commerce?plant=<exact scientific name>` returns `pricingVersion: 3`,
+`GET /plant-commerce?plant=<exact scientific name>` returns `pricingVersion: 4`,
 `enabled`, `offers` and, when enabled, `postageCents: 1395`,
 `postageBaseCents: 1268` and `postageTaxCents: 127`. Disabled responses have
 no offers and null postage. The server resolves item IDs and prices from the
@@ -144,14 +144,14 @@ offer ID and a unique UUID v4 per new request.
 
 ```json
 {
-  "pricingVersion": 3,
+  "pricingVersion": 4,
   "items": [{ "itemId": "pop-74d8b171e9cab7736889f349", "quantity": 2 }],
   "fulfilment": "pickup",
   "requestId": "12345678-1234-4567-89ab-123456789012"
 }
 ```
 
-The single-item shape also requires `pricingVersion: 3`. Missing or earlier
+The single-item shape also requires `pricingVersion: 4`. Missing or earlier
 versions receive `409 prices_changed`. Unavailable variants and conflicting
 requests return 409. Invalid input returns 400 and disabled checkout returns
 503. A successful response contains only the validated Stripe Checkout URL.
@@ -181,10 +181,10 @@ in `config.toml`. The webhook verifies the original request body and
 events. It retrieves the current Checkout Session and checks application,
 order ID, session ID, mode, AUD currency, discount, shipping, subtotal, GST
 and total against the stored order. Unversioned single-item events use the
-historical item identity. Version 2 and 3 carts require matching
+historical item identity. Version 2, 3 and 4 carts require matching
 `order_version` and `cart_hash`. Unknown versions are rejected.
 
-Version 3 uses inclusive Stripe prices. The session `amount_subtotal` and
+Versions 3 and 4 use inclusive Stripe prices. The session `amount_subtotal` and
 `amount_total` must both match stored gross cents. Earlier exclusive sessions
 use the stored net subtotal for `amount_subtotal`. For all versions the event
 handler passes net cents as `amount_total - total_details.amount_tax`.
@@ -213,7 +213,7 @@ deno check --config supabase/functions/deno.json supabase/functions/plant-commer
 deno test --config supabase/functions/deno.json supabase/tests/stripe-signature.test.ts
 ```
 
-Deploy the isolated functions and confirm both rounding cases, one posted
+Deploy the isolated webhook before checkout and confirm one posted
 cart and one mixed collection cart in the sandbox. Check that a stale client
 cannot open a payment, an unchanged retry reuses its session, a signed
 payment creates a single paid order and a duplicate event leaves it unchanged.
@@ -221,7 +221,9 @@ Verify the return page while pending, after payment and on cancellation. Check
 that mismatched totals block redirect and a bad signature cannot change an
 order. Confirm Counter's live queue excludes sandbox orders. Disable new
 sandbox sessions afterwards. Record the result before coordinating the new
-website, checkout and webhook release.
+release. Deploy the compatible live webhook before the live checkout and
+publish the version 4 website last. Keep webhook support for all versions
+through any rollback so pending payments can still settle.
 
 See [manual tax rates](https://docs.stripe.com/tax/tax-rates),
 [TaxRate fields](https://docs.stripe.com/api/tax_rates/object),

@@ -89,7 +89,7 @@
     return [...original, ...additions.values()].sort((a, b) => a.scientificName.localeCompare(b.scientificName, 'en-AU'));
   }
   const sizeName = size => size === '14cm' ? '14 cm pot' : 'Tubestock';
-  const sizePrice = cents => '$' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+  const sizePrice = cents => '$' + (cents / 100).toFixed(2);
   const studioPrices = plant => plant.studioSizes.map(item => sizeName(item.size) + ' ' + sizePrice(item.cents)).join(' · ');
   const stockText = value => value === true ? 'In stock at Auburn'
     : value === false ? 'Out of stock at Auburn' : 'Enquire about availability';

@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
-  const PRICING_VERSION = 3;
-  const PRICES = Object.freeze({ tubestock: 400, '14cm': 2000 });
+  const PRICING_VERSION = 4;
+  const PRICES = Object.freeze({ tubestock: 440, '14cm': 2200 });
   const PRICES_CHANGED = 'Plant prices have changed. Refresh the catalogue and check your cart before paying.';
   const POSTAGE_CENTS = 1395;
   const MAX_LINES = 99;
@@ -67,7 +67,7 @@
     const checkout = data.checkout && UUID.test(data.checkout.requestId) && data.checkout.fingerprint === fingerprint(items, fulfilment)
       ? { requestId: data.checkout.requestId, fingerprint: data.checkout.fingerprint, finished: data.checkout.finished === true,
           previousPricing: data.checkout.pricingVersion !== PRICING_VERSION } : null;
-    return { items, fulfilment, checkout };
+    return { items, fulfilment, checkout, repriced: items.length > 0 && !checkout && data.pricingVersion !== PRICING_VERSION };
   }
   function cartOrder(state) {
     if (!state.catalogueReady || !state.cart.length || state.cart.length > MAX_LINES || Object.keys(state.quantityErrors).length ||
@@ -108,6 +108,7 @@
         this.requestId = saved.checkout ? saved.checkout.requestId : null;
         this.requestFingerprint = saved.checkout ? saved.checkout.fingerprint : null;
         this.state.checkoutFinished = !!(saved.checkout && (saved.checkout.finished || saved.checkout.previousPricing));
+        if (saved.repriced) this.state.notice = 'Plant prices have changed. Please review the updated total before paying.';
         this.state.error = '';
         if (saved.checkout?.previousPricing) this.state.error = 'Your earlier checkout used different prices. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
         else if (this.state.checkoutFinished) this.state.error = 'This checkout has already finished. Check your Stripe receipt before ordering again. To start a new order, clear your cart and add your plants again.';
@@ -119,14 +120,14 @@
       try {
         const saved = savedCart(raw);
         if (this.state.catalogueReady) this.applyRestore(saved); else this.restore = saved;
-        this.state.notice = 'Your cart was updated in another tab.';
+        if (!saved.repriced) this.state.notice = 'Your cart was updated in another tab.';
       } catch (_) { this.state.error = 'A saved cart update couldn’t be read. Your current cart is still here.'; }
       this.emit();
     }
     persist() {
       if (!this.storage) { this.state.storageNotice = 'Your cart can’t be saved on this device. Keep this page open while choosing plants.'; return; }
       try {
-        this.storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, items: this.state.cart, fulfilment: this.state.fulfilment,
+        this.storage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, pricingVersion: PRICING_VERSION, items: this.state.cart, fulfilment: this.state.fulfilment,
           checkout: this.requestId ? { requestId: this.requestId, fingerprint: this.requestFingerprint, pricingVersion: PRICING_VERSION, finished: this.state.checkoutFinished } : null }));
       } catch (_) { this.state.storageNotice = 'Your cart can’t be saved on this device. Keep this page open while choosing plants.'; }
     }

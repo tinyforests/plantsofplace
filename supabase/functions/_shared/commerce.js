@@ -1,5 +1,6 @@
 // Pure handlers with injected Stripe/DB adapters, also exercised under Node.
 export const APPLICATION = 'plants-of-place';
+const PRICING_VERSION = 4;
 export const POSTAGE_CENTS = 1395;
 export const POSTAGE_BASE_CENTS = 1268;
 export const POSTAGE_TAX_CENTS = 127;
@@ -17,13 +18,13 @@ export function validatePurchase(body, offers) {
       !Number.isInteger(body.quantity) || body.quantity < 1 || body.quantity > 100) throw new PublicError('invalid_request');
   const offer = offers.find(o => o.itemId === body.itemId);
   if (!offer || !offer.preorder || !offer.fulfilment.includes(body.fulfilment)) throw new PublicError('offer_unavailable', 409);
-  const gross = offer.size === 'tubestock' ? 400 : offer.size === '14cm' ? 2000 : -1;
+  const gross = offer.size === 'tubestock' ? 440 : offer.size === '14cm' ? 2200 : -1;
   if (gross <= 0 || offer.priceCents !== gross || offer.taxCents !== Math.round(gross/11) || offer.basePriceCents !== gross - offer.taxCents) throw new Error('Invalid trusted offer');
   return { offer, quantity: body.quantity, fulfilment: body.fulfilment, requestId: body.requestId.toLowerCase() };
 }
 export function validateCartPurchase(body, offers) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) throw new PublicError('invalid_request');
-  if (body.pricingVersion !== 3) throw new PublicError('prices_changed', 409);
+  if (body.pricingVersion !== PRICING_VERSION) throw new PublicError('prices_changed', 409);
   const { pricingVersion, ...payload } = body;
   if (!Object.hasOwn(body, 'items')) {
     const single = validatePurchase(payload, offers);
@@ -70,12 +71,19 @@ export function checkoutParameters(order, siteUrl, integrationIdentifier) {
   }
   return params;
 }
+function cartVersion(order) {
+  // Historical rows predate the marker. A paid or pending cart keeps its
+  // original identity even when a later release uses the same GST mode.
+  if (order.pricing_version == null) return order.tax_mode === 'au_gst_inclusive' ? '3' : '2';
+  if (order.pricing_version === 4 && order.tax_mode === 'au_gst_inclusive') return '4';
+  throw new Error('Unknown cart pricing version');
+}
 export function cartCheckoutParameters(order, siteUrl, integrationIdentifier) {
   const first = order.line_items[0];
   const parameters = checkoutParameters({ ...order, ...first }, siteUrl, integrationIdentifier);
   const inclusive = order.tax_mode === 'au_gst_inclusive';
   const behavior = inclusive ? 'inclusive' : 'exclusive';
-  parameters.metadata = { application: APPLICATION, order_version: inclusive ? '3' : '2', order_id: order.id, cart_hash: order.cart_hash };
+  parameters.metadata = { application: APPLICATION, order_version: cartVersion(order), order_id: order.id, cart_hash: order.cart_hash };
   parameters.line_items = order.line_items.map(line => ({ quantity: line.quantity, tax_rates: [order.stripe_tax_rate_id], price_data: {
     currency: 'aud', unit_amount: line.unit_price_cents, tax_behavior: behavior,
     product_data: { name: line.scientific_name + ' — ' + (line.plant_size === '14cm' ? '14 cm pot' : 'Tubestock') + ' (preorder)' }
@@ -105,7 +113,7 @@ export function safeDiagnostic(error, phase) {
 export function validateSession(session, order, liveMode) {
   const inclusive = order.tax_mode === 'au_gst_inclusive';
   const identityMatches = order.cart_hash
-    ? session?.metadata?.order_version === (inclusive ? '3' : '2') && session?.metadata?.cart_hash === order.cart_hash
+    ? session?.metadata?.order_version === cartVersion(order) && session?.metadata?.cart_hash === order.cart_hash
     : !session?.metadata?.order_version && session?.metadata?.item_id === order.item_id;
   if (!session || session.mode !== 'payment' || session.currency !== 'aud' || session.livemode !== liveMode || order.stripe_livemode !== liveMode ||
       session.client_reference_id !== order.id || session.metadata?.application !== APPLICATION ||
@@ -176,13 +184,13 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
         return json({status:'paid',requestId:order.request_id,fulfilment:order.fulfilment,totalCents:order.total_cents,taxCents:order.tax_cents,items:lines.map(l=>({name:l.scientific_name,size:l.plant_size,quantity:l.quantity}))},200,cors);
       }
       if (!config.enabled) {
-        if (request.method === 'GET') return json({ enabled: false, pricingVersion: 3, offers: [], postageCents: null }, 200, cors);
+        if (request.method === 'GET') return json({ enabled: false, pricingVersion: PRICING_VERSION, offers: [], postageCents: null }, 200, cors);
         throw new PublicError('checkout_unavailable', 503);
       }
       if (request.method === 'GET') {
         const plant = new URL(request.url).searchParams.get('plant');
         if (!plant || plant.length > 120) throw new PublicError('invalid_plant');
-        return json({ enabled: true, pricingVersion: 3, offers: offers.filter(o => o.scientificName === plant), postageCents: POSTAGE_CENTS,
+        return json({ enabled: true, pricingVersion: PRICING_VERSION, offers: offers.filter(o => o.scientificName === plant), postageCents: POSTAGE_CENTS,
           postageBaseCents: POSTAGE_BASE_CENTS, postageTaxCents: POSTAGE_TAX_CENTS }, 200, cors);
       }
       if (!(request.headers.get('content-type') || '').startsWith('application/json')) throw new PublicError('invalid_content_type', 415);
@@ -197,7 +205,7 @@ export function createCommerceHandler({ offers, db, stripe, config, hashClient }
       phase = 'begin_order';
       const started = await db.beginCartOrder(purchase, await hashClient(request), config.liveMode, rateId);
       const order = started.order;
-      if (started.version !== 3 || order.tax_mode !== 'au_gst_inclusive' ||
+      if (started.version !== PRICING_VERSION || order.pricing_version !== PRICING_VERSION || order.tax_mode !== 'au_gst_inclusive' ||
           order.stripe_tax_rate_id !== rateId || order.stripe_livemode !== config.liveMode ||
           order.total_cents !== purchase.items.reduce((n, i) => n + i.offer.priceCents * i.quantity,
             purchase.fulfilment === 'post' ? POSTAGE_CENTS : 0)) throw new Error('Incorrect pricing version or amount');
@@ -250,10 +258,11 @@ export function createWebhookHandler({ db, stripe, config }) {
     if (eventSession?.metadata?.application !== APPLICATION) return json({ received: true });
     try {
       const version = eventSession.metadata.order_version;
-      if (version && !['2','3'].includes(version)) throw new Error('Unknown order version');
-      const isCart = version === '2' || version === '3';
+      if (version && !['2','3','4'].includes(version)) throw new Error('Unknown order version');
+      const isCart = Boolean(version);
       const order = await (isCart ? db.getCartOrder : db.getOrder)(eventSession.metadata.order_id);
       if (!order) throw new Error('Missing order');
+      if (isCart && version !== cartVersion(order)) throw new Error('Event/order version mismatch');
       const session = await stripe.retrieveSession(eventSession.id);
       validateSession(session, order, config.liveMode);
       // Retrieve current state rather than trust webhook arrival order.

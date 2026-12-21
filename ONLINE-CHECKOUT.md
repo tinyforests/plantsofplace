@@ -1,9 +1,9 @@
 # Online plant purchases
 
-## Version 3 pricing
+## Version 4 pricing
 
 This is the release plan for GST-inclusive plant preorders. The figures below
-are the acceptance criteria for version 3. The dated deployment records at the
+are the acceptance criteria for version 4. The dated deployment records at the
 end refer to earlier versions.
 
 All amounts are in Australian dollars. The price shown to the customer already
@@ -11,8 +11,8 @@ includes 10% GST. The following breakdowns apply to each charge on its own.
 
 | Charge | Before GST | GST included | Customer pays |
 | --- | ---: | ---: | ---: |
-| Tubestock | $3.64 | $0.36 | **$4.00** |
-| 14 cm pot | $18.18 | $1.82 | **$20.00** |
+| Tubestock | $4.00 | $0.40 | **$4.40** |
+| 14 cm pot | $20.00 | $2.00 | **$22.00** |
 | Tubestock postage per order | $12.68 | $1.27 | **$13.95** |
 
 All 340 approved taxa have two preorder sizes. The catalogue preserves the
@@ -34,37 +34,36 @@ See the [collection, delivery and returns policy](https://plantsofplace.com/orde
 
 | Cart | Fulfilment | Total including GST |
 | --- | --- | ---: |
-| One tubestock plant | Collection | $4.00 |
-| One 14 cm pot | Collection | $20.00 |
-| Three tubestock plants | Postage | $25.95 |
-| Five tubestock plants across two species | Postage | $33.95 |
-| Three tubestock plants and two 14 cm pots | Collection | $52.00 |
-| Two 14 cm pots | Collection | $40.00 |
+| One tubestock plant | Collection | $4.40 |
+| One 14 cm pot | Collection | $22.00 |
+| Three tubestock plants | Postage | $27.15 |
+| Five tubestock plants across two species | Postage | $35.95 |
+| Three tubestock plants and two 14 cm pots | Collection | $57.20 |
+| Two 14 cm pots | Collection | $44.00 |
 
 Stripe Checkout uses an active Australian manual GST rate with
 `inclusive=true` on every line, including postage. Keep automatic tax,
 additional shipping charges and discounts off. The browser shows “Includes GST”.
 The confirmation page uses the GST recorded for the paid order.
 
-Check the Stripe account's rounding with two different tubestock species,
-one of each, collected. Both methods charge $8.00. Rounding each extended line
-gives $0.72 GST. Rounding the whole order gives $0.73 GST. Choose
-`STRIPE_GST_ROUNDING=line` (default) or `order` to match the verified result.
-A second check with two tubes **on one line** should give $0.73 GST.
-Multiplying the rounded GST on one plant by its quantity can lose a cent.
+Keep the existing `STRIPE_GST_ROUNDING` setting. With version 4 prices,
+rounding by line and rounding by order agree. Two tubestock plants collected
+together cost $8.80 including $0.80 GST. Three posted plants cost $27.15
+including $2.47 GST. Existing Stripe sessions for version 3 keep their
+original $4.00 and $20.00 prices and the GST recorded against that cart.
 The [backend notes](supabase/README.md) describe the stored amounts and
 validation rules.
 
 ## Cart and confirmation behaviour
 
-- The catalogue fetches prices from `plant-commerce`. Version 3 requires
-  `pricingVersion: 3` in the offers response and every checkout request.
+- The catalogue fetches prices from `plant-commerce`. Version 4 requires
+  `pricingVersion: 4` in the offers response and every checkout request.
   The browser rechecks every saved plant and price before continuing. A stale
   request receives `409 prices_changed`. Refresh the catalogue and review the cart.
 - Saved selections use current prices. If an older checkout may already have
   taken payment, check the Stripe receipt before starting a new order. The site
   keeps the earlier cart for review and prevents reuse of its payment request.
-  An unchanged version 3 cart reuses its request ID on a retry.
+  An unchanged version 4 cart reuses its request ID on a retry.
 - Customers can order without a Counter account. Only the signed Stripe webhook
   can record payment. A session ID or browser return alone cannot mark an order paid.
 - Successful Checkout redirects to
@@ -84,18 +83,17 @@ These steps describe deployment and verification. Record the actual outcome
 separately, including the tested rounding mode, signed webhook result and
 deployed revisions.
 
-1. Confirm the Counter identity and existing preorder migrations in project
-   `etusezzqkjvbyackadag`. Apply
-   `supabase/migrations/20261219081500_plant_inclusive_cart.sql` after
-   `20261208205753_plant_online_preorders.sql` and
-   `20261209012802_plant_cart_orders.sql`. Preserve older rows and webhook support.
+1. Confirm all three existing preorder migrations in project
+   `etusezzqkjvbyackadag`. Apply only the new migration
+   `supabase/migrations/20261221081000_plant_cart_pricing_v4.sql`. Leave
+   older order functions in place. Existing orders keep their original prices.
 2. Review the [backend configuration](supabase/README.md). Keep keys in
    Supabase Edge Function Secrets. Use separate test and live credentials and
    verify the inclusive 10% Australian GST rate in the correct account.
    `TAX_MODE=au_gst_inclusive` is preferred. The previous configuration can
    remain during transition only if a matching inclusive rate can be resolved.
    A missing or invalid rate must prevent a new checkout.
-3. Deploy isolated test functions first. Verify both rounding cases above,
+3. Update the test webhook before the test checkout. Verify totals for
    posted and collected carts, rejected posted pots, stale requests, duplicate
    submissions, a delayed signed event, and a cancelled return. Confirm paid
    sandbox orders stay outside Counter's live queue. Keep the production route
@@ -107,10 +105,10 @@ deployed revisions.
    local asset hashes on `thank-you.html` separately when they change.
    Run `node --test tests/*.test.cjs` and the backend suite. Check 375 px and
    desktop widths, plant links, both size controls and a restored mixed cart.
-5. Publish the confirmation page before switching the Checkout success URL.
-   Deploy compatible webhooks before allowing version 3 orders. Coordinate
-   checkout and public catalogue changes so stale browsers cannot check out on
-   older terms. Keep processing signed events during any pause in new orders.
+5. Deploy `plant-checkout-webhook` with support for versions 1–4 before
+   `plant-commerce`. Then publish the version 4 catalogue. Until the new
+   catalogue loads, older checkout requests receive `409 prices_changed`.
+   Keep the updated webhook active even if the storefront is rolled back.
    Check the live endpoint's version, offered prices and postage, then verify
    the catalogue, cart and hosted Stripe totals without submitting a live payment.
 6. Preserve the GitHub Pages `main` branch source at the repository root and
@@ -125,7 +123,7 @@ history. Investigate the configured mode and server checks before reopening.
 
 ## Earlier releases and evidence
 
-The following records are historical. They do not establish that version 3 has
+The following records are historical. They do not establish that version 4 has
 been deployed or tested against Stripe.
 
 ### Single-item preorders, 9 December 2026

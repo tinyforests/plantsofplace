@@ -24,6 +24,8 @@ const offers = JSON.parse(fs.readFileSync(path.join(ROOT, 'supabase/functions/_s
 const retired = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/retired-plant-routes.json'), 'utf8'));
 const retiredCommunities = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/retired-community-routes.json'), 'utf8'));
 const growingGuides = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/plant-growing-guides.json'), 'utf8'));
+// Packs sold in the courtyard, by EVC code. A plant outside the preorder range is listed without a link.
+const packs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/plant-packs.json'), 'utf8'));
 // Plant photos: commercially usable licences only (CC0, CC BY, CC BY-SA), credited per photo.
 const IMG_FILE = path.join(ROOT, 'data/plant-images.json');
 const images = fs.existsSync(IMG_FILE) ? JSON.parse(fs.readFileSync(IMG_FILE, 'utf8')).photos : {};
@@ -56,7 +58,7 @@ const LAYER_NOUN = { canopy: 'canopy tree', 'sub-canopy': 'sub-canopy plant', 'm
 // Descriptions only where the studio has already written them (homepage copy).
 const EVC_DESC = {
   47: 'The moist, fertile forest of the eastern gully slopes — Hawthorn, Kew, Surrey Hills. A peppermint-and-stringybark canopy over a grassy, lily-rich floor. One of the leafiest communities Melbourne ever grew.',
-  55: 'The open woodland of the volcanic plains — widely spaced Yellow Box and Grey Box over a sea of Kangaroo Grass and lilies. Drier, sunnier, and one of the most cleared communities in the state.'
+  55: 'The open woodland of the volcanic plains — widely spaced River Red Gums over a sea of Kangaroo Grass and small herbs. Drier, sunnier, and one of the most cleared communities in the state.'
 };
 
 // ---------- model ----------
@@ -361,6 +363,21 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
 }
 
 // ---------- community pages ----------
+const PACK_CSS = ".pack{border:1px solid currentColor;padding:28px clamp(18px,4vw,36px);margin:34px 0}.pack h2{margin:0 0 12px}.pack p{max-width:60ch}.pack ul{list-style:none;margin:18px 0;padding:0;columns:2 280px;column-gap:40px}.pack li{display:flex;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(44,53,38,.2);break-inside:avoid}.pack li b{width:1.2em}.pack li a{color:inherit}.pack .n,.pack .s{display:block}.pack .s{font-family:IBM Plex Mono,monospace;color:var(--soil-70);font-size:.8rem}";
+function packSection(e) {
+  const pack = packs[e.code];
+  if (!pack) return '';
+  const total = pack.plants.reduce((n, [count]) => n + count, 0);
+  const row = ([count, common, sci]) => {
+    const p = plants.find(x => x.sci === sci);
+    const name = `<span class="n">${esc(common)}</span><span class="s">${esc(sci)}</span>`;
+    return `<li><b>${count}</b>${p ? `<a href="${plantURL(p)}">${name}</a>` : `<span>${name}</span>`}</li>`;
+  };
+  return `<style>${PACK_CSS}</style><section class="pack" id="pack" aria-labelledby="pack-title"><h2 id="pack-title">${esc(pack.title)}</h2>
+<p>${total} little plants that belong together, enough for ${esc(pack.area)}. <strong>${money(pack.priceCents)} inc GST.</strong></p>
+<ul>${pack.plants.map(row).join('')}</ul>
+<p>Packs are made up in the courtyard at 140 Auburn Road, Hawthorn. <a href="mailto:hello@gardenerandson.com?subject=Plains%20Grassy%20Woodland%20pack">Ask us when the next ones are ready</a>.</p></section>`;
+}
 for (const e of evcs) {
   const byLayer = new Map();
   for (const p of e.plants.slice().sort((a, b) => a.common.localeCompare(b.common))) {
@@ -373,7 +390,7 @@ for (const e of evcs) {
   const hero = crumbs([['Plants of Place', '/'], ['Plant communities', '/communities/'], [e.name, null]]) +
     `<span class="eyebrow">EVC ${esc(e.code)} · Plant community</span><h1>${esc(e.name)}</h1>
 <p class="lede">${desc ? esc(desc) + ' ' : ''}The ${esc(e.name)} planting palette: ${e.plants.length} indigenous plants, from ${esc(layers[0][1].label.toLowerCase())} to ${esc(layers[layers.length - 1][1].label.toLowerCase())}.</p>`;
-  const body = `<section class="prose"><p>Ecological vegetation classes (EVCs) describe the plant communities that grew across Victoria before clearing. If your garden sits in ${esc(e.name)} (EVC ${esc(e.code)}), these are the plants that belong there. <a href="https://findmyevc.com">Check your address on Find My EVC</a>.</p></section>` +
+  const body = `<section class="prose"><p>Ecological vegetation classes (EVCs) describe the plant communities that grew across Victoria before clearing. If your garden sits in ${esc(e.name)} (EVC ${esc(e.code)}), these are the plants that belong there. <a href="https://findmyevc.com">Check your address on Find My EVC</a>.</p></section>` + packSection(e) +
     layers.map(([, g]) => `<section aria-label="${esc(g.label)}"><h3>${esc(g.label)} · ${g.plants.length}</h3><ul class="links">${g.plants.map(plantLi).join('')}</ul></section>`).join('') +
     `<section><a class="cta" href="/catalogue.html?q=${encodeURIComponent('EVC ' + e.code + ' ' + e.name)}">Preorder plants for ${esc(e.name)} →</a></section>`;
   write(`communities/${e.slug}/index.html`, page({

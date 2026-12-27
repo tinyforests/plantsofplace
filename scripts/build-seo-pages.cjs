@@ -122,8 +122,8 @@ const ORG = {
   geo: { '@type': 'GeoCoordinates', latitude: -37.8229131, longitude: 145.0448035 },
   hasMap: MAP_URL,
   openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sunday'], opens: '10:00', closes: '15:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '13:00' }
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '10:00', closes: '15:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Saturday', 'Sunday'], opens: '10:00', closes: '14:00' }
   ],
   areaServed: { '@type': 'Country', name: 'Australia' },
   hasMerchantReturnPolicy: {"@type":"MerchantReturnPolicy","merchantReturnLink":"https://plantsofplace.com/ordering/#returns"}
@@ -231,7 +231,7 @@ ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n
 <footer><div class="wrap">
 <div class="cols">
 <div><h4>Plants of Place</h4><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
-<div><h4>Visit our Hawthorn nursery</h4><p>140 Auburn Road<br>Hawthorn VIC 3122</p><p><a href="tel:+61406059866">0406 059 866</a><br>Mon–Fri &amp; Sun: 10 am–3 pm<br>Saturday: 9 am–1 pm</p><p><a href="${esc(DIRECTIONS_URL)}">Get directions →</a><br><a href="/#visit">Visiting and collection details</a></p></div>
+<div><h4>Visit our Hawthorn nursery</h4><p>140 Auburn Road<br>Hawthorn VIC 3122</p><p><a href="tel:+61406059866">0406 059 866</a><br>Mon–Fri: 10 am–3 pm<br>Sat &amp; Sun: 10 am–2 pm</p><p><a href="${esc(DIRECTIONS_URL)}">Get directions →</a><br><a href="/#visit">Visiting and collection details</a></p></div>
 <div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="/ordering/">Delivery, collection &amp; returns</a></li></ul></div>
 <div><h4>The ecosystem</h4><ul><li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li><li><a href="https://findmyevc.com">Find My EVC</a></li><li><a href="https://ecologicalregistry.org">Ecological Registry</a></li><li><a href="https://guide.gardenerandson.com">Field Guide</a></li></ul></div>
 </div>

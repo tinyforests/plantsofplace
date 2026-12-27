@@ -30,9 +30,9 @@ test('studio listings join the alphabetical catalogue once and keep ecological t
   const merged = mergeListings(taxa, [
     row(), row(' BANKSIA  blechnifolia ', [tube, pot]), row('  THEMEDA  triandra '), row('Banksia blechnifolia s.l.')
   ]);
-  assert.equal(taxa.length, 340);
+  assert.equal(taxa.length, 227);
   assert.equal(JSON.stringify(taxa), original);
-  assert.equal(merged.length, 342);
+  assert.equal(merged.length, 229);
   assert.equal(findPlant(merged, 'Themeda triandra'), findPlant(taxa, 'Themeda triandra'));
   assert.deepEqual(merged, merged.slice().sort((a, b) => a.scientificName.localeCompare(b.scientificName, 'en-AU')));
   const selected = findPlant(merged, plantParameter(new URL(catalogueURL(name)).search).name);

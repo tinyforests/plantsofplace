@@ -21,6 +21,8 @@ const SITE = 'https://plantsofplace.com';
 const TODAY = new Date().toISOString().slice(0, 10);
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/email-species.json'), 'utf8'));
 const offers = JSON.parse(fs.readFileSync(path.join(ROOT, 'supabase/functions/_shared/offers.json'), 'utf8'));
+const retired = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/retired-plant-routes.json'), 'utf8'));
+const retiredCommunities = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/retired-community-routes.json'), 'utf8'));
 const growingGuides = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/plant-growing-guides.json'), 'utf8'));
 // Plant photos: commercially usable licences only (CC0, CC BY, CC BY-SA), credited per photo.
 const IMG_FILE = path.join(ROOT, 'data/plant-images.json');
@@ -82,7 +84,7 @@ const slugs = new Set(plants.map(p => p.slug));
 if (slugs.size !== plants.length) throw new Error('Duplicate plant slug');
 // Check curated content before replacing any generated pages.
 for (const [scientificName, guide] of Object.entries(growingGuides)) {
-  if (!plants.some(p => p.sci === scientificName)) throw new Error('Unknown growing-guide plant: ' + scientificName);
+  if (!plants.some(p => p.sci === scientificName) && !retired.some(p => p.scientificName === scientificName)) throw new Error('Unknown growing-guide plant: ' + scientificName);
   for (const field of ['summary', 'size', 'light', 'soil', 'flowering', 'care']) {
     if (typeof guide[field] !== 'string' || !guide[field].trim()) throw new Error(`Missing ${field} in growing guide for ${scientificName}`);
   }
@@ -269,7 +271,7 @@ for (const dir of ['plants', 'communities', 'credits']) fs.rmSync(path.join(ROOT
 
 // ---------- plant pages ----------
 for (const p of plants) {
-  const layer = p.layers[0];
+  const layer = p.layers[0] || {key:'unknown',label:'Layer to confirm'};
   const noun = LAYER_NOUN[layer.key] || 'plant';
   const n = p.evcs.length;
   const nameFull = p.common === p.sci ? p.sci : `${p.common} (${p.sci})`;
@@ -277,7 +279,7 @@ for (const p of plants) {
   const title = (p.common === p.sci ? p.sci : `${p.common} (${p.sci})`) + ' | Plants of Place';
   const tube = p.offers.find(o => o.size === 'tubestock');
   const pot = p.offers.find(o => o.size === '14cm');
-  let description = `${nameFull}: an indigenous ${noun} of Victoria, found in ${n === 1 ? evcNames[0] : n + ' plant communities'}. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn, Melbourne.`;
+  let description = `${nameFull}: an indigenous ${noun} of Victoria, ${n ? 'listed in ' + (n === 1 ? evcNames[0] : n + ' plant communities') : 'in our supplier preorder range'}. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn, Melbourne.`;
   if (description.length > 160) description = `${nameFull}: indigenous ${noun} of Victoria. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn.`;
   if (p.guide) description = `${nameFull}: growing guide, size, light, soil and care. Preorder for collection in Hawthorn, Melbourne.`;
 
@@ -291,11 +293,11 @@ for (const p of plants) {
     pot && `<div class="offer"><b>14 cm pot</b><div class="price">${money(pot.priceCents)}</div><small>Collect from our Auburn studio, 140 Auburn Road, Hawthorn.</small></div>`
   ].filter(Boolean).join('');
 
-  const heroText = `<span class="eyebrow">${esc(p.layers.map(l => l.label).join(' · '))} · Indigenous to Victoria</span>
+  const heroText = `<span class="eyebrow">${esc(p.layers.map(l => l.label).join(' · '))} · Victorian native and indigenous range</span>
 <h1>${esc(p.common)}</h1>
 ${p.common !== p.sci ? `<p class="sci">${esc(p.sci)}</p>` : ''}
 ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.slice(1)))}.</p>` : ''}
-<p class="lede">${p.guide ? esc(p.guide.summary) : `${esc(nameFull)} is a ${esc(noun)} indigenous to Victoria. It belongs to ${n === 1 ? 'the ' + esc(evcNames[0]) + ' plant community' : n + ' of the plant communities (EVCs) in our palettes'} — the ecological vegetation that grew here before the streets did. Plant it with the community it belongs to, layer by layer.`}</p>`;
+<p class="lede">${p.guide ? esc(p.guide.summary) : esc(nameFull) + ' is listed in our supplier-backed preorder range. ' + (n ? 'Reference palettes map this plant to ' + n + (n === 1 ? ' ecological vegetation class.' : ' ecological vegetation classes.') : 'No EVC association has been confirmed here yet.') + ' Check suitability and local provenance for your site.'}</p>`;
   const reference = p.img
     ? `<img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"${p.img.ala_id ? ' style="aspect-ratio:auto;height:auto"' : ''}><figcaption>${credit(p.img)}</figcaption>`
     : '';
@@ -308,14 +310,14 @@ ${growingGuide(p)}
 <h2 id="buy">Preorder ${esc(p.common)}</h2>
 ${offerCards ? `<div class="buy">${offerCards}</div>` : ''}
 <a class="cta" href="${buyURL(p)}">Preorder in the catalogue →</a>
-<p class="note">Prices in AUD, including GST. Preorders are paid in full; we confirm availability and timing after you order. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately. <a href="/ordering/">Delivery, collection &amp; returns</a>.</p>
+<p class="note">Prices in AUD, including GST. Preorders are paid in full; we confirm sourcing, size and timing after you order. If unavailable, we will contact you about alternatives or a refund; no price increase without your agreement. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately. <a href="/ordering/">Delivery, collection &amp; returns</a>.</p>
 <p class="note">Need plants for a particular date? Call <a href="tel:+61406059866">0406 059 866</a> before ordering to ask about current availability and collection timing.</p>
 </section>
-<section aria-labelledby="communities">
+${n ? `<section aria-labelledby="communities">
 <h2 id="communities">Plant ${n === 1 ? 'community' : 'communities'}</h2>
 <p class="prose">${esc(p.common)} is listed in the ${n === 1 ? 'planting palette' : 'planting palettes'} for ${n === 1 ? 'this ecological vegetation class' : 'these ecological vegetation classes'}. Not sure which one is yours? <a href="https://findmyevc.com">Find your EVC</a> from your address.</p>
 <ul class="links">${p.evcs.map(e => `<li><a href="${evcURL(evcMap.get(e.code))}"><span class="n">${esc(e.name)}</span><span class="s">EVC ${esc(e.code)} · ${evcMap.get(e.code).plants.length} plants</span></a></li>`).join('')}</ul>
-</section>
+</section>` : ''}
 ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows alongside</h2><ul class="links">${companions.map(plantLi).join('')}</ul></section>` : ''}`;
 
   const schema = [
@@ -347,12 +349,12 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
   for (const p of plants) { const L = p.sci[0].toUpperCase(); if (!groups.has(L)) groups.set(L, []); groups.get(L).push(p); }
   const hero = crumbs([['Plants of Place', '/'], ['Plants', null]]) +
     `<span class="eyebrow">Plants A–Z</span><h1>Indigenous plants of Victoria</h1>
-<p class="lede">All ${plants.length} indigenous plants in our palettes, from canopy trees to lilies and tussock grasses. Each one belongs to a plant community. Preorder as tubestock or 14 cm pots, posted or collected from Hawthorn, Melbourne.</p>`;
-  const body = `<script src="${galleryAsset('catalogue.js')}" defer></script><section id="studio-index" aria-labelledby="studio-heading" hidden><h2 id="studio-heading">Auburn studio enquiries</h2><p class="prose">These additional plants are listed separately from our Victorian plant communities. Choose a plant to check sizes and enquire at the studio.</p><ul class="links"></ul></section><nav class="letters" aria-label="Jump to letter">${[...groups.keys()].map(L => `<a href="#${L}">${L}</a>`).join('')}</nav>` +
+<p class="lede">Browse ${plants.length} native and indigenous plant names in our supplier-backed preorder range. Eligible sizes and prices vary by plant. Sourcing and local provenance are subject to confirmation.</p>`;
+  const body = `<nav class="letters" aria-label="Jump to letter">${[...groups.keys()].map(L => `<a href="#${L}">${L}</a>`).join('')}</nav>` +
     [...groups.entries()].map(([L, ps]) => `<section aria-labelledby="${L}"><h3 id="${L}">${L}</h3><ul class="links">${ps.map(plantLi).join('')}</ul></section>`).join('');
   write('plants/index.html', page({
     title: 'Indigenous plants of Victoria A–Z | Plants of Place',
-    description: `Browse ${plants.length} indigenous Victorian plants by botanical and common name — trees, shrubs, grasses and lilies, each matched to its plant community. Preorder online or collect in Hawthorn.`,
+    description: `Browse ${plants.length} indigenous Victorian plants by botanical and common name — trees, shrubs, grasses and lilies, with ecological community references where available. Preorder online or collect in Hawthorn.`,
     canonical: '/plants/', hero, body,
     schema: [crumbSchema([['Plants of Place', '/'], ['Plants', null]])]
   }));
@@ -424,13 +426,27 @@ write('ordering/index.html', page({
   hero: crumbs([['Plants of Place', '/'], ['Delivery, collection and returns', null]]) + `<span class="eyebrow">Ordering plants</span><h1>Delivery, collection &amp; returns</h1>`,
   body: `<section class="prose" id="delivery"><h2>Postage and collection</h2>
 <p>Tubestock postage is $13.95 AUD including GST per posted order, not per plant. Tubestock may also be collected from our Auburn nursery. 14 cm pots are collection only; orders containing both sizes must be collected.</p>
-<p>Preorders are paid in full. We confirm availability and timing after you order. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately.</p>
+<p>Preorders are paid in full. We confirm sourcing, size and timing after you order. If unavailable, we will contact you about alternatives or a refund; no price increase without your agreement. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately.</p>
 <p>Collection is from 140 Auburn Road, Hawthorn VIC 3122. We will confirm when your plants are ready to collect.</p></section>
 <section class="prose" id="returns"><h2>Returns and plant quality</h2><p>We do not accept change-of-mind returns on live plants. If your plants are damaged, unhealthy on arrival or your order is incorrect, please contact us so we can assess the issue and arrange the appropriate remedy. Your rights under the Australian Consumer Law, including consumer guarantees, are not affected by this policy.</p>
 <p>If there is a problem with your order, call <a href="tel:+61406059866">0406 059 866</a> and have your order details available.</p></section>
 <section><a class="cta" href="/catalogue.html">Browse the plant catalogue →</a></section>`,
   schema: [crumbSchema([['Plants of Place', '/'], ['Delivery, collection and returns', null]])]
 }));
+
+// Keep established URLs resolvable without advertising unavailable products.
+const retiredPage = (title, message, reference) => `<!DOCTYPE html><html lang="en-AU"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="description" content="${esc(message)}">
+<title>${esc(title)} | Plants of Place</title>
+<style>body{margin:0;background:#fff0dc;color:#2c3526;font:1.1rem/1.6 Georgia,serif}main{max-width:700px;margin:12vh auto;padding:32px}a{color:inherit}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1}</style>
+</head><body><main><a href="/">Plants of Place</a><h1>${esc(title)}</h1><p>${esc(message)}</p><p><a href="/catalogue.html">Browse our current preorder catalogue</a> · <a href="${reference}">Ecological reference</a></p></main></body></html>\n`;
+for (const p of retired) {
+  if (!slugs.has(p.slug)) write('plants/' + p.slug + '/index.html', retiredPage(p.scientificName, 'This plant is not in our current preorder range.', 'https://ecologicalregistry.org'));
+}
+for (const slug of retiredCommunities) {
+  if (!evcs.some(e => e.slug === slug)) write('communities/' + slug + '/index.html', retiredPage('Plant community', 'No plants are currently mapped to this community in our preorder range.', 'https://findmyevc.com'));
+}
 
 // ---------- sitemap + robots ----------
 const urls = ['/', '/catalogue.html', '/plants/', '/communities/', '/credits/', '/ordering/', ...evcs.map(evcURL), ...plants.map(plantURL)];

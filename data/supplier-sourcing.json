@@ -1,0 +1,2897 @@
+{
+  "asOf": "2026-12-27",
+  "preorder_policy": "All three suppliers, subject to sourcing confirmation. Plantmark preferred at $22; Kuranga $33 fallback only with customer consent; no silent substitution or price increase.",
+  "sources": [
+    {
+      "scientificName": "Acacia acinacea",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia acinacea",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Acacia acinacea",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/acacia-acinacea-gold-dust-wattle/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia aculeatissima",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia aculeatissima",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia dealbata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia dealbata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia genistifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia genistifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia implexa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia implexa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Acacia implexa",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia mearnsii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia mearnsii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia melanoxylon",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia melanoxylon",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Acacia melanoxylon",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia myrtifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia myrtifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia paradoxa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia paradoxa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia pycnantha",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia pycnantha",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Acacia pycnantha",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia stictophylla",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia stictophylla",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia stricta",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia stricta",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia ulicifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia ulicifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia verniciflua",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia verniciflua",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acacia verticillata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acacia verticillata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acaena echinata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acaena echinata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acaena novae-zelandiae",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acaena novae-zelandiae",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Acaena ovina",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Acaena ovina",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Adiantum aethiopicum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Adiantum aethiopicum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Adiantum aethiopicum",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/adiantum-aethiopicum-common-maidenhair-fern-native-shade-plant-delicate/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Alisma plantago-aquatica",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Alisma plantago-aquatica",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Allocasuarina littoralis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Allocasuarina littoralis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Allocasuarina littoralis",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Allocasuarina verticillata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Allocasuarina verticillata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Allocasuarina verticillata",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Alyxia buxifolia",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Alyxia buxifolia",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Alyxia buxifolia",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/alyxia-buxifolia-sea-box-native-coastal-hedge-shrub/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Anthosacne scabra",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Anthosacne scabra",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Arthropodium milleflorum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Arthropodium milleflorum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Arthropodium strictum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Arthropodium strictum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Atriplex cinerea",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Atriplex cinerea",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Atriplex semibaccata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Atriplex semibaccata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Austrostipa mollis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Austrostipa mollis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Austrostipa rudis ssp. rudis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Austrostipa rudis ssp. rudis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Austrostipa scabra ssp. falcata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Austrostipa scabra ssp. falcata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Austrostipa stipoides",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Austrostipa stipoides",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Banksia cunninghamii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Banksia cunninghamii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Banksia integrifolia",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Banksia integrifolia",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Banksia marginata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Banksia marginata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Banksia marginata",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Billardiera mutabilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Billardiera mutabilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Blechnum nudum",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Blechnum nudum",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Blechnum parrisiae",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Blechnum parrisiae",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Blechnum rupestre",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Blechnum rupestre",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Bolboschoenus caldwellii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Bolboschoenus caldwellii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Bossiaea prostrata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Bossiaea prostrata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Brachyscome multifida",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Brachyscome multifida",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Brachyscome multifida",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Brachyscome multifida",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/brachyscome-multifida-cut-leaf-daisy-native-groundcover-purple-flowers/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Brunonia australis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Brunonia australis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Bulbine bulbosa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Bulbine bulbosa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Bulbine bulbosa",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Bursaria spinosa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Bursaria spinosa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Caesia parviflora var. parviflora",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Caesia parviflora var. parviflora",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Callistemon sieberi",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Callistemon sieberi",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Calocephalus lacteus",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Calocephalus lacteus",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Calystegia sepium",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Calystegia sepium",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Carex appressa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Carex appressa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Carex appressa",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Carex fascicularis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Carex fascicularis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Carex tereticaulis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Carex tereticaulis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Carpobrotus rossii",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Carpobrotus rossii",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Cassinia aculeata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Cassinia aculeata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Cassinia longifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Cassinia longifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Centella cordifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Centella cordifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Centella cordifolia",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Centipeda cunninghamii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Centipeda cunninghamii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Chrysocephalum apiculatum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Chrysocephalum apiculatum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Chrysocephalum apiculatum",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Chrysocephalum apiculatum",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/chrysocephalum-apiculatum-yellow-buttons/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Chrysocephalum semipapposum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Chrysocephalum semipapposum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Clematis aristata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Clematis aristata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Clematis aristata",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/clematis-aristata-old-mans-beard-climber/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Clematis microphylla",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Clematis microphylla",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Coprosma quadrifida",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Coprosma quadrifida",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Coronidium scorpioides",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Coronidium scorpioides",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Correa alba",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Correa alba",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Correa glabra",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Correa glabra",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Correa glabra",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Correa reflexa",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Correa reflexa",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Correa reflexa ‘Common Correa’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/correa-reflexa-native-fuchsia-winter-flowering/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Correa reflexa (green form)",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Correa reflexa (green form)",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Correa reflexa (red form)",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Correa reflexa (red form)",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Craspedia variabilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Craspedia variabilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Craspedia variabilis",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Crassula helmsii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Crassula helmsii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Cyathea australis",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Cyathea australis",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Cycnogeton procerum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Cycnogeton procerum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Cycnogeton procerum",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Cyperus lucidus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Cyperus lucidus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Daviesia leptophylla",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Daviesia leptophylla",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Desmodium gunnii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Desmodium gunnii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Dianella longifolia",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Dianella longifolia",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Dianella longifolia var longifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Dianella longifolia var longifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Dianella revoluta var revoluta",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Dianella revoluta var revoluta",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Dianella tasmanica",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Dianella tasmanica",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Dichelachne crinita",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Dichelachne crinita",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Dichondra repens",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Dichondra repens",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Dichondra repens",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Dicksonia antarctica",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Dicksonia antarctica",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Dicksonia antarctica",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/dicksonia-antarctica-soft-tree-fern-native-shade-cool-climate-fronds/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Dillwynia cinerascens",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Dillwynia cinerascens",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Dodonaea viscosa",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Dodonaea viscosa",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Dodonaea viscosa ssp. spatulata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Dodonaea viscosa ssp. spatulata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Einadia nutans",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Einadia nutans",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eleocharis acuta",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eleocharis acuta",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eleocharis sphacelata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eleocharis sphacelata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Enchylaena tomentosa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Enchylaena tomentosa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Epacris impressa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Epacris impressa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Epacris impressa",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/epacris-impressa/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Eryngium ovinum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eryngium ovinum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus baxteri",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus baxteri",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus camaldulensis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus camaldulensis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus cephalocarpa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus cephalocarpa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Eucalyptus cephalocarpa",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus globoidea",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus globoidea",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus goniocalyx",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus goniocalyx",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus leucoxylon",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Eucalyptus leucoxylon",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus leucoxylon ssp. connata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus leucoxylon ssp. connata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus macrorhyncha",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus macrorhyncha",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus melliodora",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus melliodora",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Eucalyptus melliodora",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus obliqua",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus obliqua",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus ovata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus ovata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus polyanthemos",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus polyanthemos",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Eucalyptus polyanthemos",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus radiata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus radiata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus rubida",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus rubida",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus viminalis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus viminalis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Eucalyptus yarraensis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Eucalyptus yarraensis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Ficinia nodosa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Ficinia nodosa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Ficinia nodosa",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Gahnia sieberiana",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Gahnia sieberiana",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Gahnia sieberiana",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/gahnia-sieberiana-red-fruit-saw-sedge-native-grass-red-berries-wetlands/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Glycine clandestina",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Glycine clandestina",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Glycine microphylla",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Glycine microphylla",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Glycine tabacina",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Glycine tabacina",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Goodenia humilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Goodenia humilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Goodenia ovata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Goodenia ovata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Goodenia ovata",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Goodia lotifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Goodia lotifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Grevillea alpina",
+      "sources": {
+        "kuranga": {
+          "name_as_published": "Grevillea alpina",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/grevillea-alpina-native-shrub-red-spider-flowers-compact/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Grevillea rosmarinifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Grevillea rosmarinifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Grevillea rosmarinifolia",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Gynatrix pulchella",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Gynatrix pulchella",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Hakea decurrens",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Hakea decurrens",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Hakea nodosa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Hakea nodosa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Hakea ulicina",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Hakea ulicina",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Hardenbergia violacea",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Hardenbergia violacea",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Hardenbergia violacea",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/hardenbergia-violacea-purple-coral-pea-native-vine-2/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Hibbertia australis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Hibbertia australis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Hovea heterophylla",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Hovea heterophylla",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Hydrocotyle laxiflora",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Hydrocotyle laxiflora",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Hydrocotyle verticillata",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Hydrocotyle verticillata",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Indigofera australis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Indigofera australis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Indigofera australis",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Indigofera australis ‘Austral Indigo’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/indigofera-australis-native-indigo-purple-pea-shrub/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Isotoma fluviatilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Isotoma fluviatilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Isotoma fluviatilis",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus amabilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus amabilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus gregiflorus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus gregiflorus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus holoschoenus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus holoschoenus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus pallidus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus pallidus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus pauciflorus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus pauciflorus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus planifolius",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus planifolius",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus sarophorus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus sarophorus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Juncus subsecundus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Juncus subsecundus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Kennedia prostrata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Kennedia prostrata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Kunzea leptospermoides",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Kunzea leptospermoides",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Lagenophora stipitata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lagenophora stipitata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Lagenophora sublyrata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lagenophora sublyrata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Lepidosperma gunnii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lepidosperma gunnii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Leptorhynchos squamatus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Leptorhynchos squamatus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Leptorhynchos tenuifolius",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Leptorhynchos tenuifolius",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Leptospermum continentale",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Leptospermum continentale",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Leptospermum lanigerum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Leptospermum lanigerum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Leucochrysum albicans",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Leucochrysum albicans",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Leucophyta brownii",
+      "sources": {
+        "kuranga": {
+          "name_as_published": "Leucophyta brownii ‘Cushion Bush’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/leucophyta-brownii-cushion-bush-silvery-grey-coastal-shrub-low-maintenance/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Linum marginale",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Linum marginale",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Lobelia anceps",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lobelia anceps",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Lobelia pedunculata",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Pratia pedunculata",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Lomandra filiformis ssp filiformis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lomandra filiformis ssp filiformis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Lomandra longifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lomandra longifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Lomandra longifolia",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Lycopus australis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lycopus australis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Lythrum salicaria",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Lythrum salicaria",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Lythrum salicaria ‘Purple Loosestrife’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/lythrum-salicaria-purple-loosestrife-wetland-plant/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Machaerina articulata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Machaerina articulata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Marsilea drummondii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Marsilea drummondii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Mazus pumilio",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Mazus pumilio",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Mazus pumilo",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/mazus-pumilo-native-groundcover-purple-flowers-compact-spreading/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Melaleuca ericifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Melaleuca ericifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Melaleuca parvistaminea",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Melaleuca parvistaminea",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Melicytus dentatus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Melicytus dentatus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Mentha australis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Mentha australis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Mentha australis ‘River Mint’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/mentha-australis-river-mint-native-bush-tucker-aromatic-herb/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Microlaena stipoides",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Microlaena stipoides",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Microseris walteri",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Microseris walteri",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Montia australasica",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Montia australasica",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Myoporum petiolatum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Myoporum petiolatum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Myriophyllum crispatum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Myriophyllum crispatum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Nicotiana suaveolens",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Nicotiana suaveolens",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Olearia lirata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Olearia lirata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Olearia myrsinoides",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Olearia myrsinoides",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Olearia ramulosa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Olearia ramulosa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Ornduffia reniformis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Ornduffia reniformis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Ozothamnus ferrugineus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Ozothamnus ferrugineus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pandorea pandorana",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pandorea pandorana",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Pandorea pandorana ‘Wonga Vine’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/pandorea-pandorana-wonga-wonga-vine-native-climbing/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Patersonia occidentalis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Patersonia occidentalis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pelargonium australe",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pelargonium australe",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Persicaria decipiens",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Persicaria decipiens",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pimelea humilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pimelea humilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Platylobium infecundum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Platylobium infecundum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Platylobium obtusangulum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Platylobium obtusangulum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Poa ensiformis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Poa ensiformis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Poa ensiformis",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Poa labillardierei",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Poa labillardierei",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Poa labillardieri",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Poa labillardieri ‘Large Tussock-grass’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/poa-labillardieri-common-tussock-grass-native-coastal/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Poa morrisii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Poa morrisii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Poa poiformis",
+      "sources": {
+        "plantmark": {
+          "name_as_published": "Poa poiformis",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Poa poiformis ‘Coastal Tussock-grass’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/poa-poiformis-blue-tussock-grass-native-fine/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Poa sieberiana",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Poa sieberiana",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Poa sieberiana",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Podolepis decipiens",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Podolepis decipiens",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pomaderris aspera",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pomaderris aspera",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pomaderris racemosa",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pomaderris racemosa",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Prostanthera lasianthos",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Prostanthera lasianthos",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Prostanthera melissifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Prostanthera melissifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Prostanthera melissifolia ‘Balm Mint-bush’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/prostanthera-melissifolia-balm-mint-bush-aromatic/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Pterostylis curta",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pterostylis curta",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pterostylis nutans",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pterostylis nutans",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Ptilotus spathulatus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Ptilotus spathulatus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pultenaea gunnii ssp. gunnii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pultenaea gunnii ssp. gunnii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Pultenaea pedunculata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Pultenaea pedunculata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Pultenaea pedunculata ‘Mat Bush-pea’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/pultenaea-pedunculata-matted-bush-pea-native-shrub/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Ranunculus inundatus",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Ranunculus inundatus",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Rubus parvifolius",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Rubus parvifolius",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Rytidosperma fulvum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Rytidosperma fulvum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Rytidosperma geniculatum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Rytidosperma geniculatum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Rytidosperma pallidum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Rytidosperma pallidum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Rytidosperma racemosum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Rytidosperma racemosum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Rytidosperma setaceum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Rytidosperma setaceum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Rytidosperma setaceum",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Rytidosperma tenuius",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Rytidosperma tenuius",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Schoenoplectus tabernaemontani",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Schoenoplectus tabernaemontani",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Scutellaria humilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Scutellaria humilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Solanum aviculare",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Solanum aviculare",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Solanum laciniatum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Solanum laciniatum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Solenogyne gunnii",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Solenogyne gunnii",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Spinifex sericeus",
+      "sources": {
+        "kuranga": {
+          "name_as_published": "Spinifex sericeus ‘Hairy Spinifex’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/spinifex-sericeus-hairy-spinifex-grass-coastal-native/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Spyridium parvifolium",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Spyridium parvifolium",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Stylidium armeria",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Stylidium armeria",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Stylidium graminifolium",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Stylidium graminifolium",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "kuranga": {
+          "name_as_published": "Stylidium graminifolium ‘Trigger Plant’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/stylidium-graminifolium-trigger-plant-unique-native-perennial-mechanism/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      }
+    },
+    {
+      "scientificName": "Tetratheca ciliata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Tetratheca ciliata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Themeda triandra",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Themeda triandra",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Triglochin striata",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Triglochin striata",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Triglochin striata",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        }
+      }
+    },
+    {
+      "scientificName": "Veronica gracilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Veronica gracilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Veronica plebeia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Veronica plebeia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Viminaria juncea",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Viminaria juncea",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Viola betonicifolia",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Viola betonicifolia",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Viola hederacea",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Viola hederacea",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        },
+        "plantmark": {
+          "name_as_published": "Viola hederacea",
+          "status": "14cm listed",
+          "source_url": "https://www.plantmark.com.au/plant-finder",
+          "size": "14cm",
+          "snapshot_date": "2026-12-27"
+        },
+        "kuranga": {
+          "name_as_published": "Viola hederacea ‘Native Violet’",
+          "status": "public plant finder listing; verify pot size / live stock",
+          "source_url": "https://www.kuranga.com.au/plant/viola-hederacea-ivy-leaf-violet-native-shade-groundcover/",
+          "size": "14cm",
+          "pot_size_confirmed": false
+        }
+      },
+      "fallback_policy": "Kuranga $33 by separate agreement only if Plantmark cannot supply; never charge additional amount automatically."
+    },
+    {
+      "scientificName": "Vittadinia cervicularis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Vittadinia cervicularis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Vittadinia muelleri",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Vittadinia muelleri",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Wahlenbergia capillaris",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Wahlenbergia capillaris",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Wahlenbergia gracilis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Wahlenbergia gracilis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Wahlenbergia multicaulis",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Wahlenbergia multicaulis",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Wahlenbergia stricta",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Wahlenbergia stricta",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Xanthorrhoea minor",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Xanthorrhoea minor",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
+      "scientificName": "Xerochrysum viscosum",
+      "sources": {
+        "greenlink": {
+          "name_as_published": "Xerochrysum viscosum",
+          "status": "listed in current 2026 brochure",
+          "source_url": "https://greenlinkboxhill.org/media/Greenlink%20Plant%20Listing%20brochure%20-%20July%20%2726.pdf",
+          "size": "tubestock"
+        }
+      }
+    }
+  ]
+}

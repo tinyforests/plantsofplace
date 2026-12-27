@@ -50,9 +50,9 @@ export function createRuntime({ testOnly = false } = {}) {
       const legacy = await api('plant_online_orders' + query + '&select=' + common + ',scientific_name,plant_size,quantity');
       return legacy[0] || null;
     },
-    beginCartOrder: (purchase: any, rateKey: string, live: boolean, taxRateId: string) => api('rpc/plant_begin_inclusive_cart_order_v4', {
+    beginCartOrder: (purchase: any, rateKey: string, live: boolean, taxRateId: string) => api('rpc/plant_begin_supplier_cart_order_v4', {
       p_request_id: purchase.requestId, p_round_per_order: config.roundPerOrder, p_lines: purchase.items.map((item: any) => ({ item_id: item.offer.itemId,
-        scientific_name: item.offer.scientificName, plant_size: item.offer.size, quantity: item.quantity })),
+        scientific_name: item.offer.scientificName, plant_size: item.offer.size, quantity: item.quantity, unit_price_cents: item.offer.priceCents })),
       p_fulfilment: purchase.fulfilment, p_rate_key: rateKey, p_livemode: live, p_tax_rate_id: taxRateId
     }),
     attachCartSession: (orderId: string, sessionId: string) => api('rpc/plant_attach_cart_session', { p_order_id: orderId, p_session_id: sessionId }),

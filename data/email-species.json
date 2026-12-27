@@ -1,34 +1,7 @@
 {
-  "title": "Plants of Place — FMEG catalogue",
-  "sourceCommit": "2a47c9a7c8218b6a99910695172511d42d4ad33e",
-  "generatedAt": "2026-12-08T20:16:50.797Z",
-  "matchingRule": "Scientific name, ignoring case and repeated whitespace only. Common names, raw variants, qualifiers, subspecies and varieties are retained. No botanical synonyms are inferred or merged.",
-  "sources": [
-    {
-      "file": "curated-plants.json",
-      "url": "https://github.com/tinyforests/super-barnacle/blob/2a47c9a7c8218b6a99910695172511d42d4ad33e/curated-plants.json"
-    },
-    {
-      "file": "evc-fetch.js",
-      "url": "https://github.com/tinyforests/super-barnacle/blob/2a47c9a7c8218b6a99910695172511d42d4ad33e/evc-fetch.js"
-    },
-    {
-      "file": "fmeg-gate.js",
-      "url": "https://github.com/tinyforests/super-barnacle/blob/2a47c9a7c8218b6a99910695172511d42d4ad33e/fmeg-gate.js"
-    },
-    {
-      "file": "gate-test.html",
-      "url": "https://github.com/tinyforests/super-barnacle/blob/2a47c9a7c8218b6a99910695172511d42d4ad33e/gate-test.html"
-    },
-    {
-      "file": "scripts/appsscript/Code.gs",
-      "url": "https://github.com/tinyforests/super-barnacle/blob/2a47c9a7c8218b6a99910695172511d42d4ad33e/scripts/appsscript/Code.gs"
-    },
-    {
-      "file": "AGENTS.md",
-      "url": "https://github.com/tinyforests/super-barnacle/blob/2a47c9a7c8218b6a99910695172511d42d4ad33e/AGENTS.md"
-    }
-  ],
+  "title": "Plants of Place — supplier-backed native and indigenous preorder catalogue",
+  "asOf": "2026-12-27",
+  "matchingRule": "Greenlink current brochure, Plantmark Wantirna and Kuranga ecological screening; all offered as preorders, sourcing and size confirmed after order. The catalogue is not a live stock feed. EVC associations are reference context, not proof of local provenance.",
   "taxa": [
     {
       "scientificName": "Acacia acinacea",
@@ -42,6 +15,18 @@
         {
           "code": "61",
           "name": "Box Ironbark Forest"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-74d8b171e9cab7736889f349",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-212dd5a23d369b74aea652cb",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
@@ -57,6 +42,13 @@
         {
           "code": "22",
           "name": "Grassy Dry Forest"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-9ee37a6842667074f45a9549",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -82,6 +74,28 @@
           "code": "45",
           "name": "Shrubby Foothill Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-ec5fed778a1c3e203c647c13",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Acacia genistifolia",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-3f82d92512bd1491583c56cf",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -97,20 +111,17 @@
           "code": "56",
           "name": "Floodplain Riparian Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Acacia longifolia var. sophorae",
-      "commonNames": [
-        "Coast Wattle"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
+          "itemId": "pop-b2ed6ae68404b864113522d9",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-bf7fe34d37f00ad99623279c",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -147,6 +158,13 @@
         {
           "code": "851",
           "name": "Stream Bank Shrubland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-20afffecbd817dbebced745d",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -232,6 +250,18 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-c0a75759b1c5e4c4418bc563",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-d2f3726366276ee957e620f8",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -246,6 +276,13 @@
         {
           "code": "21",
           "name": "Shrubby Dry Forest"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-bb219dc94596712d466568e8",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -278,6 +315,13 @@
         {
           "code": "896",
           "name": "Grassy Woodland / Heathy Dry Forest Complex"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-1f5d6e9856b8619c46c36a54",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -328,40 +372,32 @@
           "code": "897",
           "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Acacia retinodes",
-      "commonNames": [
-        "Wirilda"
       ],
-      "layers": [
-        "Sub-Canopy Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
+          "itemId": "pop-7e4bc888ed2828b61c9cb9dc",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-312386086660f37233d7903c",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Acacia sophorae",
-      "commonNames": [
-        "Coast Wattle",
-        "Coastal Wattle"
-      ],
+      "scientificName": "Acacia stictophylla",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+          "itemId": "pop-da23084cd2a54ba69fb762b4",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -378,6 +414,28 @@
           "code": "93",
           "name": "Sandstone Ridge Shrubland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-08266b7f36b2fdf65050dcb1",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Acacia ulicifolia",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-5cd139580e0b13b9c23faef5",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -392,6 +450,13 @@
         {
           "code": "93",
           "name": "Sandstone Ridge Shrubland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-4a456a55842b7f5b8b85133f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -415,6 +480,28 @@
         {
           "code": "23",
           "name": "Herb-rich Foothill Forest"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-936cc6bff15c088fc2b90733",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Acaena echinata",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-f2d1161b4c01462ffa7646e2",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -463,49 +550,27 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-051f8d9d803304df5c8cd21e",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Acrotriche serrulata",
-      "commonNames": [
-        "Honey-pots"
-      ],
+      "scientificName": "Acaena ovina",
+      "commonNames": [],
       "layers": [
-        "Herb Layer",
-        "Shrub Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-e233e80767aedfcc4c4bab84",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -521,6 +586,33 @@
         {
           "code": "164",
           "name": "Creekline Herb-rich Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-2cfc37cbd8844450b4e66e1a",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-1e41a4247a1a504384fbeed9",
+          "size": "14cm",
+          "priceCents": 3300
+        }
+      ]
+    },
+    {
+      "scientificName": "Alisma plantago-aquatica",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-51535b1da2dd874caa7050b0",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -541,20 +633,17 @@
           "code": "175",
           "name": "Grassy Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Allocasuarina luehmannii",
-      "commonNames": [
-        "Buloke"
       ],
-      "layers": [
-        "Sub-Canopy Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "76",
-          "name": "Grassy Woodland"
+          "itemId": "pop-09a1c6fa99d99a9036f55c44",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-e2f7eb36164ebb0cf8b2312f",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -575,6 +664,18 @@
           "code": "858",
           "name": "Coastal Alkaline Scrub"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-9269533ef6b6c60733f86f1f",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-b9bf82f5fa0db9ca45d5c6b2",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -590,52 +691,42 @@
           "code": "858",
           "name": "Coastal Alkaline Scrub"
         }
-      ]
-    },
-    {
-      "scientificName": "Amperea xiphoclada var. xiphoclada",
-      "commonNames": [
-        "Broom Spurge"
       ],
-      "layers": [
-        "Herb Layer",
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
+          "itemId": "pop-cbbc65fdaba0df5f659c8f61",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Apium prostratum ssp. prostratum",
-      "commonNames": [
-        "Sea Celery"
-      ],
+      "scientificName": "Anthosacne scabra",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "53",
-          "name": "Swamp Scrub"
-        },
+          "itemId": "pop-564aeeef4a17f50d7800447c",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Arthropodium milleflorum",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
+          "itemId": "pop-dad3f59e7a7d676380a969a3",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -665,39 +756,12 @@
           "code": "803",
           "name": "Plains Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Arthropodium strictum s.l.",
-      "commonNames": [
-        "Chocolate Lily"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Astroloma humifusum",
-      "commonNames": [
-        "Cranberry Heath"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-25bf49cf1d4a7d12f41a9009",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -713,6 +777,13 @@
         {
           "code": "858",
           "name": "Coastal Alkaline Scrub"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-fbe4d2397e855eb5ba4d0cc0",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -741,146 +812,12 @@
           "code": "934",
           "name": "Brackish Grassland"
         }
-      ]
-    },
-    {
-      "scientificName": "Australopyrum pectinatum",
-      "commonNames": [
-        "Comb Wheat-grass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "30",
-          "name": "Wet Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Austrocynoglossum latifolium",
-      "commonNames": [
-        "Forest Hound's-tongue"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "18",
-          "name": "Riparian Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Austrodanthonia caespitosa",
-      "commonNames": [
-        "Common Wallaby-grass",
-        "White-top Wallaby-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
-        },
-        {
-          "code": "132",
-          "name": "Plains Grassland"
-        },
-        {
-          "code": "803",
-          "name": "Plains Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Austrodanthonia geniculata",
-      "commonNames": [
-        "Kneed Wallaby-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Austrodanthonia racemosa",
-      "commonNames": [
-        "Striped Wallaby-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
-        },
-        {
-          "code": "128",
-          "name": "Grassy Forest"
-        },
-        {
-          "code": "132",
-          "name": "Plains Grassland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Austrodanthonia setacea",
-      "commonNames": [
-        "Bristly Wallaby-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Austrodanthonia setacea var. setacea",
-      "commonNames": [
-        "Bristly Wallaby-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Austrostipa bigeniculata",
-      "commonNames": [
-        "Kneed Spear-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
+          "itemId": "pop-306379f2e6fd279fe3316ebd",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -901,70 +838,42 @@
           "code": "47",
           "name": "Valley Grassy Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Austrostipa muelleri",
-      "commonNames": [
-        "Wiry Spear-grass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "16",
-          "name": "Lowland Forest"
+          "itemId": "pop-0ac30a078118d91c04dbcedc",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Austrostipa rudis",
-      "commonNames": [
-        "Veined Spear-grass"
-      ],
+      "scientificName": "Austrostipa rudis ssp. rudis",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
+          "itemId": "pop-0ac036f3401f4a0515173fd4",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Austrostipa spp.",
-      "commonNames": [
-        "Spear-grass"
-      ],
+      "scientificName": "Austrostipa scabra ssp. falcata",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "76",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
-        },
-        {
-          "code": "897",
-          "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
+          "itemId": "pop-84e1372a6e572282de71ddaf",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -981,20 +890,27 @@
           "code": "858",
           "name": "Coastal Alkaline Scrub"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-cc82f51f029b2c0f0807fe67",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
-      "scientificName": "Azolla filiculoides",
-      "commonNames": [
-        "Pacific Azolla"
-      ],
+      "scientificName": "Banksia cunninghamii",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
+          "itemId": "pop-89f3d80efed86ef9a47391c4",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1018,6 +934,13 @@
         {
           "code": "921",
           "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-b00ac094943ffe6578662980",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -1050,101 +973,32 @@
           "code": "23",
           "name": "Herb-rich Foothill Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Baumea articulata",
-      "commonNames": [
-        "Jointed Twig-rush"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "172",
-          "name": "Floodplain Wetland"
+          "itemId": "pop-8968a3c7a982f7c90a18f39a",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-d7cd36d2a7cd28228fd461fd",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Bedfordia arborescens",
-      "commonNames": [
-        "Blanket Leaf",
-        "Blanket-leaf"
-      ],
+      "scientificName": "Billardiera mutabilis",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "30",
-          "name": "Wet Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Billardiera scandens",
-      "commonNames": [
-        "Common Apple-berry"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Billardiera scandens var. scandens",
-      "commonNames": [
-        "Common Apple-berry"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Blechnum cartilagineum",
-      "commonNames": [
-        "Gristle Fern"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "53",
-          "name": "Swamp Scrub"
+          "itemId": "pop-252426d0784fae5c4e2e6971",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1173,47 +1027,57 @@
           "code": "45",
           "name": "Shrubby Foothill Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Blechnum wattsii",
-      "commonNames": [
-        "Hard Water-fern"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "18",
-          "name": "Riparian Forest"
-        },
-        {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "30",
-          "name": "Wet Forest"
+          "itemId": "pop-cbc21b9187b425a934eb45e7",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Boronia nana var. nana",
-      "commonNames": [
-        "Dwarf Boronia"
-      ],
+      "scientificName": "Blechnum parrisiae",
+      "commonNames": [],
       "layers": [
-        "Shrub Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
+          "itemId": "pop-94bdfe5480c30e1474e60d9e",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Blechnum rupestre",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
+          "itemId": "pop-eed45e52d60e1ba3cbcd2d62",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Bolboschoenus caldwellii",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-33e1ffecced984169b51b6a7",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1250,6 +1114,13 @@
           "code": "175",
           "name": "Grassy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-efb509a24f91c97a07c248e8",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -1272,6 +1143,33 @@
         {
           "code": "175",
           "name": "Grassy Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-1f4de35d39c56761d21de63f",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-9887466f187093e85721c16e",
+          "size": "14cm",
+          "priceCents": 2200
+        }
+      ]
+    },
+    {
+      "scientificName": "Brunonia australis",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-778d7d0201cbc7799600765e",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1328,20 +1226,17 @@
           "code": "897",
           "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Burchardia umbellata",
-      "commonNames": [
-        "Milkmaids"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "16",
-          "name": "Lowland Forest"
+          "itemId": "pop-660aec6560cc2ed5bc3ddec3",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-b5907f5dbc4b9e22aaf5a6d4",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -1395,33 +1290,27 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-eda1f859d2c28d4f9f019fe1",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Bursaria spinosa ssp. spinosa",
-      "commonNames": [
-        "Sweet Bursaria"
-      ],
+      "scientificName": "Caesia parviflora var. parviflora",
+      "commonNames": [],
       "layers": [
-        "Herb Layer",
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "641",
-          "name": "Riparian Woodland"
-        },
-        {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
+          "itemId": "pop-219595b2f53d08db0579297a",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1438,6 +1327,13 @@
           "code": "851",
           "name": "Stream Bank Shrubland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-299e58730335eb50c4943788",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -1453,51 +1349,27 @@
           "code": "934",
           "name": "Brackish Grassland"
         }
-      ]
-    },
-    {
-      "scientificName": "Calystegia sepium subsp. roseata",
-      "commonNames": [
-        "Large Bindweed"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "10",
-          "name": "Estuarine Wetland"
-        },
-        {
-          "code": "53",
-          "name": "Swamp Scrub"
-        },
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "641",
-          "name": "Riparian Woodland"
-        },
-        {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
+          "itemId": "pop-43cd310e417f079b870dcbc5",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Calystegia soldanella",
-      "commonNames": [
-        "Shore Bindweed"
-      ],
+      "scientificName": "Calystegia sepium",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
+          "itemId": "pop-ccffa8a65d061d9f13b9081c",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1550,35 +1422,47 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Carex breviculmis",
-      "commonNames": [
-        "Common Grass-sedge"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
+          "itemId": "pop-0a3d6078098ce8b37d07f2f2",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-9d5fcdf82485d23cb52c7b4c",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Carex gaudichaudiana",
-      "commonNames": [
-        "Fen Sedge"
-      ],
+      "scientificName": "Carex fascicularis",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "18",
-          "name": "Riparian Forest"
+          "itemId": "pop-73cc1e0db48d8fc5003fccfc",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Carex tereticaulis",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-654b5073593ced8d4af6004c",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1602,6 +1486,13 @@
         {
           "code": "921",
           "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-7ffe296d88dd377afb0c702f",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -1634,21 +1525,12 @@
           "code": "175",
           "name": "Grassy Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Cassinia arcuata",
-      "commonNames": [
-        "Drooping Cassinia"
       ],
-      "layers": [
-        "Mid-storey",
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-bd0e6241745ebeb5cc07435a",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1665,47 +1547,12 @@
           "code": "93",
           "name": "Sandstone Ridge Shrubland"
         }
-      ]
-    },
-    {
-      "scientificName": "Cassytha glabella",
-      "commonNames": [
-        "Slender Dodder-laurel"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Cassytha pubescens s.s.",
-      "commonNames": [
-        "Downy Dodder-laurel"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
+          "itemId": "pop-b6cc9b3fa13b15809c007dbe",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1722,24 +1569,32 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-5d1bf154229a71aeb9e48d5c",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-307b721015b81ad748f49f9e",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
-      "scientificName": "Centrolepis strigosa ssp. strigosa",
-      "commonNames": [
-        "Hairy Centrolepis"
-      ],
+      "scientificName": "Centipeda cunninghamii",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
+          "itemId": "pop-5ddbb6e93155cc456dc16f33",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1805,6 +1660,18 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-8af13d2847e029724844a512",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-46d302981b981640dca34638",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -1823,6 +1690,13 @@
         {
           "code": "175",
           "name": "Grassy Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-239556b3be12877e1170e3b7",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -1851,6 +1725,18 @@
           "code": "29",
           "name": "Damp Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-b947cef9cbc589d282d23816",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-260ad56c29d8ce005eb7225c",
+          "size": "14cm",
+          "priceCents": 3300
+        }
       ]
     },
     {
@@ -1866,39 +1752,12 @@
           "code": "2",
           "name": "Coast Banksia Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Comesperma volubile",
-      "commonNames": [
-        "Love Creeper"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Convolvulus angustissimus",
-      "commonNames": [
-        "Pink Bindweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "132",
-          "name": "Plains Grassland"
+          "itemId": "pop-d9645174ddcd5e5e08c4d75b",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -1935,6 +1794,28 @@
           "code": "172",
           "name": "Floodplain Wetland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-e82cb88f0c0d542c25aa2714",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Coronidium scorpioides",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-b072b35b7037ff0983386f17",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -1949,6 +1830,33 @@
         {
           "code": "858",
           "name": "Coastal Alkaline Scrub"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-814166826a58d23e8973638a",
+          "size": "14cm",
+          "priceCents": 2200
+        }
+      ]
+    },
+    {
+      "scientificName": "Correa glabra",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-c57b591d6af718db141f3bfd",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-e4fb31cd9ca6f5e34036dcdd",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -1973,6 +1881,63 @@
           "code": "175",
           "name": "Grassy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-a43660511ef2665dc174f6dc",
+          "size": "14cm",
+          "priceCents": 2200
+        }
+      ]
+    },
+    {
+      "scientificName": "Correa reflexa (green form)",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-ae9e5648b1c1867d53743ab0",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Correa reflexa (red form)",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-5e5350724f2ba422cf8c32cf",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Craspedia variabilis",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-d89bf18874e6fc08c39e203e",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-da0438c3ca851977d44074a8",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -1996,6 +1961,13 @@
           "code": "851",
           "name": "Stream Bank Shrubland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-34a0cb73b084aefc4675a03c",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -2017,6 +1989,33 @@
           "code": "30",
           "name": "Wet Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-adba0294a08c6fa4ef861977",
+          "size": "14cm",
+          "priceCents": 2200
+        }
+      ]
+    },
+    {
+      "scientificName": "Cycnogeton procerum",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-710cffe6b3e2d1f306c35ce0",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-168f20541733aaaad9d6c0fb",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -2036,24 +2035,12 @@
           "code": "126",
           "name": "Swampy Riparian Complex"
         }
-      ]
-    },
-    {
-      "scientificName": "Daviesia latifolia",
-      "commonNames": [
-        "Hop Bitter-pea"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "61",
-          "name": "Box Ironbark Forest"
-        },
-        {
-          "code": "128",
-          "name": "Grassy Forest"
+          "itemId": "pop-7063c40881e258f82a6cd910",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2075,40 +2062,27 @@
           "code": "127",
           "name": "Valley Heathy Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-6679b47d22a005a3a21e2d54",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Deyeuxia quadriseta",
-      "commonNames": [
-        "Reed Bent-grass"
-      ],
+      "scientificName": "Desmodium gunnii",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "18",
-          "name": "Riparian Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-f18988884e99dca48fe323ae",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2129,75 +2103,42 @@
           "code": "803",
           "name": "Plains Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Dianella revoluta",
-      "commonNames": [
-        "Black-anther Flax-lily"
       ],
-      "layers": [
-        "Ground",
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        },
-        {
-          "code": "61",
-          "name": "Box Ironbark Forest"
-        },
-        {
-          "code": "93",
-          "name": "Sandstone Ridge Shrubland"
-        },
-        {
-          "code": "128",
-          "name": "Grassy Forest"
+          "itemId": "pop-82a4336698ee127b2db4f9b3",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Dianella revoluta s.l.",
-      "commonNames": [
-        "Black-anther Flax-lily"
-      ],
+      "scientificName": "Dianella longifolia var longifolia",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-5d737e5439aaa9a7283d8d53",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Dianella revoluta s.s.",
-      "commonNames": [
-        "Black-anther Flax-lily"
-      ],
+      "scientificName": "Dianella revoluta var revoluta",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
+          "itemId": "pop-7ab2c12fd73ac8ba5cb01186",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2230,20 +2171,27 @@
           "code": "175",
           "name": "Grassy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-27c283c3b98a7d1e495f9618",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Dichelachne rara",
-      "commonNames": [
-        "Common Plume-grass"
-      ],
+      "scientificName": "Dichelachne crinita",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "16",
-          "name": "Lowland Forest"
+          "itemId": "pop-fd781f7312f400c251b45e35",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2312,6 +2260,18 @@
           "code": "921",
           "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-9d8727e269861c716dda0cac",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-9a3a0da0df1142997344fba5",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -2333,108 +2293,27 @@
           "code": "30",
           "name": "Wet Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-69d729e6ea33c6ec9c7df7da",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
-      "scientificName": "Dillwynia cinerascens s.l.",
-      "commonNames": [
-        "Grey Parrot-pea"
-      ],
+      "scientificName": "Dillwynia cinerascens",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Dillwynia glaberrima",
-      "commonNames": [
-        "Smooth Parrot-pea"
-      ],
-      "layers": [
-        "Herb Layer",
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Dillwynia sericea",
-      "commonNames": [
-        "Showy Parrot-pea"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
-        }
-      ]
-    },
-    {
-      "scientificName": "Dipodium punctatum s.l.",
-      "commonNames": [
-        "Hyacinth Orchid"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Disphyma crassifolium",
-      "commonNames": [
-        "Rounded Noon-flower"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        },
-        {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
-        }
-      ]
-    },
-    {
-      "scientificName": "Distichlis distichophylla",
-      "commonNames": [
-        "Australian Salt-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
+          "itemId": "pop-373c4bea6d5a696433c97458",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2459,55 +2338,27 @@
           "code": "896",
           "name": "Grassy Woodland / Heathy Dry Forest Complex"
         }
-      ]
-    },
-    {
-      "scientificName": "Drosera peltata ssp. auriculata",
-      "commonNames": [
-        "Tall Sundew"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-f249c2c086da6c2ff66203e3",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Drosera whittakeri ssp. aberrans",
-      "commonNames": [
-        "Scented Sundew"
-      ],
+      "scientificName": "Dodonaea viscosa ssp. spatulata",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-2dbceaec5f34d4d4ab78deb3",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2527,6 +2378,13 @@
         {
           "code": "175",
           "name": "Grassy Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-9ec86024ea32112d2015ddbc",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2551,20 +2409,27 @@
           "code": "641",
           "name": "Riparian Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-0de87df897b58b98736ae04f",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Empodisma minus",
-      "commonNames": [
-        "Spreading Rope-rush"
-      ],
+      "scientificName": "Eleocharis sphacelata",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "8",
-          "name": "Wet Heathland"
+          "itemId": "pop-18c9c7f791295c1b84e09240",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2580,6 +2445,13 @@
         {
           "code": "68",
           "name": "Creekline Grassy Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-5a63bef3b660132fdd8d0664",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2620,35 +2492,32 @@
           "code": "175",
           "name": "Grassy Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Epacris microphylla",
-      "commonNames": [
-        "Coral Heath"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "93",
-          "name": "Sandstone Ridge Shrubland"
+          "itemId": "pop-cce17bd8c635bc987529c494",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-fade58de52e18dad9f16a66a",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
     {
-      "scientificName": "Epilobium billardierianum",
-      "commonNames": [
-        "Variable Willow-herb"
-      ],
+      "scientificName": "Eryngium ovinum",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
+          "itemId": "pop-0a77be426046515925104ac1",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2665,24 +2534,12 @@
           "code": "21",
           "name": "Shrubby Dry Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus baxteri s.s.",
-      "commonNames": [
-        "Brown Stringybark"
       ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
+          "itemId": "pop-426d19380d4e59b76f9c6216",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2736,115 +2593,62 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus cephalocarpa s.l.",
-      "commonNames": [
-        "Silverleaf Stringybark"
       ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-218e95d2fb0e73c4a965c55d",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Eucalyptus cephalocarpa s.s.",
-      "commonNames": [
-        "Mealy Stringybark"
-      ],
+      "scientificName": "Eucalyptus cephalocarpa",
+      "commonNames": [],
       "layers": [
         "Canopy Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "937",
-          "name": "Swampy Woodland"
+          "itemId": "pop-88a4d8ae446441fba511844c",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-b73bbd153764eaf9092bafc1",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Eucalyptus cypellocarpa",
-      "commonNames": [
-        "Mountain Grey Gum"
-      ],
+      "scientificName": "Eucalyptus globoidea",
+      "commonNames": [],
       "layers": [
         "Canopy Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "45",
-          "name": "Shrubby Foothill Forest"
+          "itemId": "pop-3b8bee24d706a48449c72834",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Eucalyptus delegatensis",
-      "commonNames": [
-        "Alpine Ash"
-      ],
+      "scientificName": "Eucalyptus goniocalyx",
+      "commonNames": [],
       "layers": [
         "Canopy Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "30",
-          "name": "Wet Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus dives",
-      "commonNames": [
-        "Broad-leaved Peppermint"
-      ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus goniocalyx s.l.",
-      "commonNames": [
-        "Bundy"
-      ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-74150c542de4b2587ac682bb",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2865,6 +2669,28 @@
         {
           "code": "896",
           "name": "Grassy Woodland / Heathy Dry Forest Complex"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-318b054c8ccd5e519c21fc99",
+          "size": "14cm",
+          "priceCents": 2200
+        }
+      ]
+    },
+    {
+      "scientificName": "Eucalyptus leucoxylon ssp. connata",
+      "commonNames": [],
+      "layers": [
+        "Canopy Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-b8bffd9c64c508b9d036da2f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2888,6 +2714,13 @@
         {
           "code": "128",
           "name": "Grassy Forest"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-e16a285ff279a19a2591fea3",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -2932,33 +2765,17 @@
           "code": "897",
           "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus microcarpa",
-      "commonNames": [
-        "Grey Box"
       ],
-      "layers": [
-        "Canopy",
-        "Canopy Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "61",
-          "name": "Box Ironbark Forest"
+          "itemId": "pop-c46a8804f1fc6fbd5f8aa714",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "76",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "803",
-          "name": "Plains Woodland"
-        },
-        {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
+          "itemId": "pop-cf248d9b7a797b6b7a0c1b7f",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -3012,6 +2829,13 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-74929974b4b11faa04cd11f4",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -3059,6 +2883,13 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-969a60a8532452ea154d87f3",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -3082,6 +2913,18 @@
           "code": "128",
           "name": "Grassy Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-7e40d29b37cb55669ad4399d",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-f7465297e5188d96f7b595ce",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -3101,74 +2944,12 @@
           "code": "45",
           "name": "Shrubby Foothill Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus radiata s.l.",
-      "commonNames": [
-        "Narrow-leaf Peppermint"
       ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "937",
-          "name": "Swampy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus radiata ssp. radiata",
-      "commonNames": [
-        "Narrow-leaf Peppermint"
-      ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus regnans",
-      "commonNames": [
-        "Mountain Ash"
-      ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "30",
-          "name": "Wet Forest"
+          "itemId": "pop-026b0a39568d8fc4127a1b63",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3189,49 +2970,12 @@
           "code": "164",
           "name": "Creekline Herb-rich Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus tereticornis ssp. mediana",
-      "commonNames": [
-        "Gippsland Red Gum",
-        "Gippsland Red-gum"
       ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus tricarpa",
-      "commonNames": [
-        "Red Ironbark"
-      ],
-      "layers": [
-        "Canopy",
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        },
-        {
-          "code": "61",
-          "name": "Box Ironbark Forest"
-        },
-        {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
+          "itemId": "pop-a25bee4191a068742de80a9f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3256,119 +3000,27 @@
           "code": "164",
           "name": "Creekline Herb-rich Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-5c5b9ed7a017688e6451dd32",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Eucalyptus viminalis ssp. pryoriana",
-      "commonNames": [
-        "Rough-barked Manna Gum"
-      ],
+      "scientificName": "Eucalyptus yarraensis",
+      "commonNames": [],
       "layers": [
         "Canopy Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "48",
-          "name": "Heathy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus viminalis ssp. viminalis",
-      "commonNames": [
-        "Manna Gum"
-      ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus viminalis subsp. pryoriana",
-      "commonNames": [
-        "Coast Manna Gum"
-      ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
-        }
-      ]
-    },
-    {
-      "scientificName": "Eucalyptus willisii",
-      "commonNames": [
-        "Shining Peppermint"
-      ],
-      "layers": [
-        "Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Euchiton collinus s.s.",
-      "commonNames": [
-        "Creeping Cudweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Exocarpos cupressiformis",
-      "commonNames": [
-        "Cherry Ballart"
-      ],
-      "layers": [
-        "Sub-Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-0e563a456fe60fb195c9973f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3397,94 +3049,17 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Gahnia clarkei",
-      "commonNames": [
-        "Tall Saw-sedge"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "18",
-          "name": "Riparian Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Gahnia filum",
-      "commonNames": [
-        "Chaffy Saw-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Gahnia radula",
-      "commonNames": [
-        "Thatch Saw-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
+          "itemId": "pop-2ec5eadbf3531011fb31ef08",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "53",
-          "name": "Swamp Scrub"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "93",
-          "name": "Sandstone Ridge Shrubland"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "937",
-          "name": "Swampy Woodland"
+          "itemId": "pop-20172486181d2c037e4dfa65",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -3509,35 +3084,17 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Gahnia trifida",
-      "commonNames": [
-        "Coast Saw-sedge"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "934",
-          "name": "Brackish Grassland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Galium australe",
-      "commonNames": [
-        "Tangled Bedstraw"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+          "itemId": "pop-554920ac19b1cc0cbcad8a6d",
+          "size": "tubestock",
+          "priceCents": 440
+        },
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
+          "itemId": "pop-c89e5aef494da4fa1e205101",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
@@ -3558,117 +3115,57 @@
           "code": "164",
           "name": "Creekline Herb-rich Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Gompholobium ecostatum",
-      "commonNames": [
-        "Dwarf Wedge-pea"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
+          "itemId": "pop-c1bbede86de982edb61bfd07",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Gonocarpus tetragynus",
-      "commonNames": [
-        "Common Raspwort"
-      ],
+      "scientificName": "Glycine microphylla",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "93",
-          "name": "Sandstone Ridge Shrubland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-86a477b2a2e7ee592b33eb60",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Goodenia geniculata",
-      "commonNames": [
-        "Bent Goodenia"
-      ],
+      "scientificName": "Glycine tabacina",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
+          "itemId": "pop-beccc85e630343a8b76678c5",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Goodenia lanata",
-      "commonNames": [
-        "Trailing Goodenia"
-      ],
+      "scientificName": "Goodenia humilis",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
+          "itemId": "pop-34cd8c0ee6c5236223542dff",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3702,20 +3199,32 @@
           "code": "896",
           "name": "Grassy Woodland / Heathy Dry Forest Complex"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-51a2ad53e201cce5740f7e86",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-6da79926f6e510b87ea82ccb",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
-      "scientificName": "Gratiola peruviana",
-      "commonNames": [
-        "Austral Brooklime"
-      ],
+      "scientificName": "Goodia lotifolia",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "937",
-          "name": "Swampy Woodland"
+          "itemId": "pop-f5f584d14cabb1ca5feebcb6",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3741,50 +3250,92 @@
           "code": "896",
           "name": "Grassy Woodland / Heathy Dry Forest Complex"
         }
-      ]
-    },
-    {
-      "scientificName": "Gymnoschoenus sphaerocephalus",
-      "commonNames": [
-        "Button Grass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "8",
-          "name": "Wet Heathland"
+          "itemId": "pop-392fe109731ea69bef9cbbdc",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
     {
-      "scientificName": "Hakea rostrata",
-      "commonNames": [
-        "Beaked Hakea"
-      ],
+      "scientificName": "Grevillea rosmarinifolia",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
+          "itemId": "pop-73c33b14951ca20fd0883911",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-5923d362a353d42da11740bd",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Haloragis brownii",
-      "commonNames": [
-        "Swamp Raspwort"
-      ],
+      "scientificName": "Gynatrix pulchella",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
+          "itemId": "pop-14d8284d21a7a9542811720c",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Hakea decurrens",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-88ab38af5f0ad3e827932abf",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Hakea nodosa",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-9312ece4dad92f6a466dd28e",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Hakea ulicina",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-6af8faeea459754189d9a9b1",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3805,111 +3356,32 @@
           "code": "127",
           "name": "Valley Heathy Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Helichrysum scorpioides",
-      "commonNames": [
-        "Button Everlasting"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "16",
-          "name": "Lowland Forest"
+          "itemId": "pop-7d94fc606b7f44cdb501a621",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-f27245fe71c54793b1a73030",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
     {
-      "scientificName": "Hibbertia fasciculata var. prostrata",
-      "commonNames": [
-        "Bundled Guinea-flower"
-      ],
+      "scientificName": "Hibbertia australis",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Hibbertia obtusifolia",
-      "commonNames": [
-        "Grey Guinea-flower"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
-        }
-      ]
-    },
-    {
-      "scientificName": "Hibbertia riparia",
-      "commonNames": [
-        "Erect Guinea-flower"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Hibbertia stricta s.l.",
-      "commonNames": [
-        "Upright Guinea-flower"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Histiopteris incisa",
-      "commonNames": [
-        "Bat's Wing Fern"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "30",
-          "name": "Wet Forest"
+          "itemId": "pop-88fe48b9a6f8e4232cfc1be1",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3934,32 +3406,12 @@
           "code": "127",
           "name": "Valley Heathy Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Hydrocotyle hirta",
-      "commonNames": [
-        "Hairy Pennywort"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
+          "itemId": "pop-8dba603fd1372173375e078e",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -3988,35 +3440,12 @@
           "code": "23",
           "name": "Herb-rich Foothill Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Hydrocotyle pterocarpa",
-      "commonNames": [
-        "Wing Pennywort"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "53",
-          "name": "Swamp Scrub"
-        }
-      ]
-    },
-    {
-      "scientificName": "Hydrocotyle sibthorpioides",
-      "commonNames": [
-        "Shining Pennywort"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
+          "itemId": "pop-4d1ea3db6dad18aea9d4e878",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4033,108 +3462,12 @@
           "code": "851",
           "name": "Stream Bank Shrubland"
         }
-      ]
-    },
-    {
-      "scientificName": "Hymenanthera dentata",
-      "commonNames": [
-        "Tree Violet"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Hymenanthera dentata s.l.",
-      "commonNames": [
-        "Tree Violet"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Hypericum gramineum",
-      "commonNames": [
-        "Small St John's Wort"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "128",
-          "name": "Grassy Forest"
-        },
-        {
-          "code": "897",
-          "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
-        }
-      ]
-    },
-    {
-      "scientificName": "Hypolaena fastigiata",
-      "commonNames": [
-        "Tassel Rope-rush"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Imperata cylindrica",
-      "commonNames": [
-        "Blady Grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
+          "itemId": "pop-9f172773931b354eccc077dd",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -4159,104 +3492,37 @@
           "code": "803",
           "name": "Plains Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Isolepis inundata",
-      "commonNames": [
-        "Swamp Club-sedge"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "18",
-          "name": "Riparian Forest"
+          "itemId": "pop-cbdc661c26e28f51698fb43a",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-87cfb98094407a2b7e288a3e",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Isolepis marginata",
-      "commonNames": [
-        "Little Club-sedge"
-      ],
+      "scientificName": "Isotoma fluviatilis",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
+          "itemId": "pop-2ce1a6b86147f8039fe3ce72",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Isolepis nodosa",
-      "commonNames": [
-        "Knobby Club-rush"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        },
-        {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        }
-      ]
-    },
-    {
-      "scientificName": "Isopogon ceratophyllus",
-      "commonNames": [
-        "Horny Cone-bush"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Joycea pallida",
-      "commonNames": [
-        "Silvertop Wallaby-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-645da09ccba7171cb0e9d245",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -4273,6 +3539,28 @@
           "code": "56",
           "name": "Floodplain Riparian Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-acd7cf6454b059ffdbdc968e",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Juncus gregiflorus",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-3e28ae8ec3fe72640cfdb6c2",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -4288,20 +3576,12 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Juncus kraussii",
-      "commonNames": [
-        "Sea Rush"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
+          "itemId": "pop-0ec156c9156c5e7458f7748a",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4318,36 +3598,72 @@
           "code": "172",
           "name": "Floodplain Wetland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-0d74377f494a3b5a2b6ce417",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Juncus procerus",
-      "commonNames": [
-        "Tall Rush"
-      ],
+      "scientificName": "Juncus pauciflorus",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
+          "itemId": "pop-20b529430b5f762854058bff",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Juncus planifolius",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "53",
-          "name": "Swamp Scrub"
-        },
+          "itemId": "pop-82283022126deec2abecad5d",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Juncus sarophorus",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
+          "itemId": "pop-61e0adcb96224e592591022d",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Juncus subsecundus",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "927",
-          "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
+          "itemId": "pop-ec3c1a52b9f342958c098fa1",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4368,35 +3684,27 @@
           "code": "23",
           "name": "Herb-rich Foothill Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Kunzea ericoides",
-      "commonNames": [
-        "Burgan"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
+          "itemId": "pop-f1a906077a0c1c9221d55db1",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Lachnagrostis filiformis var. filiformis",
-      "commonNames": [
-        "Common Blown-grass"
-      ],
+      "scientificName": "Kunzea leptospermoides",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "641",
-          "name": "Riparian Woodland"
+          "itemId": "pop-13654e5c4a0ec1178f851e0f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4421,175 +3729,42 @@
           "code": "23",
           "name": "Herb-rich Foothill Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Lemna disperma",
-      "commonNames": [
-        "Common Duckweed"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
+          "itemId": "pop-0d231b8b7eaad87d0adc9d4e",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Lepidosperma canescens",
-      "commonNames": [
-        "Hoary Rapier-sedge"
-      ],
+      "scientificName": "Lagenophora sublyrata",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
+          "itemId": "pop-1d4bd14d0e8144c32b8eea71",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Lepidosperma elatius",
-      "commonNames": [
-        "Tall Sword-sedge"
-      ],
+      "scientificName": "Lepidosperma gunnii",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lepidosperma filiforme",
-      "commonNames": [
-        "Common Rapier-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lepidosperma laterale",
-      "commonNames": [
-        "Variable Sword-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "93",
-          "name": "Sandstone Ridge Shrubland"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "937",
-          "name": "Swampy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lepidosperma laterale var. laterale",
-      "commonNames": [
-        "Variable Sword-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lepidosperma laterale var. majus",
-      "commonNames": [
-        "Variable Sword-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "18",
-          "name": "Riparian Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lepidosperma longitudinale",
-      "commonNames": [
-        "Pithy Sword-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lepidosperma semiteres",
-      "commonNames": [
-        "Wire Rapier-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Leptinella reptans s.l.",
-      "commonNames": [
-        "Creeping Cotula"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "10",
-          "name": "Estuarine Wetland"
+          "itemId": "pop-1b7da06fd0b070cc7d9da327",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4622,6 +3797,13 @@
           "code": "897",
           "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-e993614a7f222ffef468a2cc",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -4644,6 +3826,13 @@
         {
           "code": "175",
           "name": "Grassy Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-249f254b5f6e85afb6d8187f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4720,32 +3909,12 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Leptospermum laevigatum",
-      "commonNames": [
-        "Coast Tea-tree"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
-        },
-        {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
-        },
-        {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+          "itemId": "pop-29fa2dcae9542dd21f9901c7",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4784,24 +3953,12 @@
           "code": "851",
           "name": "Stream Bank Shrubland"
         }
-      ]
-    },
-    {
-      "scientificName": "Leptospermum myrsinoides",
-      "commonNames": [
-        "Heath Tea-tree"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
+          "itemId": "pop-fceab744a1e2f3363f512f39",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4817,6 +3974,13 @@
         {
           "code": "132",
           "name": "Plains Grassland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-9fe7f78629f627a2d14aed3f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4837,89 +4001,27 @@
           "code": "921",
           "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Leucopogon australis",
-      "commonNames": [
-        "Spike Beard-heath"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "8",
-          "name": "Wet Heathland"
+          "itemId": "pop-a727bb471b2bbe62cc2b2b4d",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
     {
-      "scientificName": "Leucopogon parviflorus",
-      "commonNames": [
-        "Coast Beard-heath"
-      ],
+      "scientificName": "Linum marginale",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
-        },
-        {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
-        },
-        {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
-        }
-      ]
-    },
-    {
-      "scientificName": "Leucopogon virgatus",
-      "commonNames": [
-        "Common Beard-heath"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lindsaea linearis",
-      "commonNames": [
-        "Screw Fern"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
+          "itemId": "pop-add8191c37c640fe2bee0c5b",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -4956,98 +4058,42 @@
           "code": "172",
           "name": "Floodplain Wetland"
         }
-      ]
-    },
-    {
-      "scientificName": "Lobelia pedunculata s.l.",
-      "commonNames": [
-        "Matted Pratia"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "18",
-          "name": "Riparian Forest"
+          "itemId": "pop-f624374ac366b8720da763bf",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Lobelia pratioides",
-      "commonNames": [
-        "Poison Lobelia"
-      ],
+      "scientificName": "Lobelia pedunculata",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "18",
-          "name": "Riparian Forest"
+          "itemId": "pop-9df6fb11ccf5ab3972eced26",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Lomandra filiformis",
-      "commonNames": [
-        "Wattle Mat-rush"
-      ],
+      "scientificName": "Lomandra filiformis ssp filiformis",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "61",
-          "name": "Box Ironbark Forest"
-        },
-        {
-          "code": "76",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
+          "itemId": "pop-485dc9cacd260e1c334ecc50",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5092,54 +4138,17 @@
           "code": "921",
           "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Lomandra nana",
-      "commonNames": [
-        "Dwarf Mat-rush"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
+          "itemId": "pop-46465cdf0446c88a9ce515f7",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lomandra sororia",
-      "commonNames": [
-        "Small Mat-rush"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Lycopodium deuterodensum",
-      "commonNames": [
-        "Bushy Clubmoss"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
+          "itemId": "pop-7ec37654619feea9c5b4fc2d",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -5156,6 +4165,13 @@
           "code": "53",
           "name": "Swamp Scrub"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-f05f1a93d1bd51d4f9775443",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -5170,6 +4186,48 @@
         {
           "code": "53",
           "name": "Swamp Scrub"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-1eb60fa36f1b71a1c39d659e",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-0eb3a7a0e59d7d3bb3fc1161",
+          "size": "14cm",
+          "priceCents": 3300
+        }
+      ]
+    },
+    {
+      "scientificName": "Machaerina articulata",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-95746258319eccd7a9ffa2db",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Marsilea drummondii",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-41978fb4f67f5fbbac3d8ea5",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5193,6 +4251,18 @@
         {
           "code": "937",
           "name": "Swampy Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-2115c295f2ceedb38dc4ab02",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-4720a3f95d9087f72bd9dcc2",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
@@ -5230,36 +4300,42 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-267ef534e8749e6274a6bb39",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Melaleuca squarrosa",
-      "commonNames": [
-        "Scented Paperbark"
-      ],
+      "scientificName": "Melaleuca parvistaminea",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
+          "itemId": "pop-2c3ee799943882ec571ad8bf",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Melicytus dentatus",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "18",
-          "name": "Riparian Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "172",
-          "name": "Floodplain Wetland"
+          "itemId": "pop-27134569de2e28ecef0013cc",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5275,6 +4351,18 @@
         {
           "code": "641",
           "name": "Riparian Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-6d56e5a4c8d7b22edb80c8a9",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-96a4b71f11a741307ef48697",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
@@ -5311,142 +4399,42 @@
           "code": "803",
           "name": "Plains Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Microlaena stipoides var. stipoides",
-      "commonNames": [
-        "Weeping Grass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "53",
-          "name": "Swamp Scrub"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "67",
-          "name": "Alluvial Terraces Herb-rich Woodland"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
-        },
-        {
-          "code": "897",
-          "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
-        },
-        {
-          "code": "927",
-          "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
+          "itemId": "pop-06eb6d1582e1e0e50f85c0bc",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Mimulus repens",
-      "commonNames": [
-        "Creeping Monkey-flower"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "10",
-          "name": "Estuarine Wetland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Monotoca scoparia",
-      "commonNames": [
-        "Prickly Broom-heath"
-      ],
+      "scientificName": "Microseris walteri",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
+          "itemId": "pop-47690e60bb193e967aec2914",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Myoporum insulare",
-      "commonNames": [
-        "Boobyalla",
-        "Common Boobialla"
-      ],
+      "scientificName": "Montia australasica",
+      "commonNames": [],
       "layers": [
-        "Shrub Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+          "itemId": "pop-e0bdf0fc64137d3c1a7ce5fe",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5467,6 +4455,13 @@
           "code": "47",
           "name": "Valley Grassy Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-32fcffa696b7a8a90084f62b",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -5482,54 +4477,27 @@
           "code": "641",
           "name": "Riparian Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Nertera granadensis",
-      "commonNames": [
-        "Matted Nertera"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
+          "itemId": "pop-5a66a333de4d32c59f9ee434",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Notelaea ligustrina",
-      "commonNames": [
-        "Privet Mock-olive"
-      ],
+      "scientificName": "Nicotiana suaveolens",
+      "commonNames": [],
       "layers": [
-        "Sub-Canopy Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "18",
-          "name": "Riparian Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Olearia argophylla",
-      "commonNames": [
-        "Musk Daisy-bush"
-      ],
-      "layers": [
-        "Sub-Canopy Layer"
-      ],
-      "evcs": [
-        {
-          "code": "30",
-          "name": "Wet Forest"
+          "itemId": "pop-14580eeb79259b2aae6957b7",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5554,133 +4522,57 @@
           "code": "45",
           "name": "Shrubby Foothill Forest"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-dbf4d7e1a0de287a1732c12e",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Olearia teretifolia",
-      "commonNames": [
-        "Cypress Daisy-bush"
-      ],
+      "scientificName": "Olearia myrsinoides",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "93",
-          "name": "Sandstone Ridge Shrubland"
+          "itemId": "pop-b41a4a78d328be0a5f112b05",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Opercularia varia",
-      "commonNames": [
-        "Variable Stinkweed"
-      ],
+      "scientificName": "Olearia ramulosa",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-cc9ec7540e26f54528b1803e",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Oxalis exilis",
-      "commonNames": [
-        "Shady Wood-sorrel"
-      ],
+      "scientificName": "Ornduffia reniformis",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Oxalis perennans",
-      "commonNames": [
-        "Grassland Wood-sorrel"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "67",
-          "name": "Alluvial Terraces Herb-rich Woodland"
-        },
-        {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
-        },
-        {
-          "code": "76",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "132",
-          "name": "Plains Grassland"
-        },
-        {
-          "code": "641",
-          "name": "Riparian Woodland"
-        },
-        {
-          "code": "803",
-          "name": "Plains Woodland"
-        },
-        {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
-        },
-        {
-          "code": "897",
-          "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
+          "itemId": "pop-e72b933d6588f908c3304a60",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5721,24 +4613,47 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-c04baa129f2240572e7194cf",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Ozothamnus turbinatus",
-      "commonNames": [
-        "Coast Everlasting"
+      "scientificName": "Pandorea pandorana",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
       ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-14d7545fe73ddb95140b56e0",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-026c5febb4f5fc4ceae47cd9",
+          "size": "14cm",
+          "priceCents": 3300
+        }
+      ]
+    },
+    {
+      "scientificName": "Patersonia occidentalis",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+          "itemId": "pop-ee4fda8a6ad323a0bb938df1",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5762,6 +4677,13 @@
         {
           "code": "921",
           "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-cec70038482d3800b9385997",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5790,101 +4712,12 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Persicaria praetermissa",
-      "commonNames": [
-        "Spotted Knotweed"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "53",
-          "name": "Swamp Scrub"
-        }
-      ]
-    },
-    {
-      "scientificName": "Persicaria subsessilis",
-      "commonNames": [
-        "Hairy Knotweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Phragmites australis",
-      "commonNames": [
-        "Common Reed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "10",
-          "name": "Estuarine Wetland"
-        },
-        {
-          "code": "53",
-          "name": "Swamp Scrub"
-        },
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "68",
-          "name": "Creekline Grassy Woodland"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "172",
-          "name": "Floodplain Wetland"
-        },
-        {
-          "code": "641",
-          "name": "Riparian Woodland"
-        },
-        {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
-        },
-        {
-          "code": "937",
-          "name": "Swampy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Phyllanthus hirtellus",
-      "commonNames": [
-        "Thyme Spurge"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
+          "itemId": "pop-ad110a0ee90784c4bdd95f58",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -5930,6 +4763,28 @@
           "code": "897",
           "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-7bdbb7cc590280cd72340ee9",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Platylobium infecundum",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-b86495663e35211fb7c0ddd4",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -5953,35 +4808,12 @@
           "code": "127",
           "name": "Valley Heathy Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Poa australis spp. agg.",
-      "commonNames": [
-        "Tussock Grass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Poa clelandii",
-      "commonNames": [
-        "Noah's Ark"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
+          "itemId": "pop-db2f8acd211aeb1e9a7f728a",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6002,20 +4834,17 @@
           "code": "29",
           "name": "Damp Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Poa helmsii",
-      "commonNames": [
-        "Swamp Tussock-grass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "30",
-          "name": "Wet Forest"
+          "itemId": "pop-de42aba3b01c1fcd9c125988",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-ade15fea6513b423f8a1f05d",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -6092,6 +4921,18 @@
           "code": "937",
           "name": "Swampy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-4604a0d6f91b12f7cf75c748",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-483c5495cd4e372bd7f42074",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -6110,6 +4951,13 @@
         {
           "code": "127",
           "name": "Valley Heathy Forest"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-9273503aaa0dad5f707cbbe1",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6134,6 +4982,13 @@
         {
           "code": "934",
           "name": "Brackish Grassland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-40f21a26aa110792c6a5cfd6",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -6182,66 +5037,32 @@
           "code": "897",
           "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Poa sieberiana var. sieberiana",
-      "commonNames": [
-        "Grey Tussock-grass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
+          "itemId": "pop-30b36815d511d4d4969474b5",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
+          "itemId": "pop-f81c16305d648696efc6efa1",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
     {
-      "scientificName": "Poa tenera",
-      "commonNames": [
-        "Slender Tussock-grass"
-      ],
+      "scientificName": "Podolepis decipiens",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "18",
-          "name": "Riparian Forest"
-        },
-        {
-          "code": "937",
-          "name": "Swampy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Polystichum proliferum",
-      "commonNames": [
-        "Mother Shield-fern"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "30",
-          "name": "Wet Forest"
+          "itemId": "pop-723c1c1231256f2a47bec594",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6261,6 +5082,13 @@
         {
           "code": "29",
           "name": "Damp Forest"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-055cade502746f6b60248e23",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6290,24 +5118,12 @@
           "code": "164",
           "name": "Creekline Herb-rich Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Poranthera microphylla",
-      "commonNames": [
-        "Small Poranthera"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
+          "itemId": "pop-1798db1fdb015c8270adfbbd",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6332,174 +5148,127 @@
           "code": "45",
           "name": "Shrubby Foothill Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Pteridium esculentum",
-      "commonNames": [
-        "Austral Bracken"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
-        },
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "18",
-          "name": "Riparian Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "45",
-          "name": "Shrubby Foothill Forest"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-79b16755da6899f8237b0211",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Pterostylis longifolia s.l.",
-      "commonNames": [
-        "Tall Greenhood"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Pultenaea daphnoides",
-      "commonNames": [
-        "Large-leaf Bush-pea"
-      ],
+      "scientificName": "Prostanthera melissifolia",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
+          "itemId": "pop-ce27298a9335c2d07b5be90c",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-8f7e5ce671dc1be292a4c038",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
     {
-      "scientificName": "Pultenaea humilis",
-      "commonNames": [
-        "Dwarf Bush-pea"
+      "scientificName": "Pterostylis curta",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
       ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-05a55ed73c362dd38397439e",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Pterostylis nutans",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-f8c1718d7f3b9c6c1b78f0ad",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Ptilotus spathulatus",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
+          "itemId": "pop-4b53ce5393604ae3e98a1ecc",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Ranunculus lappaceus",
-      "commonNames": [
-        "Common Buttercup"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "67",
-          "name": "Alluvial Terraces Herb-rich Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Rhagodia candolleana",
-      "commonNames": [
-        "Seaberry Saltbush"
-      ],
+      "scientificName": "Pultenaea gunnii ssp. gunnii",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
+          "itemId": "pop-d4bb868ea38b52fdf7fa2a40",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Rhagodia candolleana ssp. candolleana",
-      "commonNames": [
-        "Seaberry Saltbush"
-      ],
+      "scientificName": "Pultenaea pedunculata",
+      "commonNames": [],
       "layers": [
-        "Shrub Layer"
+        "Layer to confirm"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
+          "itemId": "pop-c1a389d75a4de1fce99a374f",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
+          "itemId": "pop-51ce39839e6acbd0a0410163",
+          "size": "14cm",
+          "priceCents": 3300
+        }
+      ]
+    },
+    {
+      "scientificName": "Ranunculus inundatus",
+      "commonNames": [],
+      "layers": [
+        "Layer to confirm"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
+          "itemId": "pop-b9ddef4198e0a226ccd283c8",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6521,81 +5290,107 @@
           "code": "641",
           "name": "Riparian Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Rumex brownii",
-      "commonNames": [
-        "Slender Dock"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "641",
-          "name": "Riparian Woodland"
+          "itemId": "pop-a9d072e9f4a28b5d16924df6",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Sambucus gaudichaudiana",
-      "commonNames": [
-        "White Elderberry"
-      ],
+      "scientificName": "Rytidosperma fulvum",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
+          "itemId": "pop-7990af09ebc21083468c60e6",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Samolus repens",
-      "commonNames": [
-        "Creeping Brookweed"
-      ],
+      "scientificName": "Rytidosperma geniculatum",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        },
-        {
-          "code": "10",
-          "name": "Estuarine Wetland"
-        },
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
+          "itemId": "pop-12fa5e11f1641bbbc1215f0f",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Sarcocornia quinqueflora",
-      "commonNames": [
-        "Beaded Glasswort"
-      ],
+      "scientificName": "Rytidosperma pallidum",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
+          "itemId": "pop-0bf91927316acb1867923c65",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Rytidosperma racemosum",
+      "commonNames": [],
+      "layers": [
+        "Herb Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-e3a261c86175653f9f4a2b06",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Rytidosperma setaceum",
+      "commonNames": [],
+      "layers": [
+        "Herb Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-5528ae3be3334b56a39dde9c",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        },
+          "itemId": "pop-c8242ebf122c200227025b36",
+          "size": "14cm",
+          "priceCents": 2200
+        }
+      ]
+    },
+    {
+      "scientificName": "Rytidosperma tenuius",
+      "commonNames": [],
+      "layers": [
+        "Herb Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "934",
-          "name": "Brackish Grassland"
+          "itemId": "pop-f2e011cffefac7ebcff2ab92",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6620,269 +5415,27 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Schoenus apogon",
-      "commonNames": [
-        "Common Bog-sedge"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
-        },
-        {
-          "code": "937",
-          "name": "Swampy Woodland"
+          "itemId": "pop-03fe67971da65ad68740ddce",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Schoenus breviculmis",
-      "commonNames": [
-        "Matted Bog-sedge"
-      ],
+      "scientificName": "Scutellaria humilis",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Schoenus lepidosperma",
-      "commonNames": [
-        "Slender Bog-sedge"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Sebaea albidiflora",
-      "commonNames": [
-        "White Sebaea"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Selaginella uliginosa",
-      "commonNames": [
-        "Swamp Selaginella"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Selliera radicans",
-      "commonNames": [
-        "Shiny Swamp-mat"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        },
-        {
-          "code": "10",
-          "name": "Estuarine Wetland"
-        },
-        {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Senecio glomeratus",
-      "commonNames": [
-        "Annual Fireweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Senecio lautus",
-      "commonNames": [
-        "Dune Fireweed",
-        "Variable Groundsel"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
-        },
-        {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
-        },
-        {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
-        }
-      ]
-    },
-    {
-      "scientificName": "Senecio linearifolius",
-      "commonNames": [
-        "Fireweed Groundsel"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Senecio minimus",
-      "commonNames": [
-        "Shrubby Fireweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "2",
-          "name": "Coast Banksia Woodland"
-        },
-        {
-          "code": "83",
-          "name": "Swampy Riparian Woodland"
-        },
-        {
-          "code": "126",
-          "name": "Swampy Riparian Complex"
-        },
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Senecio quadridentatus",
-      "commonNames": [
-        "Cottony Fireweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        },
-        {
-          "code": "641",
-          "name": "Riparian Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Senecio sp. aff. tenuiflorus",
-      "commonNames": [
-        "Beaked Fireweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "164",
-          "name": "Creekline Herb-rich Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Senecio tenuiflorus",
-      "commonNames": [
-        "Slender Fireweed"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
+          "itemId": "pop-87d8e479b666ca860d3d52c3",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6903,20 +5456,42 @@
           "code": "175",
           "name": "Grassy Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-ac1620eb6c55ab92d10635d3",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Solenogyne dominii",
-      "commonNames": [
-        "Smooth Solenogyne"
-      ],
+      "scientificName": "Solanum laciniatum",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "47",
-          "name": "Valley Grassy Forest"
+          "itemId": "pop-55bddc8b1f7a0dbba717ccc4",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Solenogyne gunnii",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
+        {
+          "itemId": "pop-c2df2fc3c394f0bcf0e1cb8e",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -6938,20 +5513,12 @@
           "code": "921",
           "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Sporobolus virginicus",
-      "commonNames": [
-        "Marine Couch"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
+          "itemId": "pop-04fb5ea8ba93ad72d29f6dab",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
@@ -6968,69 +5535,27 @@
           "code": "21",
           "name": "Shrubby Dry Forest"
         }
-      ]
-    },
-    {
-      "scientificName": "Stackhousia monogyna",
-      "commonNames": [
-        "Creamy Candles"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "128",
-          "name": "Grassy Forest"
+          "itemId": "pop-593220b79d80d41e1e4ce87b",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Stellaria angustifolia",
-      "commonNames": [
-        "Swamp Starwort"
-      ],
+      "scientificName": "Stylidium armeria",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "53",
-          "name": "Swamp Scrub"
-        }
-      ]
-    },
-    {
-      "scientificName": "Stellaria flaccida",
-      "commonNames": [
-        "Forest Starwort"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "29",
-          "name": "Damp Forest"
-        },
-        {
-          "code": "45",
-          "name": "Shrubby Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Stellaria pungens",
-      "commonNames": [
-        "Prickly Starwort"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
+          "itemId": "pop-e8e8eb7a23f8f7c9d545493b",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -7047,118 +5572,17 @@
           "code": "93",
           "name": "Sandstone Ridge Shrubland"
         }
-      ]
-    },
-    {
-      "scientificName": "Stylidium graminifolium s.l.",
-      "commonNames": [
-        "Grass Trigger-plant"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Stylidium graminifolium s.s.",
-      "commonNames": [
-        "Grass Trigger-plant"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Suaeda australis",
-      "commonNames": [
-        "Austral Seablite"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        }
-      ]
-    },
-    {
-      "scientificName": "Tecticornia arbuscula",
-      "commonNames": [
-        "Shrubby Glasswort"
-      ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
-        {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        }
-      ]
-    },
-    {
-      "scientificName": "Tecticornia pergranulata",
-      "commonNames": [
-        "Black Samphire"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
-        }
-      ]
-    },
-    {
-      "scientificName": "Tetragonia implexicoma",
-      "commonNames": [
-        "Bower Spinach"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "160",
-          "name": "Coastal Dune Scrub"
+          "itemId": "pop-e791578b9187698ca8bc3789",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "858",
-          "name": "Coastal Alkaline Scrub"
-        },
-        {
-          "code": "921",
-          "name": "Coast Banksia Woodland / Coastal Dune Scrub Mosaic"
-        }
-      ]
-    },
-    {
-      "scientificName": "Tetrarrhena distichophylla",
-      "commonNames": [
-        "Hairy Rice-grass"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
+          "itemId": "pop-af21362f58250da647788ef5",
+          "size": "14cm",
+          "priceCents": 3300
         }
       ]
     },
@@ -7180,20 +5604,12 @@
           "code": "8",
           "name": "Wet Heathland"
         }
-      ]
-    },
-    {
-      "scientificName": "Tetratheca labillardierei",
-      "commonNames": [
-        "Glandular Pink-bells"
       ],
-      "layers": [
-        "Shrub Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "20",
-          "name": "Heathy Dry Forest"
+          "itemId": "pop-ddb5e80cf03584b5ef9a26cf",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -7266,63 +5682,12 @@
           "code": "927",
           "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Tricoryne elatior",
-      "commonNames": [
-        "Yellow Rush-lily"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Triglochin procerum",
-      "commonNames": [
-        "Water Ribbons",
-        "Water-ribbons"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "172",
-          "name": "Floodplain Wetland"
-        },
-        {
-          "code": "641",
-          "name": "Riparian Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Triglochin procerum s.l.",
-      "commonNames": [
-        "Water Ribbons"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "53",
-          "name": "Swamp Scrub"
-        },
-        {
-          "code": "851",
-          "name": "Stream Bank Shrubland"
-        },
-        {
-          "code": "927",
-          "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
+          "itemId": "pop-ada87d68f1ff5d1b137ea418",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -7339,54 +5704,17 @@
           "code": "9",
           "name": "Coastal Saltmarsh"
         }
-      ]
-    },
-    {
-      "scientificName": "Triglochin striatum",
-      "commonNames": [
-        "Streaked Arrowgrass"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "10",
-          "name": "Estuarine Wetland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Urtica incisa",
-      "commonNames": [
-        "Scrub Nettle"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "18",
-          "name": "Riparian Forest"
+          "itemId": "pop-3a40fbb616620c98e8eece84",
+          "size": "tubestock",
+          "priceCents": 440
         },
         {
-          "code": "56",
-          "name": "Floodplain Riparian Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Utricularia tenella",
-      "commonNames": [
-        "Pink Bladderwort"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "934",
-          "name": "Brackish Grassland"
+          "itemId": "pop-1a2cc5e2a76fb96242bea256",
+          "size": "14cm",
+          "priceCents": 2200
         }
       ]
     },
@@ -7415,6 +5743,13 @@
           "code": "67",
           "name": "Alluvial Terraces Herb-rich Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-055c9516d913ffdfb625e238",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
@@ -7429,6 +5764,13 @@
         {
           "code": "56",
           "name": "Floodplain Riparian Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-3ec8458288b92ba873265f6b",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -7445,20 +5787,27 @@
           "code": "641",
           "name": "Riparian Woodland"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-1f15e854f7dac88b42778bb8",
+          "size": "tubestock",
+          "priceCents": 440
+        }
       ]
     },
     {
-      "scientificName": "Viola cleistogamoides",
-      "commonNames": [
-        "Hidden Violet"
-      ],
+      "scientificName": "Viola betonicifolia",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "6",
-          "name": "Sand Heathland"
+          "itemId": "pop-917384ff9ceffaa17be1f2ed",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -7503,6 +5852,18 @@
           "code": "160",
           "name": "Coastal Dune Scrub"
         }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-17aa00424844186a043a0003",
+          "size": "tubestock",
+          "priceCents": 440
+        },
+        {
+          "itemId": "pop-a2b7a265d82adb1c69dda131",
+          "size": "14cm",
+          "priceCents": 2200
+        }
       ]
     },
     {
@@ -7538,102 +5899,72 @@
           "code": "897",
           "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
         }
-      ]
-    },
-    {
-      "scientificName": "Wahlenbergia gracilis s.l.",
-      "commonNames": [
-        "Sprawling Bluebell"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "20",
-          "name": "Heathy Dry Forest"
+          "itemId": "pop-9cf12008f73014646c077dab",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Wahlenbergia gracilis s.s.",
-      "commonNames": [
-        "Sprawling Bluebell"
-      ],
+      "scientificName": "Vittadinia muelleri",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "641",
-          "name": "Riparian Woodland"
+          "itemId": "pop-8ee5b37f37f8e338ec9b07ba",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Wahlenbergia spp.",
-      "commonNames": [
-        "Bluebells"
-      ],
+      "scientificName": "Wahlenbergia capillaris",
+      "commonNames": [],
       "layers": [
-        "Herb Layer"
+        "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
+          "itemId": "pop-033da0561dbff146022ea626",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Wahlenbergia gracilis",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
+          "itemId": "pop-397bf5c4597e9532888ed6cd",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
+      "scientificName": "Wahlenbergia multicaulis",
+      "commonNames": [],
+      "layers": [
+        "Shrub Layer"
+      ],
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "22",
-          "name": "Grassy Dry Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "47",
-          "name": "Valley Grassy Forest"
-        },
-        {
-          "code": "55",
-          "name": "Plains Grassy Woodland"
-        },
-        {
-          "code": "67",
-          "name": "Alluvial Terraces Herb-rich Woodland"
-        },
-        {
-          "code": "76",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        },
-        {
-          "code": "896",
-          "name": "Grassy Woodland / Heathy Dry Forest Complex"
-        },
-        {
-          "code": "897",
-          "name": "Plains Grassland / Plains Grassy Woodland Mosaic"
-        },
-        {
-          "code": "927",
-          "name": "Plains Grassy Woodland / Swamp Scrub / Plains Grassy Wetland Mosaic"
+          "itemId": "pop-88da708241a12bdaf3291afb",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
@@ -7658,154 +5989,42 @@
           "code": "803",
           "name": "Plains Woodland"
         }
-      ]
-    },
-    {
-      "scientificName": "Wilsonia backhousei",
-      "commonNames": [
-        "Bindweed Wilsonia"
       ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
+      "retailOffers": [
         {
-          "code": "9",
-          "name": "Coastal Saltmarsh"
+          "itemId": "pop-50fd8f2955539b8e048cd92d",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Wurmbea dioica",
-      "commonNames": [
-        "Early Nancy"
-      ],
+      "scientificName": "Xanthorrhoea minor",
+      "commonNames": [],
       "layers": [
         "Herb Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "128",
-          "name": "Grassy Forest"
-        },
-        {
-          "code": "132",
-          "name": "Plains Grassland"
+          "itemId": "pop-98da957db64beebf21b91cc5",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     },
     {
-      "scientificName": "Xanthorrhoea australis",
-      "commonNames": [
-        "Austral Grass-tree"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "6",
-          "name": "Sand Heathland"
-        },
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        },
-        {
-          "code": "21",
-          "name": "Shrubby Dry Forest"
-        },
-        {
-          "code": "93",
-          "name": "Sandstone Ridge Shrubland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Xanthorrhoea minor ssp. lutea",
-      "commonNames": [
-        "Small Grass-tree"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "16",
-          "name": "Lowland Forest"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        },
-        {
-          "code": "48",
-          "name": "Heathy Woodland"
-        },
-        {
-          "code": "127",
-          "name": "Valley Heathy Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Xanthosia dissecta s.l.",
-      "commonNames": [
-        "Cut-leaf Xanthosia"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "8",
-          "name": "Wet Heathland"
-        }
-      ]
-    },
-    {
-      "scientificName": "Xanthosia pusilla spp. agg.",
-      "commonNames": [
-        "Heath Xanthosia"
-      ],
+      "scientificName": "Xerochrysum viscosum",
+      "commonNames": [],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [
+      "evcs": [],
+      "retailOffers": [
         {
-          "code": "3",
-          "name": "Damp Sands Herb-rich Woodland"
-        },
-        {
-          "code": "23",
-          "name": "Herb-rich Foothill Forest"
-        }
-      ]
-    },
-    {
-      "scientificName": "Xerochrysum spp.",
-      "commonNames": [
-        "Everlasting"
-      ],
-      "layers": [
-        "Herb Layer"
-      ],
-      "evcs": [
-        {
-          "code": "20",
-          "name": "Heathy Dry Forest"
-        },
-        {
-          "code": "175",
-          "name": "Grassy Woodland"
+          "itemId": "pop-d41deb2a1f006b970c2056a6",
+          "size": "tubestock",
+          "priceCents": 440
         }
       ]
     }

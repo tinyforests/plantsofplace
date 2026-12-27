@@ -164,3 +164,16 @@ sessions were left unpaid. No live customer payment or test email was submitted.
 - The original Stripe implementation guide was `iguide_61VtspV72tUZDFfXu41HkmfFdSmGl`.
   See [Checkout fulfilment](https://docs.stripe.com/checkout/fulfillment)
   and [manual tax rates](https://docs.stripe.com/payments/checkout/use-manual-tax-rates).
+
+## 27 December 2026 — Supplier-backed catalogue
+
+227 current supplier-matched plant names, 270 preorder size options. Greenlink
+tubestock $4.40, Plantmark 14 cm $22 and Kuranga 14 cm $33, all including GST.
+All are preorders subject to sourcing, including pot-size confirmation. Where
+both 14 cm suppliers list the same taxon, Plantmark is the $22 preorder; Kuranga
+at $33 is an alternative only with the customer's agreement if Plantmark
+cannot supply. Never silently substitute at a higher price. Existing order
+rows, checkout fingerprints, payment reconciliation, postage and tax mode
+are unchanged. New offers at a different price get new IDs. Only the server
+allowlist authorises checkout. The new service-role-only RPC accepts its
+trusted unit price and validates the size/price pair independently.

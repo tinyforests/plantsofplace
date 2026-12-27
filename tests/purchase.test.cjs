@@ -25,7 +25,7 @@ async function add(ui, name = 'Themeda triandra', size = 'tubestock', quantity =
 const snapshot = ui => JSON.parse(JSON.stringify(ui.state.cart));
 
 test('size selection works independently of availability and survives a stock retry', async () => {
-  const plant = taxa.find(t => t.scientificName === 'Themeda triandra');
+  const plant = taxa.find(t => t.scientificName === 'Bulbine bulbosa');
   const pot = payloadFor(plant.scientificName).offers.find(o => o.size === '14cm');
   let available = [];
   const ui = controller(async () => response({ enabled: true, pricingVersion: 4, offers: available }));
@@ -86,21 +86,21 @@ test('successful Add to cart reveals the rendered cart without a focus jump, res
   }
 });
 
-test('all 680 real backend offers match the exact catalogue taxa and approved prices', async () => {
+test('all 270 real backend offers match the exact catalogue taxa and approved prices', async () => {
   const ui = controller();
   const accepted = [];
-  assert.equal(taxa.length, 340); assert.equal(productionOffers.length, 680);
+  assert.equal(taxa.length, 227); assert.equal(productionOffers.length, 270);
   for (const plant of taxa) {
     await ui.selectPlant(plant);
     assert.equal(ui.state.status, 'ready', plant.scientificName);
-    assert.equal(ui.state.offers.length, 2, plant.scientificName);
+    assert.equal(ui.state.offers.length, plant.retailOffers.length, plant.scientificName);
     accepted.push(...ui.state.offers.map(offer => offer.itemId));
   }
-  assert.equal(new Set(accepted).size, 680);
+  assert.equal(new Set(accepted).size, 270);
   assert.deepEqual(PRICES, { tubestock: 440, '14cm': 2200 });
   assert.equal(POSTAGE_CENTS, 1395);
   for (const offer of productionOffers) {
-    assert.equal(offer.priceCents, PRICES[offer.size]);
+    assert.equal(offer.priceCents, {greenlink:440,plantmark:2200,kuranga:3300}[offer.supplier]);
     assert.equal(offer.taxCents, Math.round(offer.priceCents / 11));
     assert.equal(offer.basePriceCents + offer.taxCents, offer.priceCents);
   }
@@ -201,11 +201,11 @@ test('same variants consolidate; pots force the whole mixed cart to Auburn picku
 
 test('cart persists across reload with exact qualifiers and both formats', async () => {
   const saved = storage(); const ui = controller(defaultFetcher, { storage: saved });
-  await add(ui, 'Eucalyptus radiata s.l.', 'tubestock', 4);
-  await add(ui, 'Eucalyptus radiata ssp. radiata', '14cm', 2);
+  await add(ui, 'Eucalyptus leucoxylon ssp. connata', 'tubestock', 4);
+  await add(ui, 'Acacia acinacea', '14cm', 2);
   const reloaded = controller(defaultFetcher, { storage: saved });
   assert.deepEqual(snapshot(reloaded), snapshot(ui)); assert.equal(reloaded.state.fulfilment, 'pickup');
-  assert.equal(orderTotalCents(reloaded.state), 6160);
+  assert.equal(orderTotalCents(reloaded.state), 8360);
   reloaded.clear(); assert.deepEqual(controller(defaultFetcher, { storage: saved }).state.cart, []);
 });
 
@@ -244,7 +244,7 @@ test('corrupt or hostile saved carts fail closed and stored prices/URLs are disc
   }
   const polluted = JSON.stringify({ ...base, items: [{ ...base.items[0], priceCents: 1, url: 'https://evil.example', customerEmail: 'private@example.test' }] });
   const ui = controller(defaultFetcher, { storage: storage(polluted) });
-  assert.deepEqual(Object.keys(ui.state.cart[0]).sort(), ['itemId', 'quantity', 'scientificName', 'size']);
+  assert.deepEqual(Object.keys(ui.state.cart[0]).sort(), ['itemId', 'priceCents', 'quantity', 'scientificName', 'size']);
   assert.equal(orderTotalCents(ui.state), 1835);
   assert.throws(() => savedCart(JSON.stringify({ ...base, items: Array(100).fill(base.items[0]) })));
 });
@@ -255,7 +255,7 @@ test('restored identity tampering is rejected after trusted offers are refetched
   let posts = 0;
   const ui = controller(async (url, options) => { if (options.method === 'POST') posts++; return defaultFetcher(url, options); },
     { storage: storage(JSON.stringify({ version: 1, items: altered, fulfilment: 'post' })) });
-  assert.equal(await ui.checkout(), false); assert.equal(posts, 0); assert.match(ui.state.error, /couldn’t confirm Bulbine/);
+  assert.equal(await ui.checkout(), false); assert.equal(posts, 0); assert.match(ui.state.storageNotice, /no longer in our preorder range/); assert.equal(ui.state.cart.length,0);
 });
 
 test('checkout revalidates every plant and sends only canonical items, fulfilment, pricing version and request ID', async () => {
@@ -324,10 +324,10 @@ test('old selection responses cannot replace newer plant options or erase the ca
   const old = deferred(), current = deferred(); let startRace = false, calls = 0;
   const ui = controller((url, options) => !startRace ? defaultFetcher(url, options) : (++calls === 1 ? old.promise : current.promise));
   await add(ui); const before = snapshot(ui); startRace = true;
-  const a = ui.selectPlant(taxa.find(plant => plant.scientificName === 'Eucalyptus radiata'));
+  const a = ui.selectPlant(taxa.find(plant => plant.scientificName === 'Acacia acinacea'));
   const b = ui.selectPlant(taxa.find(plant => plant.scientificName === 'Bulbine bulbosa'));
   current.resolve(response(payloadFor('Bulbine bulbosa'))); await b;
-  old.resolve(response(payloadFor('Eucalyptus radiata'))); await a;
+  old.resolve(response(payloadFor('Acacia acinacea'))); await a;
   assert.equal(ui.state.plant.scientificName, 'Bulbine bulbosa'); assert.deepEqual(snapshot(ui), before);
 });
 
@@ -364,8 +364,8 @@ test('endpoint and Stripe redirect boundaries remain strict', () => {
   for (const route of ['c', 'g']) assert.equal(checkoutURL('https://checkout.stripe.com/' + route + '/pay/cs_test_123'), 'https://checkout.stripe.com/' + route + '/pay/cs_test_123');
   for (const url of ['javascript:alert(1)', 'https://checkout.stripe.com.evil.example/g/pay/cs_live_123', 'https://checkout.stripe.com@evil.example/c/pay/cs_live_123', 'https://checkout.stripe.com:444/g/pay/cs_live_123', 'https://checkout.stripe.com/redirect']) assert.equal(checkoutURL(url), null);
   const offer = productionOffers[0];
-  assert.equal(validateOffers({ enabled: true, pricingVersion: 4, offers: [{ ...offer, scientificName: offer.scientificName + ' s.l.' }] }, offer.scientificName).length, 0);
-  assert.equal(validateOffers({ enabled: true, pricingVersion: 4, offers: [offer, offer] }, offer.scientificName).length, 0);
+  assert.equal(validateOffers({ enabled: true, pricingVersion: 4, offers: [{ ...offer, scientificName: offer.scientificName + ' s.l.' }] }, offer.scientificName, [offer]).length, 0);
+  assert.equal(validateOffers({ enabled: true, pricingVersion: 4, offers: [offer, offer] }, offer.scientificName, [offer]).length, 0);
 });
 
 test('confirmed expiry retires only the request ID; the next explicit retry starts a new checkout', async () => {
@@ -417,4 +417,15 @@ test('503 and unsafe error bodies preserve retry identity; non-v4 request IDs ne
   assert.equal(await wrongVersion.checkout(), false);
   assert.equal(await wrongVersion.checkout(), false, 'Retry cannot reuse a rejected UUID');
   assert.equal(posts, 0);
+});
+
+test('Kuranga retail price is charged only for its exact approved offer; no automatic substitute', async () => {
+  const ui = controller();
+  await add(ui, 'Acacia acinacea', '14cm', 2);
+  await add(ui, 'Bulbine bulbosa', '14cm', 1);
+  assert.equal(orderTotalCents(ui.state), 8800);
+  const plant = taxa.find(t => t.scientificName === 'Bulbine bulbosa');
+  const offer = productionOffers.find(o => o.scientificName === plant.scientificName && o.size === '14cm');
+  assert.equal(validateOffers({ enabled:true, pricingVersion:4, offers:[{...offer,priceCents:3300}] },plant.scientificName,plant.retailOffers).length,0);
+  assert.equal(await ui.checkout(),true);
 });

@@ -6,7 +6,8 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const walk = dir => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap(d => d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith('.html') ? [path.join(dir, d.name)] : []);
-const pages = ['index.html', 'catalogue.html', ...walk('plants'), ...walk('communities')];
+const allPages = ['index.html', 'catalogue.html', ...walk('plants'), ...walk('communities')];
+const pages = allPages.filter(rel => !read(rel).includes('<meta name="robots" content="noindex">'));
 
 test('every indexable page has a unique title, description and self canonical', () => {
   const titles = new Set(), descs = new Set();
@@ -44,24 +45,27 @@ test('plant pages link to the exact catalogue preorder and match published price
   const product = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const expected = offers.filter(o => o.scientificName === 'Themeda triandra').map(o => (o.priceCents / 100).toFixed(2)).sort();
   assert.deepEqual(product.offers.map(o => o.price).sort(), expected);
-  assert.equal(walk('plants').length, JSON.parse(read('data/email-species.json')).taxa.length + 1);
+  assert.equal(pages.filter(p=>p.startsWith('plants/')).length, JSON.parse(read('data/email-species.json')).taxa.length + 1);
 });
 
 test('homepage, preorder controls, all plant pages and search metadata agree on final prices', () => {
-  assert.ok(read('index.html').includes('"priceRange":"$4.40–$22.00"'));
+  assert.ok(read('index.html').includes('"priceRange":"$4.40–$33.00"'));
   const catalogue = read('catalogue.html');
-  assert.match(catalogue, /value="tubestock".*<b>\$4\.40<\/b>/);
-  assert.match(catalogue, /value="14cm".*<b>\$22\.00<\/b>/);
+  assert.match(catalogue, /value="tubestock".*<b>—<\/b>/);
+  assert.match(catalogue, /value="14cm".*<b>—<\/b>/);
   assert.match(catalogue, /<small>Includes GST<\/small>/);
-  assert.ok(catalogue.includes('Tubestock postage is $13.95 for the whole order.'));
-  for (const rel of walk('plants').filter(rel => rel !== 'plants/index.html')) {
+  const offers = JSON.parse(read('supabase/functions/_shared/offers.json'));
+  for (const rel of pages.filter(rel => rel.startsWith('plants/') && rel !== 'plants/index.html')) {
     const html = read(rel);
-    assert.ok(html.includes('<b>Tubestock</b><div class="price">$4.40</div>'), rel);
-    assert.ok(html.includes('<b>14 cm pot</b><div class="price">$22.00</div>'), rel);
-    assert.ok(html.includes('Prices in AUD, including GST.'), rel);
-    assert.doesNotMatch(html, /\$4(?![\d.])|\$4\.00\b|\$20\b/, rel);
     const product = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    assert.deepEqual(product.offers.map(o => [o.name, o.price, o.priceCurrency]),
-      [['Tubestock', '4.40', 'AUD'], ['14 cm pot', '22.00', 'AUD']], rel);
+    const expected = offers.filter(o => product.offers.some(a=>a.sku===o.itemId));
+    assert.ok(expected.length, rel);
+    assert.ok(html.includes('Prices in AUD, including GST.'), rel);
+    assert.deepEqual(product.offers.map(o => [o.sku,o.price,o.priceCurrency]), expected.sort((a,b)=>a.priceCents-b.priceCents).map(o => [o.itemId,(o.priceCents/100).toFixed(2),'AUD']), rel);
+    for (const o of expected) assert.ok(html.includes('<div class="price">$'+(o.priceCents/100).toFixed(2)+'</div>'),rel);
+  }
+  for (const rel of allPages.filter(p=>!pages.includes(p))) {
+    assert.doesNotMatch(read(rel), /"@type":"Product"/);
+    assert.ok(!read('sitemap.xml').includes('<loc>https://plantsofplace.com/'+rel.replace(/index\.html$/,'')+'</loc>'));
   }
 });

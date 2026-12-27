@@ -101,8 +101,7 @@
   if (!root.document) return;
 
   const doc = root.document;
-  const listings = studioListings(root.fetch.bind(root));
-  let loadingStudio = true;
+  const loadingStudio = false;
   let taxa = [];
   let photos = {};
   let selected = null;
@@ -112,27 +111,6 @@
     if (className) node.className = className;
     if (value !== undefined) node.textContent = value;
     return node;
-  }
-
-  // The A–Z reference index keeps its ecological groupings. Additional studio
-  // plants link to their live catalogue entry, with no implied plant community.
-  if (byId('studio-index')) {
-    const existing = Array.from(doc.querySelectorAll('ul.links a[href^="/plants/"] .s'),
-      item => ({ scientificName: item.textContent }));
-    listings.then(rows => {
-      const list = byId('studio-index').querySelector('ul');
-      for (const plant of mergeListings(existing, rows)) {
-        if (!plant.studioSizes) continue;
-        const item = element('li');
-        const link = element('a');
-        link.href = catalogueURL(plant.scientificName);
-        link.append(element('span', 'n', plant.scientificName), element('span', 's', studioPrices(plant)));
-        item.append(link);
-        list.append(item);
-      }
-      byId('studio-index').hidden = !list.childElementCount;
-    });
-    return;
   }
 
   let stock = new Map();
@@ -250,7 +228,7 @@
         }
         card.append(prices);
       } else {
-        card.append(element('p', 'plant-meta', taxon.layers.join(' · ') + '\n' + taxon.evcs.length + (taxon.evcs.length === 1 ? ' plant community' : ' plant communities')));
+        card.append(element('p', 'plant-meta', taxon.retailOffers.map(o => sizeName(o.size) + ' ' + sizePrice(o.priceCents)).join(' · ') + (taxon.evcs.length ? '\n' + taxon.evcs.length + (taxon.evcs.length === 1 ? ' mapped plant community' : ' mapped plant communities') : '')));
         showCardStock(card);
       }
       fragment.append(card);
@@ -355,17 +333,6 @@
     if (query) byId('plant-search').value = query.slice(0, 80);
     renderList();
     selectFromURL(false);
-    // Keep saved carts, prices and availability checks restricted to the
-    // original catalogue. A late response must not reset the shopper's choice.
-    listings.then(rows => {
-      loadingStudio = false;
-      const merged = mergeListings(taxa, rows);
-      if (merged !== taxa) {
-        taxa = merged;
-        renderList();
-      }
-      if (!selected && new URLSearchParams(root.location.search).has('plant')) selectFromURL(false);
-    });
   }).catch(() => {
     byId('catalogue-error').hidden = false;
     byId('catalogue-count').textContent = 'Catalogue unavailable';

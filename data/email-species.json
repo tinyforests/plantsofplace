@@ -3695,11 +3695,18 @@
     },
     {
       "scientificName": "Kunzea leptospermoides",
-      "commonNames": [],
+      "commonNames": [
+        "Burgan"
+      ],
       "layers": [
         "Shrub Layer"
       ],
-      "evcs": [],
+      "evcs": [
+        {
+          "code": "55",
+          "name": "Plains Grassy Woodland"
+        }
+      ],
       "retailOffers": [
         {
           "itemId": "pop-13654e5c4a0ec1178f851e0f",
@@ -4378,6 +4385,10 @@
         {
           "code": "29",
           "name": "Damp Forest"
+        },
+        {
+          "code": "55",
+          "name": "Plains Grassy Woodland"
         },
         {
           "code": "68",
@@ -5977,6 +5988,10 @@
         "Herb Layer"
       ],
       "evcs": [
+        {
+          "code": "55",
+          "name": "Plains Grassy Woodland"
+        },
         {
           "code": "61",
           "name": "Box Ironbark Forest"

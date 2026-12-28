@@ -685,7 +685,7 @@ function useMyLocation(){
 
 /* Plant photos (CC0 / CC BY / CC BY-SA via iNaturalist; credits at /credits/) */
 let PHOTOS={};
-if(typeof fetch==='function') fetch('data/plant-images.json').then(r=>r.ok?r.json():{photos:{}}).then(d=>{
+if(typeof fetch==='function') fetch('data/plant-images.json?v=c82cf392191e').then(r=>r.ok?r.json():{photos:{}}).then(d=>{
   PHOTOS=d.photos||{};
   // Populate botanical photographs before considering a studio fallback.
   document.querySelectorAll('#strata .card .glyph').forEach(glyph=>{

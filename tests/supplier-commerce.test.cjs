@@ -21,6 +21,26 @@ test('all exact source selections and prices match the browser and server', asyn
     assert.throws(()=>validateCartPurchase(body,[{...o,priceCents:1}]));
     if(o.size==='14cm') assert.throws(()=>validateCartPurchase({...body,fulfilment:'post'},offers));
   }
-  assert.deepEqual(counts,{greenlink:206,plantmark:48,kuranga:16});
+  assert.deepEqual(counts,{greenlink:206,plantmark:48,kuranga:407});
   assert.equal(sourcing.sources.filter(s=>s.sources.plantmark&&s.sources.kuranga).length,9);
+});
+
+test('expanded native nursery offers have supplier reference, no inferred local EVC and no known grafted listing', () => {
+  const photos = require('../data/plant-images.json').photos;
+  const held = sourcing.kuranga_range_audit.held;
+  assert.equal(sourcing.kuranga_range_audit.rows_observed, 458);
+  assert.equal(sourcing.kuranga_range_audit.pages, 23);
+  assert.equal(taxa.length, 618);
+  for (const t of taxa.filter(x => x.supplierPhotoUrl)) {
+    assert.equal(new URL(t.supplierPhotoUrl).origin, 'https://www.kuranga.com.au');
+    const s = sourcing.sources.find(s => s.scientificName === t.scientificName);
+    assert.ok(s.sources.kuranga);
+    if (t.layers.includes('Layer to confirm')) assert.deepEqual(t.evcs, []);
+    if (t.scientificName.includes('‘') && photos[t.scientificName]) {
+      assert.equal(photos[t.scientificName].inat_taxon, t.scientificName);
+    }
+  }
+  for (const h of held.filter(h => h.reason.startsWith('Grafted'))) {
+    assert.ok(!taxa.some(t => t.scientificName === h.name && sourcing.sources.find(s => s.scientificName === t.scientificName).sources.kuranga));
+  }
 });

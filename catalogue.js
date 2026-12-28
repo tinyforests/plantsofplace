@@ -260,6 +260,16 @@
       byId('selected-common').textContent = selected.commonNames.join(' · ');
       byId('selected-common').hidden = selected.commonNames.length === 0;
       byId('selected-layer').textContent = selected.layers.join(' · ');
+      let photoReference = null;
+      try {
+        const url = new URL(selected.supplierPhotoUrl);
+        if (url.origin === 'https://www.kuranga.com.au' && (url.pathname.startsWith('/plant/') || url.pathname === '/plant-finder/all-plants/')) photoReference = url.href;
+      } catch {}
+      const supplierPhoto = byId('supplier-photo-reference');
+      supplierPhoto.hidden = !photoReference;
+      if (photoReference) byId('supplier-photo-link').href = photoReference;
+      else byId('supplier-photo-link').removeAttribute('href');
+
       const list = doc.createDocumentFragment();
       selected.evcs.forEach(evc => {
         const item = element('li');

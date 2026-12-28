@@ -1,0 +1,19 @@
+name: Review alternative native plant photographs (read only)
+on:
+  push:
+    branches: [photo-quality-alternatives-2026-12-28]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect alternatives for exact botanical taxa
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 scripts/review-photo-alternatives.py ${{ matrix.group }}

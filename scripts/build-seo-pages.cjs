@@ -131,6 +131,8 @@ const ORG = {
   hasMerchantReturnPolicy: {"@type":"MerchantReturnPolicy","merchantReturnLink":"https://plantsofplace.com/ordering/#returns"}
 };
 
+// The landing page menu. index.html, catalogue.html and thank-you.html carry their own copies.
+const MENU = `<header class="site-menu"><a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="35"></a><nav class="nav-links" aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Plant catalogue</a></nav><a class="patch-btn list-link" href="/#plant-list">Your plant list <span class="patch-count" id="list-count">0</span></a></header>`;
 const CSS = `
 :root{--soil:#2C3526;--paper:#FFF0DC;--card:#FAF2E1;--growth:#7C9A52;--leaf:#A8C285;--brass:#B49A63;--soil-70:rgba(44,53,38,.7);--soil-15:rgba(44,53,38,.15)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -221,7 +223,7 @@ function page({ title, description, canonical, body, schema = [], hero, ogImage 
 ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n')}
 </head>
 <body>
-<header class="site-menu"><a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="35"></a><nav class="nav-links" aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Plant catalogue</a></nav><a class="patch-btn list-link" href="/#plant-list">Your plant list <span class="patch-count" id="list-count">0</span></a></header>
+${MENU}
 <div class="hero"><div class="wrap">${hero}</div></div>
 <main><div class="wrap">${body}</div></main>
 <footer><div class="wrap">
@@ -363,7 +365,6 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
 }
 
 // ---------- community pages ----------
-const PACK_CSS = ".pack{border:1px solid currentColor;padding:28px clamp(18px,4vw,36px);margin:34px 0}.pack h2{margin:0 0 12px}.pack p{max-width:60ch}.pack ul{list-style:none;margin:18px 0;padding:0;columns:2 280px;column-gap:40px}.pack li{display:flex;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(44,53,38,.2);break-inside:avoid}.pack li b{width:1.2em}.pack li a{color:inherit}.pack .n,.pack .s{display:block}.pack .s{font-family:IBM Plex Mono,monospace;color:var(--soil-70);font-size:.8rem}";
 function packSection(e) {
   const pack = packs[e.code];
   if (!pack) return '';
@@ -373,10 +374,13 @@ function packSection(e) {
     const name = `<span class="n">${esc(common)}</span><span class="s">${esc(sci)}</span>`;
     return `<li><b>${count}</b>${p ? `<a href="${plantURL(p)}">${name}</a>` : `<span>${name}</span>`}</li>`;
   };
-  return `<style>${PACK_CSS}</style><section class="pack" id="pack" aria-labelledby="pack-title"><h2 id="pack-title">${esc(pack.title)}</h2>
-<p>${total} little plants that belong together, enough for ${esc(pack.area)}. <strong>${money(pack.priceCents)} inc GST.</strong></p>
-<ul>${pack.plants.map(row).join('')}</ul>
-<p>Packs are made up in the courtyard at 140 Auburn Road, Hawthorn. <a href="mailto:hello@gardenerandson.com?subject=Plains%20Grassy%20Woodland%20pack">Ask us when the next ones are ready</a>.</p></section>`;
+  return `<link rel="stylesheet" href="${galleryAsset('dear-woodland.css')}"><section class="dw" id="pack" aria-labelledby="pack-title">
+<img class="dw-look" src="/media/dear-woodland/look-down.webp" width="1200" height="759" alt="Look down. A drawing of the woodland floor, with grasses, bluebells, daisies and wood-sorrel. Most of a grassy woodland is down here. Hardly anyone notices.">
+<div class="dw-in"><div class="dw-head"><span class="dw-label">${esc(pack.title.toLowerCase())}</span><h2 id="pack-title">Take some home</h2></div>
+<div class="dw-card"><ul>${pack.plants.map(row).join('')}</ul><p class="dw-sum">= ${total} little plants</p></div>
+<div class="dw-box"><img src="/media/dear-woodland/box.webp" width="975" height="1020" loading="lazy" alt="A drawing of the pack: a white box with a pink heart on it, full of grasses and flowers"><p class="dw-price"><strong>${money(pack.priceCents)}</strong> inc GST</p></div>
+<div class="dw-foot"><p>${esc(pack.planting)} Enough for ${esc(pack.area)}.</p>
+<div><p class="dw-hand">in the courtyard at 140 auburn road, hawthorn</p><a class="dw-ask" href="mailto:hello@gardenerandson.com?subject=${encodeURIComponent(pack.title)}">Ask when the next ones are ready</a></div></div></div></section>`;
 }
 for (const e of evcs) {
   const byLayer = new Map();
@@ -457,7 +461,8 @@ const retiredPage = (title, message, reference) => `<!DOCTYPE html><html lang="e
 <meta name="robots" content="noindex"><meta name="description" content="${esc(message)}">
 <title>${esc(title)} | Plants of Place</title>
 <style>body{margin:0;background:#fff0dc;color:#2c3526;font:1.1rem/1.6 Georgia,serif}main{max-width:700px;margin:12vh auto;padding:32px}a{color:inherit}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1}</style>
-</head><body><main><a href="/">Plants of Place</a><h1>${esc(title)}</h1><p>${esc(message)}</p><p><a href="/catalogue.html">Browse our current preorder catalogue</a> · <a href="${reference}">Ecological reference</a></p></main></body></html>\n`;
+<link rel="stylesheet" href="${galleryAsset('site-menu.css')}"><script src="${galleryAsset('site-menu.js')}" defer></script>
+</head><body>${MENU}<main><h1>${esc(title)}</h1><p>${esc(message)}</p><p><a href="/catalogue.html">Browse our current preorder catalogue</a> · <a href="${reference}">Ecological reference</a></p></main></body></html>\n`;
 for (const p of retired) {
   if (!slugs.has(p.slug)) write('plants/' + p.slug + '/index.html', retiredPage(p.scientificName, 'This plant is not in our current preorder range.', 'https://ecologicalregistry.org'));
 }

@@ -4,46 +4,15 @@
     "priceCents": 8800,
     "area": "about 4 square metres",
     "plants": [
-      [
-        5,
-        "Weeping Grass",
-        "Microlaena stipoides"
-      ],
-      [
-        3,
-        "Kangaroo Grass",
-        "Themeda triandra"
-      ],
-      [
-        3,
-        "Tall Bluebell",
-        "Wahlenbergia stricta"
-      ],
-      [
-        3,
-        "Kidney-weed",
-        "Dichondra repens"
-      ],
-      [
-        2,
-        "Grassland Wood-sorrel",
-        "Oxalis perennans"
-      ],
-      [
-        2,
-        "Cut-leaf Daisy",
-        "Brachyscome multifida"
-      ],
-      [
-        1,
-        "Burgan",
-        "Kunzea leptospermoides"
-      ],
-      [
-        1,
-        "River Red Gum",
-        "Eucalyptus camaldulensis"
-      ]
-    ]
+      [5, "Weeping Grass", "Microlaena stipoides"],
+      [3, "Kangaroo Grass", "Themeda triandra"],
+      [3, "Bluebells", "Wahlenbergia stricta"],
+      [3, "Kidney-weed", "Dichondra repens"],
+      [2, "Grassland Wood-sorrel", "Oxalis perennans"],
+      [2, "Cut-leaf Daisy", "Brachyscome multifida"],
+      [1, "Burgan", "Kunzea leptospermoides"],
+      [1, "River Red Gum", "Eucalyptus camaldulensis"]
+    ],
+    "planting": "Open sun, autumn to early spring. Grass first, small ones in between. Burgan and red gum behind. Water them through their first summer."
   }
 }

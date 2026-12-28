@@ -1,0 +1,33 @@
+/* The Dear Woodland pack, in the campaign's marker, handwriting and typewriter lettering. */
+@font-face{font-family:'DW Marker';src:url(fonts/permanent-marker-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DW Hand';src:url(fonts/reenie-beanie-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DW Type';src:url(fonts/special-elite-latin-400-normal.woff2) format('woff2');font-display:swap}
+.dw{--ink:#2e3528;--card:#fffaf0;margin:44px 0 56px;color:var(--ink);font-family:'DW Type','Courier New',monospace;font-size:1.05rem;line-height:1.55;background:#b5cb86;overflow:hidden}
+.dw-look{display:block;width:100%;height:auto;background:#ffefdc}
+.dw-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px 48px;padding:clamp(34px,5vw,60px) clamp(20px,5vw,60px)}
+.dw-head{grid-column:1/-1}
+.dw-label{display:inline-block;background:var(--card);padding:7px 14px 4px;transform:rotate(-1.2deg);font-size:1.05rem}
+.dw h2{font:400 clamp(2.7rem,8vw,5.4rem)/.98 'DW Marker',cursive;text-transform:uppercase;letter-spacing:-.01em;margin:18px 0 0;transform:rotate(-2deg);transform-origin:left}
+.dw-card{position:relative;background:var(--card);padding:44px clamp(18px,3vw,30px) 18px;margin:26px 0 0;transform:rotate(-1.2deg);box-shadow:0 1px 0 rgba(46,53,40,.35);align-self:start}
+.dw-card::before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:27px;margin-left:-60px;background:#f4a79b;transform:rotate(-2.5deg)}
+.dw-card ul{list-style:none;margin:0;padding:0}
+.dw-card li{display:flex;gap:16px;align-items:baseline;border-bottom:1.5px solid var(--ink);padding:7px 0 5px}
+.dw-card b{font:400 1.35rem/1 'DW Marker',cursive;width:1em;flex:none}
+.dw-card li a,.dw-card li>span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;flex:1;color:inherit;text-decoration:none}
+.dw-card .n{font:400 1.85rem/1.05 'DW Hand',cursive;text-transform:lowercase}
+.dw-card .s{font-size:.72rem;line-height:1.4}
+.dw-card li a:hover .n,.dw-card li a:focus-visible .n{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.dw-sum{font:400 1.95rem/1.1 'DW Hand',cursive;margin:14px 0 0}
+.dw-box{align-self:end;text-align:center}
+.dw-box img{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+.dw-price{display:inline-block;background:#f4bf44;padding:9px 20px 6px;margin-top:-8px;transform:rotate(-2deg);font-size:1.05rem;position:relative}
+.dw-price strong{font:400 2.3rem/1 'DW Marker',cursive;margin-right:6px}
+.dw-foot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px 48px;margin-top:22px;align-items:start}
+.dw-foot p{margin:0;max-width:52ch}
+.dw-foot a{color:inherit;text-underline-offset:4px}
+.dw-hand{font:400 1.95rem/1.05 'DW Hand',cursive}
+.dw-ask{display:inline-block;margin-top:16px;background:var(--ink);color:#ffefdc!important;text-decoration:none;padding:15px 22px 11px}
+.dw-ask:hover{background:#465040}
+.dw a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@media(max-width:1040px){.dw-card .s{width:100%;font-size:.8rem}}
+@media(max-width:760px){.dw-in,.dw-foot{grid-template-columns:minmax(0,1fr)}.dw-box{margin-top:18px}.dw-box img{max-width:330px}.dw-card .n,.dw-sum,.dw-hand{font-size:1.8rem}}

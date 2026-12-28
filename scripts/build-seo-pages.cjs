@@ -138,7 +138,7 @@ a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
 .top{background:var(--soil);color:var(--paper)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
-.brand{display:block}.brand img{display:block;width:330px;height:auto}@media(max-width:640px){.brand img{width:min(230px,56vw)}}
+.brand{display:block}.brand img{display:block;width:240px;height:auto}@media(max-width:640px){.brand img{width:min(190px,50vw)}}
 .foot-logo{display:block;width:180px;height:auto;margin-bottom:16px}
 .top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
 .top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
@@ -224,7 +224,7 @@ ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="330" height="46"></a>
+<a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="33"></a>
 <nav aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Preorder</a><a href="/#visit">Visit Hawthorn</a></nav>
 </div></header>
 <div class="hero"><div class="wrap">${hero}</div></div>

@@ -73,7 +73,8 @@
     box-shadow:0 1px 0 var(--soil-15);
   }
   .brand{display:flex;align-items:baseline;gap:11px;text-decoration:none}
-  .brand img{display:block;width:52px;height:52px}
+  .brand img{display:block;width:330px;height:auto}
+  @media(max-width:640px){.brand img{width:min(230px,56vw)}}
   .brand .icon-beige,nav.on-dark .brand .icon-green{display:none}
   nav.on-dark .brand .icon-beige{display:block}
   .catalogue-link{margin-left:auto;margin-right:20px;font-family:'IBM Plex Mono',monospace;font-size:.875rem;text-underline-offset:5px;color:var(--soil)}
@@ -365,8 +366,8 @@
 
 <nav id="nav" class="on-dark">
   <a class="brand" href="#top" aria-label="Plants of Place, back to top">
-    <img class="icon-green" src="/brand/icon-green.svg" alt="" width="52" height="52">
-    <img class="icon-beige" src="/brand/icon-beige.svg" alt="" width="52" height="52">
+    <img class="icon-green" src="/brand/header-green.svg" alt="" width="330" height="46">
+    <img class="icon-beige" src="/brand/header-beige.svg" alt="" width="330" height="46">
   </a>
   <a class="catalogue-link" href="catalogue.html">Plant catalogue</a>
   <button class="patch-btn" onclick="openDrawer()">

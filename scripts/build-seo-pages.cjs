@@ -190,7 +190,7 @@ ul.links .s{display:block;font-family:'IBM Plex Mono',monospace;color:var(--soil
 footer{background:var(--soil);color:var(--paper);padding:48px 0;font-size:.9rem}
 footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
 footer h4{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;opacity:.65;margin-bottom:10px;font-weight:400}
-footer ul{list-style:none}footer li{margin:4px 0}footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .cols>div+div p,footer li{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.7}footer ul{list-style:none}footer li{margin:4px 0}footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 footer .fine{margin-top:32px;opacity:.6;font-size:.78rem}
 `;
 
@@ -233,7 +233,7 @@ ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n
 <div class="cols">
 <div><img class="foot-logo" src="/brand/logo-beige.svg" alt="Plants of Place" width="180" height="130"><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
 <div><h4>Visit our Hawthorn nursery</h4><p>140 Auburn Road<br>Hawthorn VIC 3122</p><p><a href="tel:+61406059866">0406 059 866</a><br>Mon–Fri: 10 am–3 pm<br>Sat &amp; Sun: 10 am–2 pm</p><p><a href="${esc(DIRECTIONS_URL)}">Get directions →</a><br><a href="/#visit">Visiting and collection details</a></p></div>
-<div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="/ordering/">Delivery, collection &amp; returns</a></li></ul></div>
+<div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="/ordering/">Delivery, collection &amp; returns</a></li></ul></div>
 <div><h4>The ecosystem</h4><ul><li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li><li><a href="https://findmyevc.com">Find My EVC</a></li><li><a href="https://ecologicalregistry.org">Ecological Registry</a></li><li><a href="https://guide.gardenerandson.com">Field Guide</a></li></ul></div>
 </div>
 <p class="fine">Gardener &amp; Son works on the unceded lands of the Wurundjeri Woi-wurrung people of the Kulin Nation. Sovereignty was never ceded.<br>Palettes drawn from Victorian EVC benchmarks.</p>

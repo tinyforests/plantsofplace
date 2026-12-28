@@ -1,0 +1,22 @@
+name: Discover licensed botanical photos (review only)
+on:
+  push:
+    branches:
+      - licensed-photo-discovery-2026-12-28
+permissions:
+  contents: read
+jobs:
+  discover:
+    name: Photo candidates (${{ matrix.source }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [inat, commons]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Retrieve exact-taxon photo metadata
+        run: node scripts/discover-licensed-photos.cjs "${{ matrix.source }}"

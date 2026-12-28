@@ -1,0 +1,14 @@
+name: Verify selected photo high resolution (read only)
+on:
+  push:
+    branches: [photo-quality-verify-2026-12-28]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m pip install --quiet Pillow
+          python3 scripts/photo-quality-verify.py

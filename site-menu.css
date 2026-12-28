@@ -1,5 +1,6 @@
 /* The landing page menu, used on every other page. Keep in step with nav styles in index.html. */
 @font-face{font-family:'Menu Mono';src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
+.site-menu,.site-menu *{box-sizing:border-box}
 .site-menu{display:flex;align-items:center;gap:14px;padding:20px clamp(20px,5vw,56px);background:#2c3526;color:#fff0dc;line-height:1.6}
 .site-menu .brand{display:block;margin-right:auto}
 .site-menu .brand img{display:block;width:240px;height:auto}

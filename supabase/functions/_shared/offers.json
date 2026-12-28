@@ -2804,6 +2804,20 @@
     "supplier": "greenlink"
   },
   {
+    "itemId": "pop-b4a7a4ebf703919e93110635",
+    "scientificName": "Oxalis perennans",
+    "size": "tubestock",
+    "priceCents": 440,
+    "basePriceCents": 400,
+    "taxCents": 40,
+    "fulfilment": [
+      "pickup",
+      "post"
+    ],
+    "preorder": true,
+    "supplier": "studio"
+  },
+  {
     "itemId": "pop-c04baa129f2240572e7194cf",
     "scientificName": "Ozothamnus ferrugineus",
     "size": "tubestock",

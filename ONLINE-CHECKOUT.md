@@ -177,3 +177,7 @@ rows, checkout fingerprints, payment reconciliation, postage and tax mode
 are unchanged. New offers at a different price get new IDs. Only the server
 allowlist authorises checkout. The new service-role-only RPC accepts its
 trusted unit price and validates the size/price pair independently.
+
+## 28 December 2026 — Wood-sorrel and the Dear Woodland pack
+
+Oxalis perennans added as $4.40 tubestock, supplier `studio` (sourced by Gardener & Son, grower to be recorded). `plant-commerce` version 23 imports `offers-packed.js`: after changing `offers.json`, run `node supabase/scripts/pack-offers.mjs`, then deploy. `catalogue.html?pack=55` fills the cart with the pack.

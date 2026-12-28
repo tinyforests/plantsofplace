@@ -26,6 +26,7 @@ const retired = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/retired-plant-r
 const retiredCommunities = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/retired-community-routes.json'), 'utf8'));
 const growingGuides = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/plant-growing-guides.json'), 'utf8'));
 // Packs sold in the courtyard, by EVC code. A plant outside the preorder range is listed without a link.
+const packTaxa = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/email-species.json'), 'utf8')).taxa;
 const packs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/plant-packs.json'), 'utf8'));
 // Plant photos: commercially usable licences only (CC0, CC BY, CC BY-SA), credited per photo.
 const IMG_FILE = path.join(ROOT, 'data/plant-images.json');
@@ -374,13 +375,18 @@ function packSection(e) {
     const name = `<span class="n">${esc(common)}</span><span class="s">${esc(sci)}</span>`;
     return `<li><b>${count}</b>${p ? `<a href="${plantURL(p)}">${name}</a>` : `<span>${name}</span>`}</li>`;
   };
+  // Sold online only when every plant is in the preorder range and they add up to the pack price.
+  const cents = pack.plants.map(([count, , sci]) => count * (packTaxa.find(t => t.scientificName === sci)?.retailOffers.find(o => o.size === 'tubestock')?.priceCents ?? NaN)).reduce((a, b) => a + b, 0);
+  const button = cents === pack.priceCents
+    ? `<a class="dw-ask" href="/catalogue.html?pack=${e.code}" rel="nofollow">Buy this pack</a>`
+    : `<a class="dw-ask" href="mailto:hello@gardenerandson.com?subject=${encodeURIComponent(pack.title)}">Ask when the next ones are ready</a>`;
   return `<link rel="stylesheet" href="${galleryAsset('dear-woodland.css')}"><section class="dw" id="pack" aria-labelledby="pack-title">
 <img class="dw-look" src="/media/dear-woodland/look-down.webp" width="1200" height="759" alt="Look down. A drawing of the woodland floor, with grasses, bluebells, daisies and wood-sorrel. Most of a grassy woodland is down here. Hardly anyone notices.">
 <div class="dw-in"><div class="dw-head"><span class="dw-label">${esc(pack.title.toLowerCase())}</span><h2 id="pack-title">Take some home</h2></div>
 <div class="dw-card"><ul>${pack.plants.map(row).join('')}</ul><p class="dw-sum">= ${total} little plants</p></div>
 <div class="dw-box"><img src="/media/dear-woodland/box.webp" width="975" height="1020" loading="lazy" alt="A drawing of the pack: a white box with a pink heart on it, full of grasses and flowers"><p class="dw-price"><strong>${money(pack.priceCents)}</strong> inc GST</p></div>
 <div class="dw-foot"><p>${esc(pack.planting)} Enough for ${esc(pack.area)}.</p>
-<div><p class="dw-hand">in the courtyard at 140 auburn road, hawthorn</p><a class="dw-ask" href="mailto:hello@gardenerandson.com?subject=${encodeURIComponent(pack.title)}">Ask when the next ones are ready</a></div></div></div></section>`;
+<div><p class="dw-hand">in the courtyard at 140 auburn road, hawthorn</p>${button}</div></div></div></section>`;
 }
 for (const e of evcs) {
   const byLayer = new Map();

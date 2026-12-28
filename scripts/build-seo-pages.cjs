@@ -14,6 +14,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
+const { referencePhotoURL } = require('../catalogue.js');
 const galleryAsset = file => '/' + file + '?v=' + crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex').slice(0, 12);
 const galleryStyles = galleryAsset('plant-gallery.css');
 const galleryScript = galleryAsset('plant-gallery.js');
@@ -255,7 +256,7 @@ const credit = img => {
   const source = commons ? img.commons_url : img.ala_id ? 'https://images.ala.org.au/image/' + img.ala_id : 'https://www.inaturalist.org/photos/' + img.photo_id;
   return `Photo: <a href="${esc(source)}" rel="nofollow">${esc(who)}</a> · <a href="${esc(licUrl)}" rel="license nofollow">${esc(lic)}</a> · via ${provider}${img.note ? ' · ' + esc(img.note) : ''}`;
 };
-const thumb = (img, size = 'small') => img ? img.url.replace(/\/medium\./, '/' + size + '.') : '';
+const thumb = (img, size = 'small') => img ? referencePhotoURL(img.url, size) : '';
 const plantLi = p => p.img
   ? `<li><a class="has-th" href="${plantURL(p)}"><span class="th"><img src="${esc(thumb(p.img))}" alt="" loading="lazy" width="56" height="56"></span><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`
   : `<li><a href="${plantURL(p)}"><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`;
@@ -306,7 +307,7 @@ ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.
 <p class="lede">${p.guide ? esc(p.guide.summary) : esc(nameFull) + ' is listed in our supplier-backed preorder range. ' + (n ? 'Reference palettes map this plant to ' + n + (n === 1 ? ' ecological vegetation class.' : ' ecological vegetation classes.') : 'No EVC association has been confirmed here yet.') + ' Check suitability and local provenance for your site.'}</p>
 ${p.supplierPhotoUrl && !p.img ? `<p><a href="${esc(p.supplierPhotoUrl)}" target="_blank" rel="noopener noreferrer">View plant photos at Kuranga ↗</a></p>` : ''}`;
   const reference = p.img
-    ? `<img src="${esc(p.img.url)}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"${p.img.ala_id ? ' style="aspect-ratio:auto;height:auto"' : ''}><figcaption>${credit(p.img)}</figcaption>`
+    ? `<img src="${esc(thumb(p.img, 'large'))}" alt="${esc(p.common)} (${esc(p.sci)})" decoding="async" style="aspect-ratio:auto;height:auto;max-height:min(68vh,38rem);object-fit:contain;background:transparent"><figcaption>${credit(p.img)}</figcaption>`
     : '';
   const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) +
     `<div${p.img ? ' class="hero-grid"' : ''}><div>${heroText}</div><figure class="photo" data-plant-gallery="${esc(p.sci)}"${p.img ? '' : ' hidden'}>${reference}</figure></div>`;
@@ -334,7 +335,7 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
       alternateName: [p.sci, ...p.commons.slice(1)].filter(x => x !== p.common),
       description,
       category: 'Australian native plants',
-      ...(p.img ? { image: p.img.url } : {}),
+      ...(p.img ? { image: thumb(p.img, 'large') } : {}),
       url: SITE + plantURL(p),
       brand: { '@type': 'Brand', name: 'Plants of Place' },
       offers: p.offers.map(o => ({
@@ -347,7 +348,7 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
     crumbSchema([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]])
   ];
   if (!schema[0].offers.length) delete schema[0].offers;
-  write(`plants/${p.slug}/index.html`, page({ title, description, canonical: plantURL(p), hero, body, schema, ogImage: p.img ? p.img.url : null }));
+  write(`plants/${p.slug}/index.html`, page({ title, description, canonical: plantURL(p), hero, body, schema, ogImage: p.img ? thumb(p.img, 'large') : null }));
 }
 
 // ---------- plants A–Z ----------

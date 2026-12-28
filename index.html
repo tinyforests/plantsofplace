@@ -691,6 +691,13 @@ function useMyLocation(){
 }
 
 /* Plant photos (CC0 / CC BY / CC BY-SA via iNaturalist; credits at /credits/) */
+function referencePhotoURL(url,size){
+  return String(url||'').replace(/^(https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/\d+\/)(?:small|medium|large)\.(jpe?g|png)$/i,'$1'+size+'.$2');
+}
+function referencePhotoSet(photo){
+  const medium=referencePhotoURL(photo.url,'medium'),large=referencePhotoURL(photo.url,'large');
+  return medium===large?'':medium+' 1x, '+large+' 2x';
+}
 let PHOTOS={};
 if(typeof fetch==='function') fetch('data/plant-images.json?v=c82cf392191e').then(r=>r.ok?r.json():{photos:{}}).then(d=>{
   PHOTOS=d.photos||{};
@@ -699,7 +706,7 @@ if(typeof fetch==='function') fetch('data/plant-images.json?v=c82cf392191e').the
     const card=glyph.closest('.card'), photo=PHOTOS[card.querySelector('.bot').textContent];
     if(!photo) return;
     const img=document.createElement('img');
-    img.loading='lazy';img.alt=card.querySelector('.com').textContent;img.src=photo.url.replace('/medium.','/small.');
+    img.loading='lazy';img.decoding='async';img.alt=card.querySelector('.com').textContent;img.src=referencePhotoURL(photo.url,'medium');const srcset=referencePhotoSet(photo);if(srcset)img.srcset=srcset;
     glyph.className='card-photo';glyph.replaceChildren(img);
   });
 }).catch(()=>{}).finally(()=>{
@@ -762,7 +769,7 @@ function buildPalette(evc){
 function cardHTML(p){
   const key=cardKey(p);
   return `<article class="card" data-key="${key}">
-    ${PHOTOS[p.bot]?`<div class="card-photo"><img src="${PHOTOS[p.bot].url.replace('/medium.','/small.')}" alt="${p.com}" loading="lazy"></div>`:`<div class="glyph">${GLYPH[p.l]}</div>`}
+    ${PHOTOS[p.bot]?`<div class="card-photo"><img src="${referencePhotoURL(PHOTOS[p.bot].url,'medium')}"${referencePhotoSet(PHOTOS[p.bot])?' srcset="'+referencePhotoSet(PHOTOS[p.bot])+'"':''} alt="${p.com}" loading="lazy" decoding="async"></div>`:`<div class="glyph">${GLYPH[p.l]}</div>`}
     <div class="bot mono">${p.bot}</div>
     <div class="com">${p.com}</div>
     <p class="note">${p.note}</p>

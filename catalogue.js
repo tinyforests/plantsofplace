@@ -151,11 +151,12 @@
     img.alt = selected.scientificName; img.src = photo.url;
     const caption = doc.createElement('figcaption');
     const atlas = photo.ala_id;
-    const provider = atlas ? 'Atlas of Living Australia' : 'iNaturalist';
+    const commons = typeof photo.commons_url === 'string' && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(photo.commons_url);
+    const provider = commons ? 'Wikimedia Commons' : atlas ? 'Atlas of Living Australia' : 'iNaturalist';
     const source = element('a', '', photo.attribution || provider);
-    source.href = atlas ? 'https://images.ala.org.au/image/' + atlas : 'https://www.inaturalist.org/photos/' + photo.photo_id;
-    const licence = element('a', '', photo.license.toUpperCase().replaceAll('-', ' '));
-    licence.href = photo.license === 'cc-by-3.0-au' ? 'https://creativecommons.org/licenses/by/3.0/au/'
+    source.href = commons ? photo.commons_url : atlas ? 'https://images.ala.org.au/image/' + atlas : 'https://www.inaturalist.org/photos/' + photo.photo_id;
+    const licence = element('a', '', commons && photo.licenseLabel ? photo.licenseLabel : photo.license.toUpperCase().replaceAll('-', ' '));
+    licence.href = commons && /^https:\/\/creativecommons\.org\/(?:licenses|publicdomain)\//.test(photo.licenseUrl || '') ? photo.licenseUrl : photo.license === 'cc-by-3.0-au' ? 'https://creativecommons.org/licenses/by/3.0/au/'
       : photo.license === 'cc0' ? 'https://creativecommons.org/publicdomain/zero/1.0/'
       : 'https://creativecommons.org/licenses/' + photo.license.slice(3) + '/4.0/';
     licence.rel = 'license';

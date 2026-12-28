@@ -20,21 +20,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- Refresh these asset hashes with node scripts/version-catalogue-assets.cjs after edits. -->
-  <link rel="stylesheet" href="catalogue.css?v=a83614db8cd9">
-  <link rel="stylesheet" href="purchase.css?v=c9dcb28834d7">
+  <link rel="stylesheet" href="catalogue.css?v=972e28217e5a">
+  <link rel="stylesheet" href="purchase.css?v=c396bbd91339">
   <link rel="stylesheet" href="plant-gallery.css?v=4cabe223e234">
+  <link rel="stylesheet" href="site-menu.css?v=7cfc3dad6b79">
   <script src="commerce-config.js?v=be5bde4d30a6" defer></script>
   <script src="purchase.js?v=8651b7c9d648" defer></script>
   <script src="plant-gallery.js?v=16a2fd287024" defer></script>
   <script src="plant-order.js?v=9fc1a6527b3a" defer></script>
   <script src="catalogue.js?v=5c74fc81cef0" defer></script>
+  <script src="site-menu.js?v=5451ddafce70" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#catalogue">Skip to plant catalogue</a>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="35"></a>
-    <nav class="catalogue-nav" aria-label="Catalogue navigation"><a class="nav-link" href="#catalogue">Plant catalogue</a><a class="cart-link" id="cart-link" href="#cart">Cart <span id="cart-count">0</span></a></nav>
-  </header>
+  <header class="site-menu has-cart"><a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="35"></a><nav class="nav-links" aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Plant catalogue</a></nav><a class="patch-btn list-link" href="/#plant-list">Your plant list <span class="patch-count" id="list-count">0</span></a><a class="patch-btn cart-link" id="cart-link" href="#cart">Cart <span class="patch-count" id="cart-count">0</span></a></header>
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-inner">

@@ -716,7 +716,15 @@ if(typeof fetch==='function') fetch('data/plant-images.json?v=0de77d894f0e').the
 
 /* ---------------- STATE ---------------- */
 let currentEVC=null;
-let patch={}; // Planning list for this page only; no orders or reservations.
+let patch=loadPatch(); // Planning list kept in this browser only; no orders or reservations.
+function loadPatch(){
+  try{
+    const plain=v=>typeof v==='string'&&!/[<>]/.test(v);
+    return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('pop-plant-list'))||{}).filter(([id,i])=>
+      /^[a-z0-9]+$/i.test(id)&&i&&GLYPH[i.l]&&plain(i.bot)&&plain(i.com)&&Number.isInteger(i.qty)&&i.qty>0));
+  }catch{return {};}
+}
+function savePatch(){try{localStorage.setItem('pop-plant-list',JSON.stringify(patch));}catch{/* the list still works on this page */}}
 
 /* ---------------- PLACE + PALETTE ---------------- */
 function showPalette(code){
@@ -804,6 +812,7 @@ function bumpCount(){
 function patchCount(){return Object.values(patch).reduce((n,i)=>n+i.qty,0);}
 
 function renderPatch(){
+  savePatch();
   document.getElementById('navCount').textContent=patchCount();
   const items=Object.entries(patch);
   const body=document.getElementById('drawerBody');
@@ -837,7 +846,7 @@ function renderPatch(){
 
   foot.innerHTML=`
     <div class="subtotal"><span class="l">${patchCount()} plants in your list</span></div>
-    <p class="foot-note">This is a planning list that stays on this page. To preorder, open each plant in the catalogue.</p>
+    <p class="foot-note">This is a planning list, saved in this browser only. To preorder, open each plant in the catalogue.</p>
     <a class="checkout" href="catalogue.html">Open preorder catalogue</a>`;
 }
 function setQty(id,d){
@@ -851,6 +860,7 @@ function removeLine(id){delete patch[id];renderPatch();}
 /* ---------------- DRAWER ---------------- */
 function openDrawer(){
   renderPatch();
+  if(!currentEVC&&patchCount())document.getElementById('drawerPlace').textContent='Your saved plants';
   document.getElementById('drawer').classList.add('open');
   document.getElementById('scrim').classList.add('open');
   document.body.style.overflow='hidden';
@@ -860,6 +870,12 @@ function closeDrawer(){
   document.getElementById('scrim').classList.remove('open');
   document.body.style.overflow='';
 }
+// The menu on every other page links here to open the list.
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('navCount').textContent=patchCount();
+  if(location.hash==='#plant-list'){history.replaceState(null,'',location.pathname);openDrawer();}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){patch=loadPatch();document.getElementById('navCount').textContent=patchCount();}});
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
 
 /* ---------------- HERO FILM ---------------- */

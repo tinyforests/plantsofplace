@@ -15,7 +15,7 @@ for (const file of ['catalogue.js', 'index.html']) {
   if (!pattern.test(source)) throw new Error('Missing photo manifest reference in ' + file);
   fs.writeFileSync(targetFile, source.replace(pattern, (_, quote) => quote + photoManifest + '?v=' + photoHash + quote));
 }
-for (const asset of ['catalogue.css', 'purchase.css', 'plant-gallery.css', 'commerce-config.js', 'purchase.js', 'plant-gallery.js', 'plant-order.js', 'catalogue.js']) {
+for (const asset of ['catalogue.css', 'purchase.css', 'plant-gallery.css', 'commerce-config.js', 'purchase.js', 'plant-gallery.js', 'plant-order.js', 'catalogue.js', 'site-menu.css', 'site-menu.js']) {
   const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, asset))).digest('hex').slice(0, 12);
   const pattern = new RegExp('(["\\\'])' + asset.replace('.', '\\.') + '(?:\\?v=[a-f0-9]+)?(["\\\'])', 'g');
   if (!pattern.test(html)) throw new Error('Missing catalogue asset: ' + asset);

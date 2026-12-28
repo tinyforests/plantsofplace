@@ -30,7 +30,7 @@ test('legacy drawer is a local planning list, with no reservation or customer-da
   const p = page();
   p.run('currentEVC=47; addToPatch(cardKey(EVCS[47].plants[0])); openDrawer();');
   assert.match(p.node('drawerBody').innerHTML, /catalogue.html\?plant=Eucalyptus%20radiata/);
-  assert.match(p.node('drawerFoot').innerHTML, /planning list that stays on this page/);
+  assert.match(p.node('drawerFoot').innerHTML, /planning list, saved in this browser only/);
   assert.match(p.node('drawerFoot').innerHTML, /Open preorder catalogue/);
   assert.equal(p.node('drawerFoot').innerHTML.includes('$'), false);
   assert.equal(p.run('typeof confirmReserve'), 'undefined');

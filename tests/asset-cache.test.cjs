@@ -9,13 +9,13 @@ const html = fs.readFileSync(path.join(root, 'catalogue.html'), 'utf8');
 
 test('catalogue requests fresh reviewed assets while retaining ordered deferred startup', () => {
   const scripts = [...html.matchAll(/<script src="([^"]+)" defer><\/script>/g)].map(match => match[1]);
-  assert.deepEqual(scripts.map(src => src.split('?')[0]), ['commerce-config.js', 'purchase.js', 'plant-gallery.js', 'plant-order.js', 'catalogue.js']);
+  assert.deepEqual(scripts.map(src => src.split('?')[0]), ['commerce-config.js', 'purchase.js', 'plant-gallery.js', 'plant-order.js', 'catalogue.js', 'site-menu.js']);
   const order = scripts.find(src => src.startsWith('plant-order.js?'));
   assert.ok(order && fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes(order));
   const catalogue = scripts.find(src => src.startsWith('catalogue.js?'));
   assert.ok(catalogue && !fs.readFileSync(path.join(root, 'plants/index.html'), 'utf8').includes('studio-index'));
   const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(styles.map(src => src.split('?')[0]), ['catalogue.css', 'purchase.css', 'plant-gallery.css']);
+  assert.deepEqual(styles.map(src => src.split('?')[0]), ['catalogue.css', 'purchase.css', 'plant-gallery.css', 'site-menu.css']);
   for (const src of [...styles, ...scripts]) {
     const url = new URL(src, 'https://plantsofplace.com/');
     const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, url.pathname))).digest('hex').slice(0, 12);

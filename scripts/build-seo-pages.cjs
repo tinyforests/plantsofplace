@@ -137,12 +137,7 @@ const CSS = `
 body{background:var(--paper);color:var(--soil);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
-.top{background:var(--soil);color:var(--paper)}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
-.brand{display:block}.brand img{display:block;width:240px;height:auto}@media(max-width:640px){.brand img{width:min(190px,50vw)}}
 .foot-logo{display:block;width:180px;height:auto;margin-bottom:16px}
-.top nav{display:flex;gap:10px 22px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
-.top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
 .hero{background:var(--soil);color:var(--paper);padding:48px 0 64px}
 .crumbs{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;opacity:.7;margin-bottom:28px}
 .crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
@@ -220,14 +215,13 @@ function page({ title, description, canonical, body, schema = [], hero, ogImage 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<style>${CSS.replace(/\n/g, '')}</style>${detail ? '\n<link rel="stylesheet" href="' + galleryStyles + '">' : ''}${photos ? '\n<script src="' + galleryScript + '" defer></script>' : ''}
+<style>${CSS.replace(/\n/g, '')}</style>
+<link rel="stylesheet" href="${galleryAsset('site-menu.css')}">
+<script src="${galleryAsset('site-menu.js')}" defer></script>${detail ? '\n<link rel="stylesheet" href="' + galleryStyles + '">' : ''}${photos ? '\n<script src="' + galleryScript + '" defer></script>' : ''}
 ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n')}
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="35"></a>
-<nav aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Preorder</a><a href="/#visit">Visit Hawthorn</a></nav>
-</div></header>
+<header class="site-menu"><a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="35"></a><nav class="nav-links" aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Plant catalogue</a></nav><a class="patch-btn list-link" href="/#plant-list">Your plant list <span class="patch-count" id="list-count">0</span></a></header>
 <div class="hero"><div class="wrap">${hero}</div></div>
 <main><div class="wrap">${body}</div></main>
 <footer><div class="wrap">

@@ -1,0 +1,22 @@
+/* The landing page menu, used on every other page. Keep in step with nav styles in index.html. */
+@font-face{font-family:'Menu Mono';src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
+.site-menu{display:flex;align-items:center;gap:14px;padding:20px clamp(20px,5vw,56px);background:#2c3526;color:#fff0dc;line-height:1.6}
+.site-menu .brand{display:block;margin-right:auto}
+.site-menu .brand img{display:block;width:240px;height:auto}
+.site-menu .nav-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-right:10px}
+.site-menu .nav-links a,.site-menu .patch-btn{font-family:'IBM Plex Mono','Menu Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:inherit}
+.site-menu .nav-links a{text-decoration:underline;text-underline-offset:5px}
+.site-menu .patch-btn{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,240,220,.45);padding:9px 15px 8px;text-decoration:none;transition:background .2s,border-color .2s}
+.site-menu .patch-btn:hover{background:#7c9a52;border-color:#7c9a52}
+.site-menu .patch-count{background:#a8c285;color:#2c3526;min-width:20px;height:20px;padding:0 5px;display:inline-flex;align-items:center;justify-content:center;font-size:.68rem}
+@media(max-width:1060px){.site-menu{flex-wrap:wrap}.site-menu .nav-links{order:3;width:100%;margin:0}}
+@media(max-width:1240px){.site-menu.has-cart{flex-wrap:wrap}.site-menu.has-cart .nav-links{order:3;width:100%;margin:0}}
+@media(max-width:640px){
+.site-menu .brand img{width:min(180px,calc(100vw - 218px))}
+.site-menu .nav-links{gap:10px 16px}.site-menu .nav-links a{font-size:.66rem;letter-spacing:.03em}
+.site-menu .patch-btn{letter-spacing:.06em;padding:9px 10px 8px;font-size:.66rem;gap:8px}
+/* The shop also needs its cart, so the plant list joins the links on phones. */
+.site-menu.has-cart .list-link{order:4;border:0;padding:0;letter-spacing:.03em;text-decoration:underline;text-underline-offset:5px}
+.site-menu.has-cart .list-link:hover{background:none}
+}
+@media(max-width:358px){.site-menu .nav-links{gap:10px}.site-menu .nav-links a{font-size:.6rem}.site-menu .brand img{width:calc(100vw - 200px)}.site-menu .patch-btn{font-size:.6rem;letter-spacing:.02em}}

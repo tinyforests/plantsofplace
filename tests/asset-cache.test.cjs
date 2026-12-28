@@ -22,3 +22,10 @@ test('catalogue requests fresh reviewed assets while retaining ordered deferred 
     assert.equal(url.searchParams.get('v'), hash, 'Run scripts/version-catalogue-assets.cjs after changing ' + url.pathname);
   }
 });
+
+test('preorder and home request the current photographic manifest', () => {
+  const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'data/plant-images.json'))).digest('hex').slice(0, 12);
+  for (const file of ['catalogue.js', 'index.html']) {
+    assert.ok(fs.readFileSync(path.join(root,file),'utf8').includes('data/plant-images.json?v=' + hash), file);
+  }
+});

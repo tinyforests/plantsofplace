@@ -96,7 +96,12 @@
   function enquiryURL(name, size) {
     return 'mailto:hello@gardenerandson.com?subject=' + encodeURIComponent('Plant enquiry — ' + name + ' — ' + sizeName(size));
   }
-  const api = { nameKey, catalogueURL, plantParameter, findPlant, filterPlants, studioListings, mergeListings, studioPrices, enquiryURL, auburnStock, stockText };
+  // iNaturalist supplies dedicated renditions; never stretch a tiny list thumbnail
+  // across a retail product card. Other licensed sources retain their original URL.
+  function referencePhotoURL(url, size) {
+    return String(url || '').replace(/^(https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/\d+\/)(?:small|medium|large)\.(jpe?g|png)$/i, '$1' + size + '.$2');
+  }
+  const api = { nameKey, catalogueURL, plantParameter, findPlant, filterPlants, studioListings, mergeListings, studioPrices, enquiryURL, auburnStock, stockText, referencePhotoURL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (!root.document) return;
 
@@ -132,13 +137,24 @@
     byId('plant-list').querySelectorAll('.plant-card').forEach(showCardStock);
   });
 
+  function displayReference(img, photo, detail) {
+    const medium = referencePhotoURL(photo.url, 'medium');
+    const large = referencePhotoURL(photo.url, 'large');
+    img.decoding = 'async';
+    img.src = detail ? large : medium;
+    if (!detail && medium !== large) img.srcset = medium + ' 1x, ' + large + ' 2x';
+    if (medium !== large) img.addEventListener('error', () => {
+      img.removeAttribute('srcset');
+      if (img.src !== medium) img.src = medium;
+    }, { once: true });
+  }
   function cardReference(card) {
     if (!Object.hasOwn(photos, card.dataset.plant)) return;
     const photo = photos[card.dataset.plant];
     if (!photo || card.querySelector('.plant-photo')) return;
     const frame = element('span', 'plant-photo');
     const img = doc.createElement('img');
-    img.loading = 'lazy'; img.alt = ''; img.src = photo.url.replace('/medium.', '/small.');
+    img.loading = 'lazy'; img.alt = ''; displayReference(img, photo, false);
     frame.append(img); card.prepend(frame);
   }
 
@@ -148,7 +164,7 @@
     const photo = selected && photos[selected.scientificName];
     if (!photo || !figure || !figure.hidden) return;
     const img = doc.createElement('img');
-    img.alt = selected.scientificName; img.src = photo.url;
+    img.alt = selected.scientificName; displayReference(img, photo, true);
     const caption = doc.createElement('figcaption');
     const atlas = photo.ala_id;
     const commons = typeof photo.commons_url === 'string' && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(photo.commons_url);

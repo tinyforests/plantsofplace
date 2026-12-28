@@ -42,7 +42,7 @@ async function render(reply, { search = '?session_id=' + session, oldPage = fals
 }
 
 test('the confirmation page requests the reviewed asset versions', () => {
-  for (const file of ['thank-you.css', 'commerce-config.js', 'thank-you.js']) {
+  for (const file of ['thank-you.css', 'commerce-config.js', 'thank-you.js', 'site-menu.css', 'site-menu.js']) {
     const hash = crypto.createHash('sha256').update(read(file)).digest('hex').slice(0, 12);
     assert.ok(page.includes('"' + file + '?v=' + hash + '"'), file);
   }

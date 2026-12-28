@@ -18,7 +18,7 @@ export function validatePurchase(body, offers) {
       !Number.isInteger(body.quantity) || body.quantity < 1 || body.quantity > 100) throw new PublicError('invalid_request');
   const offer = offers.find(o => o.itemId === body.itemId);
   if (!offer || !offer.preorder || !offer.fulfilment.includes(body.fulfilment)) throw new PublicError('offer_unavailable', 409);
-  const gross = offer.size === 'tubestock' && offer.supplier === 'greenlink' ? 440 : offer.size === '14cm' && offer.supplier === 'plantmark' ? 2200 : offer.size === '14cm' && offer.supplier === 'kuranga' ? 3300 : -1;
+  const gross = offer.size === 'tubestock' && ['greenlink', 'studio'].includes(offer.supplier) ? 440 : offer.size === '14cm' && offer.supplier === 'plantmark' ? 2200 : offer.size === '14cm' && offer.supplier === 'kuranga' ? 3300 : -1;
   if (gross <= 0 || offer.priceCents !== gross || offer.taxCents !== Math.round(gross/11) || offer.basePriceCents !== gross - offer.taxCents) throw new Error('Invalid trusted offer');
   return { offer, quantity: body.quantity, fulfilment: body.fulfilment, requestId: body.requestId.toLowerCase() };
 }

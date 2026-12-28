@@ -9829,6 +9829,28 @@
       "supplierPhotoUrl": "https://www.kuranga.com.au/plant-finder/all-plants/?keyword=Orthrosanthus%20multiflorus"
     },
     {
+      "scientificName": "Oxalis perennans",
+      "commonNames": [
+        "Grassland Wood-sorrel"
+      ],
+      "layers": [
+        "Herb Layer"
+      ],
+      "evcs": [
+        {
+          "code": "55",
+          "name": "Plains Grassy Woodland"
+        }
+      ],
+      "retailOffers": [
+        {
+          "itemId": "pop-b4a7a4ebf703919e93110635",
+          "size": "tubestock",
+          "priceCents": 440
+        }
+      ]
+    },
+    {
       "scientificName": "Ozothamnus diosmifolius ‘Radiance’",
       "commonNames": [
         "Radiance Rice Flower"

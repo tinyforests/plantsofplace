@@ -6923,6 +6923,16 @@
       }
     },
     {
+      "scientificName": "Oxalis perennans",
+      "sources": {
+        "studio": {
+          "name_as_published": "Oxalis perennans",
+          "status": "Added by the studio for the Dear Woodland pack. Sourced by Gardener & Son; not in the Greenlink July 2026 brochure. Grower to be recorded.",
+          "size": "tubestock"
+        }
+      }
+    },
+    {
       "scientificName": "Ozothamnus diosmifolius ‘Radiance’",
       "sources": {
         "kuranga": {

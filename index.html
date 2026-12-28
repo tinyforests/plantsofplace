@@ -66,15 +66,15 @@
     position:fixed;top:0;left:0;right:0;z-index:100;
     display:flex;align-items:center;justify-content:space-between;
     padding:20px clamp(20px,5vw,56px);
-    transition:background .35s ease,padding .35s ease,box-shadow .35s ease;
+    transition:padding .35s ease;
   }
   nav.scrolled{
     background:var(--paper);padding:13px clamp(20px,5vw,56px);
     box-shadow:0 1px 0 var(--soil-15);
   }
   .brand{display:flex;align-items:baseline;gap:11px;text-decoration:none}
-  .brand img{display:block;width:330px;height:auto}
-  @media(max-width:640px){.brand img{width:min(230px,56vw)}}
+  .brand img{display:block;width:240px;height:auto}
+  @media(max-width:640px){.brand img{width:min(190px,50vw)}}
   .brand .icon-beige,nav.on-dark .brand .icon-green{display:none}
   nav.on-dark .brand .icon-beige{display:block}
   .catalogue-link{margin-left:auto;margin-right:20px;font-family:'IBM Plex Mono',monospace;font-size:.875rem;text-underline-offset:5px;color:var(--soil)}
@@ -366,8 +366,8 @@
 
 <nav id="nav" class="on-dark">
   <a class="brand" href="#top" aria-label="Plants of Place, back to top">
-    <img class="icon-green" src="/brand/header-green.svg" alt="" width="330" height="46">
-    <img class="icon-beige" src="/brand/header-beige.svg" alt="" width="330" height="46">
+    <img class="icon-green" src="/brand/header-green.svg" alt="" width="240" height="33">
+    <img class="icon-beige" src="/brand/header-beige.svg" alt="" width="240" height="33">
   </a>
   <a class="catalogue-link" href="catalogue.html">Plant catalogue</a>
   <button class="patch-btn" onclick="openDrawer()">
@@ -857,9 +857,9 @@ const nav=document.getElementById('nav');
 const hero=document.querySelector('.hero');
 window.addEventListener('scroll',()=>{
   const y=window.scrollY;
-  if(y>40)nav.classList.add('scrolled');else nav.classList.remove('scrolled');
-  // nav is on-dark only while over the hero
-  if(y < hero.offsetHeight-90)nav.classList.add('on-dark');else nav.classList.remove('on-dark');
+  // the beige bar and its dark logo and links always switch together
+  const past=y>40;
+  nav.classList.toggle('scrolled',past);nav.classList.toggle('on-dark',!past);
 });
 function observeCards(){
   const io=new IntersectionObserver((entries)=>{

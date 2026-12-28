@@ -199,6 +199,28 @@
       this.state.notice = quantity + ' × ' + offer.scientificName + ' added to your cart.' + (switched ? ' Your whole order will be collected from Auburn because it includes a 14 cm pot.' : '');
       this.changedCart(); return true;
     }
+    // Adds every plant in a pack as tubestock, or nothing at all: a pack is never
+    // sold with a plant missing. Checkout still rechecks each plant and price.
+    addPack(pack) {
+      const fail = message => { this.state.error = message; this.emit(); return false; };
+      const unavailable = 'This pack can’t be ordered online right now. Please contact the studio.';
+      if (!this.state.catalogueReady || !pack || !Array.isArray(pack.plants) || !pack.plants.length) return fail(unavailable);
+      const cart = this.state.cart.map(line => ({ ...line }));
+      let count = 0;
+      for (const [quantity, , scientificName] of pack.plants) {
+        const plant = this.names.get(key(scientificName));
+        const offer = plant?.retailOffers?.find(o => o.size === 'tubestock' && OFFER_ID.test(o.itemId) && validPrice(o.size, o.priceCents));
+        if (!offer || !validQuantity(quantity)) return fail(unavailable);
+        const existing = cart.find(line => line.itemId === offer.itemId);
+        if (existing) existing.quantity += quantity;
+        else cart.push({ itemId: offer.itemId, scientificName: plant.scientificName, size: offer.size, priceCents: offer.priceCents, quantity });
+        count += quantity;
+      }
+      if (cart.length > MAX_LINES || cart.some(line => !validQuantity(line.quantity))) return fail('Your cart is too full to add this pack.');
+      this.state.cart = cart; this.state.quantityErrors = {};
+      this.state.notice = pack.title + ' is in your cart: ' + count + ' plants.';
+      this.changedCart(); return true;
+    }
     updateQuantity(itemId, value) {
       const line = this.state.cart.find(item => item.itemId === itemId);
       if (!line) return false;
@@ -396,7 +418,18 @@
     fetcher: root.fetch.bind(root), makeId: () => root.crypto.randomUUID(), storage, onChange: render, onRedirect: url => root.location.assign(url) });
   if (!id('cart-lines') || !id('add-to-cart')) return;
   renderReturnNotice(); render(controller.state);
-  root.addEventListener('plantsofplace:catalogue', event => controller.setCatalogue(event.detail.taxa));
+  // A pack's "Buy this pack" button opens catalogue.html?pack=<EVC code>.
+  function addPackFromURL() {
+    const url = new URL(root.location.href), code = url.searchParams.get('pack');
+    if (!code) return;
+    // Taken out of the address first, so a refresh or Back can't add it twice.
+    url.searchParams.delete('pack'); root.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    root.fetch('data/plant-packs.json', { credentials: 'omit' }).then(response => response.ok ? response.json() : {}).catch(() => ({})).then(packs => {
+      controller.addPack(Object.hasOwn(packs, code) ? packs[code] : null);
+      id('cart').scrollIntoView({ block: 'start' }); id('cart-title').focus({ preventScroll: true });
+    });
+  }
+  root.addEventListener('plantsofplace:catalogue', event => { controller.setCatalogue(event.detail.taxa); addPackFromURL(); });
   root.addEventListener('plantsofplace:selection', event => { renderReturnNotice(); return controller.selectPlant(event.detail.plant); });
   root.addEventListener('storage', event => { if (event.key === STORAGE_KEY) controller.restoreFromStorage(event.newValue); });
   root.addEventListener('pageshow', event => { if (event.persisted) { controller.cancelAttempt(); renderReturnNotice(); controller.emit(); } });

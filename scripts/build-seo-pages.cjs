@@ -211,7 +211,7 @@ function page({ title, description, canonical, body, schema = [], hero, ogImage 
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}${canonical}">
-<meta property="og:image" content="${ogImage || SITE + '/og-image.png'}">
+<meta property="og:image" content="${esc(ogImage || SITE + '/og-image.png')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2C3526">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -246,15 +246,18 @@ ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n
 const crumbs = items => '<nav class="crumbs" aria-label="Breadcrumb">' + items.map(([n, u]) => u ? `<a href="${u}">${esc(n)}</a>` : esc(n)).join(' / ') + '</nav>';
 const crumbSchema = items => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, ...(u ? { item: SITE + u } : {}) })) });
 const credit = img => {
-  const [lic, licUrl] = LICENCES[img.license];
+  const [defaultLabel, defaultUrl] = LICENCES[img.license];
+  const commons = typeof img.commons_url === 'string' && /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(img.commons_url);
+  const lic = commons && img.licenseLabel ? img.licenseLabel : defaultLabel;
+  const licUrl = commons && /^https:\/\/creativecommons\.org\/(?:licenses|publicdomain)\//.test(img.licenseUrl || '') ? img.licenseUrl : defaultUrl;
   const who = String(img.attribution || '').replace(/^\(c\)\s*/i, '').replace(/,\s*some rights reserved.*$/i, '').replace(/,\s*no rights reserved.*$/i, '').trim() || 'iNaturalist contributor';
-  const provider = img.ala_id ? 'Atlas of Living Australia' : 'iNaturalist';
-  const source = img.ala_id ? 'https://images.ala.org.au/image/' + img.ala_id : 'https://www.inaturalist.org/photos/' + img.photo_id;
-  return `Photo: <a href="${esc(source)}" rel="nofollow">${esc(who)}</a> · <a href="${licUrl}" rel="license nofollow">${lic}</a> · via ${provider}${img.note ? ' · ' + esc(img.note) : ''}`;
+  const provider = commons ? 'Wikimedia Commons' : img.ala_id ? 'Atlas of Living Australia' : 'iNaturalist';
+  const source = commons ? img.commons_url : img.ala_id ? 'https://images.ala.org.au/image/' + img.ala_id : 'https://www.inaturalist.org/photos/' + img.photo_id;
+  return `Photo: <a href="${esc(source)}" rel="nofollow">${esc(who)}</a> · <a href="${esc(licUrl)}" rel="license nofollow">${esc(lic)}</a> · via ${provider}${img.note ? ' · ' + esc(img.note) : ''}`;
 };
 const thumb = (img, size = 'small') => img ? img.url.replace(/\/medium\./, '/' + size + '.') : '';
 const plantLi = p => p.img
-  ? `<li><a class="has-th" href="${plantURL(p)}"><span class="th"><img src="${thumb(p.img)}" alt="" loading="lazy" width="56" height="56"></span><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`
+  ? `<li><a class="has-th" href="${plantURL(p)}"><span class="th"><img src="${esc(thumb(p.img))}" alt="" loading="lazy" width="56" height="56"></span><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`
   : `<li><a href="${plantURL(p)}"><span class="n">${esc(p.common)}</span><span class="s">${esc(p.sci)}</span></a></li>`;
 const listJoin = arr => arr.length <= 1 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
 const growingGuide = p => p.guide ? `<section aria-labelledby="growing">
@@ -303,7 +306,7 @@ ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.
 <p class="lede">${p.guide ? esc(p.guide.summary) : esc(nameFull) + ' is listed in our supplier-backed preorder range. ' + (n ? 'Reference palettes map this plant to ' + n + (n === 1 ? ' ecological vegetation class.' : ' ecological vegetation classes.') : 'No EVC association has been confirmed here yet.') + ' Check suitability and local provenance for your site.'}</p>
 ${p.supplierPhotoUrl && !p.img ? `<p><a href="${esc(p.supplierPhotoUrl)}" target="_blank" rel="noopener noreferrer">View plant photos at Kuranga ↗</a></p>` : ''}`;
   const reference = p.img
-    ? `<img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"${p.img.ala_id ? ' style="aspect-ratio:auto;height:auto"' : ''}><figcaption>${credit(p.img)}</figcaption>`
+    ? `<img src="${esc(p.img.url)}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"${p.img.ala_id ? ' style="aspect-ratio:auto;height:auto"' : ''}><figcaption>${credit(p.img)}</figcaption>`
     : '';
   const hero = crumbs([['Plants of Place', '/'], ['Plants', '/plants/'], [p.common, null]]) +
     `<div${p.img ? ' class="hero-grid"' : ''}><div>${heroText}</div><figure class="photo" data-plant-gallery="${esc(p.sci)}"${p.img ? '' : ' hidden'}>${reference}</figure></div>`;
@@ -422,9 +425,9 @@ write('communities/index.html', page({
   const withImg = plants.filter(p => p.img);
   write('credits/index.html', page({
     title: 'Photo credits | Plants of Place',
-    description: 'Credits for botanical photographs from iNaturalist and the Atlas of Living Australia.',
+    description: 'Credits for botanical photographs from iNaturalist, Wikimedia Commons and the Atlas of Living Australia.',
     canonical: '/credits/',
-    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Our botanical photographs come from contributors to iNaturalist and the Atlas of Living Australia. Each credit links to the original record and its licence. We also photograph plants at our Auburn studio.</p>`,
+    hero: crumbs([['Plants of Place', '/'], ['Photo credits', null]]) + `<span class="eyebrow">With thanks</span><h1>Photo credits</h1><p class="lede">Our botanical photographs come from contributors to iNaturalist, Wikimedia Commons and the Atlas of Living Australia. Each credit links to the original record and its licence. We also photograph plants at our Auburn studio.</p>`,
     body: `<ul class="credits">${withImg.map(p => `<li><a href="${plantURL(p)}">${esc(p.common)}</a> <span class="s">${esc(p.sci)}</span><br><span class="credit">${credit(p.img)}</span></li>`).join('')}</ul>`,
     schema: [crumbSchema([['Plants of Place', '/'], ['Photo credits', null]])]
   }));

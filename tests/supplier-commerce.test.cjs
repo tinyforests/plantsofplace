@@ -37,7 +37,7 @@ test('expanded native nursery offers have supplier reference, no inferred local 
     assert.ok(s.sources.kuranga);
     if (t.layers.includes('Layer to confirm')) assert.deepEqual(t.evcs, []);
     if (t.scientificName.includes('‘') && photos[t.scientificName]) {
-      assert.equal(photos[t.scientificName].inat_taxon, t.scientificName);
+      assert.equal((photos[t.scientificName].inat_taxon ?? photos[t.scientificName].commons_taxon), t.scientificName);
     }
   }
   for (const h of held.filter(h => h.reason.startsWith('Grafted'))) {

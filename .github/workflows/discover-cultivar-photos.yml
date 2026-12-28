@@ -1,0 +1,15 @@
+name: Discover exact cultivar photos (review only)
+on:
+  push:
+    branches: [licensed-cultivar-photo-discovery-2026-12-28]
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/discover-cultivar-photos.cjs

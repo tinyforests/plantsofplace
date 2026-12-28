@@ -138,9 +138,8 @@ a{color:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
 .top{background:var(--soil);color:var(--paper)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
-.brand b{font-family:'Abril Fatface',serif;font-weight:400;font-size:1.35rem;display:inline-block;padding:.14em .3em .18em;line-height:1;background:var(--paper);color:var(--soil);align-self:flex-start;-webkit-text-stroke:.028em currentColor;paint-order:stroke fill;letter-spacing:.012em}
-.brand small{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.brand{display:block}.brand img{display:block;width:56px;height:56px}
+.foot-logo{display:block;width:180px;height:auto;margin-bottom:16px}
 .top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.9rem}
 .top nav a{text-decoration:none;opacity:.85}.top nav a:hover{opacity:1;text-decoration:underline}
 .hero{background:var(--soil);color:var(--paper);padding:48px 0 64px}
@@ -216,6 +215,7 @@ function page({ title, description, canonical, body, schema = [], hero, ogImage 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2C3526">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -224,14 +224,14 @@ ${[...schema, { '@context': 'https://schema.org', ...ORG }].map(jsonld).join('\n
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><b>Plants of Place</b><small>Gardener &amp; Son</small></a>
+<a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/icon-beige.svg" alt="" width="56" height="56"></a>
 <nav aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Preorder</a><a href="/#visit">Visit Hawthorn</a></nav>
 </div></header>
 <div class="hero"><div class="wrap">${hero}</div></div>
 <main><div class="wrap">${body}</div></main>
 <footer><div class="wrap">
 <div class="cols">
-<div><h4>Plants of Place</h4><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
+<div><img class="foot-logo" src="/brand/logo-beige.svg" alt="Plants of Place" width="180" height="120"><p>An indigenous micro-nursery by Gardener &amp; Son. Plants matched to the ecological vegetation class of your place.</p></div>
 <div><h4>Visit our Hawthorn nursery</h4><p>140 Auburn Road<br>Hawthorn VIC 3122</p><p><a href="tel:+61406059866">0406 059 866</a><br>Mon–Fri: 10 am–3 pm<br>Sat &amp; Sun: 10 am–2 pm</p><p><a href="${esc(DIRECTIONS_URL)}">Get directions →</a><br><a href="/#visit">Visiting and collection details</a></p></div>
 <div><h4>Browse</h4><ul><li><a href="/plants/">All plants A–Z</a></li><li><a href="/communities/">Plant communities (EVCs)</a></li><li><a href="/catalogue.html">Preorder catalogue</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="/ordering/">Delivery, collection &amp; returns</a></li></ul></div>
 <div><h4>The ecosystem</h4><ul><li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li><li><a href="https://findmyevc.com">Find My EVC</a></li><li><a href="https://ecologicalregistry.org">Ecological Registry</a></li><li><a href="https://guide.gardenerandson.com">Field Guide</a></li></ul></div>

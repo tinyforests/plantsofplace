@@ -52,11 +52,13 @@
       "inat_taxon": "Acacia melanoxylon"
     },
     "Acacia myrtifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/603542950/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/214018216/medium.jpeg",
       "license": "cc-by",
-      "attribution": "grampianshiker",
-      "photo_id": 603542950,
-      "inat_taxon": "Acacia myrtifolia"
+      "attribution": "(c) Max Campbell, some rights reserved (CC BY)",
+      "photo_id": 214018216,
+      "inat_taxon": "Acacia myrtifolia",
+      "observation_id": 126156170,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Acacia paradoxa": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152381548/medium.jpeg",
@@ -94,11 +96,13 @@
       "inat_taxon": "Acacia stricta"
     },
     "Acacia verniciflua": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/465075392/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/438886077/medium.jpg",
       "license": "cc-by",
-      "attribution": "ttsquid",
-      "photo_id": 465075392,
-      "inat_taxon": "Acacia verniciflua"
+      "attribution": "(c) grampianshiker, some rights reserved (CC BY)",
+      "photo_id": 438886077,
+      "inat_taxon": "Acacia verniciflua",
+      "observation_id": 245905551,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Acacia verticillata": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75672037/medium.jpeg",
@@ -304,11 +308,13 @@
       "inat_taxon": "Azolla filiculoides"
     },
     "Banksia integrifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584590649/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/83548287/medium.jpg",
       "license": "cc-by",
-      "attribution": "Bryce Watts-Parker",
-      "photo_id": 584590649,
-      "inat_taxon": "Banksia integrifolia"
+      "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
+      "photo_id": 83548287,
+      "inat_taxon": "Banksia integrifolia",
+      "observation_id": 52551619,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Banksia marginata": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30623385/medium.jpg",
@@ -375,11 +381,13 @@
       "inat_taxon": "Cyanothamnus nanus nanus"
     },
     "Bossiaea prostrata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466866271/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/324398582/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Eamonn Culhane",
-      "photo_id": 466866271,
-      "inat_taxon": "Bossiaea prostrata"
+      "attribution": "(c) Rosalie Lawrence, some rights reserved (CC BY)",
+      "photo_id": 324398582,
+      "inat_taxon": "Bossiaea prostrata",
+      "observation_id": 185716811,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Brachyscome multifida": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/139817388/medium.jpeg",
@@ -403,11 +411,13 @@
       "inat_taxon": "Burchardia umbellata"
     },
     "Bursaria spinosa": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30089164/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "Terra Occ",
-      "photo_id": 30089164,
-      "inat_taxon": "Bursaria spinosa"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/349624983/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) James K. Douch, some rights reserved (CC BY-SA)",
+      "photo_id": 349624983,
+      "inat_taxon": "Bursaria spinosa",
+      "observation_id": 198371573,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Bursaria spinosa ssp. spinosa": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/342321683/medium.jpeg",
@@ -424,11 +434,13 @@
       "inat_taxon": "Melaleuca paludicola"
     },
     "Calocephalus lacteus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/515512916/medium.jpg",
-      "license": "cc-by",
-      "attribution": "plantlookymagee",
-      "photo_id": 515512916,
-      "inat_taxon": "Calocephalus lacteus"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/179359076/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 179359076,
+      "inat_taxon": "Calocephalus lacteus",
+      "observation_id": 106731356,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Calystegia sepium subsp. roseata": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74447298/medium.jpeg",
@@ -488,11 +500,13 @@
       "note": "Field observation. Identification provisional."
     },
     "Cassinia longifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30194714/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109443641/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Terra Occ",
-      "photo_id": 30194714,
-      "inat_taxon": "Cassinia longifolia"
+      "attribution": "(c) Andrew Allen, some rights reserved (CC BY)",
+      "photo_id": 109443641,
+      "inat_taxon": "Cassinia longifolia",
+      "observation_id": 67698044,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Cassytha glabella": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31978766/medium.jpg",
@@ -565,11 +579,13 @@
       "inat_taxon": "Convolvulus angustissimus"
     },
     "Coprosma quadrifida": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/603875268/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/221155132/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Rosalie Lawrence",
-      "photo_id": 603875268,
-      "inat_taxon": "Coprosma quadrifida"
+      "attribution": "(c) Ian Rainbow, some rights reserved (CC BY)",
+      "photo_id": 221155132,
+      "inat_taxon": "Coprosma quadrifida",
+      "observation_id": 130077181,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Correa alba": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/478185221/medium.jpg",
@@ -579,11 +595,13 @@
       "inat_taxon": "Correa alba"
     },
     "Correa reflexa": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44027361/medium.jpg",
-      "license": "cc0",
-      "attribution": "iNaturalist contributor",
-      "photo_id": 44027361,
-      "inat_taxon": "Correa reflexa"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9139721/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Lek Khauv, some rights reserved (CC BY)",
+      "photo_id": 9139721,
+      "inat_taxon": "Correa reflexa",
+      "observation_id": 7100036,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Crassula helmsii": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/371614888/medium.jpeg",
@@ -593,11 +611,13 @@
       "inat_taxon": "Crassula helmsii"
     },
     "Cyathea australis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93732169/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93732154/medium.jpg",
       "license": "cc-by",
-      "attribution": "Paul Whitington",
-      "photo_id": 93732169,
-      "inat_taxon": "Cyathea australis"
+      "attribution": "(c) Paul Whitington, some rights reserved (CC BY)",
+      "photo_id": 93732154,
+      "inat_taxon": "Cyathea australis",
+      "observation_id": 58697676,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Cyperus lucidus": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74933550/medium.jpeg",
@@ -628,11 +648,13 @@
       "inat_taxon": "Pentapogon quadrisetus"
     },
     "Dianella longifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110179335/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/147681058/medium.jpeg",
       "license": "cc-by",
-      "attribution": "yatesy",
-      "photo_id": 110179335,
-      "inat_taxon": "Dianella longifolia"
+      "attribution": "(c) ainsley_isme, some rights reserved (CC BY)",
+      "photo_id": 147681058,
+      "inat_taxon": "Dianella longifolia",
+      "observation_id": 89430341,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Dianella revoluta": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328428014/medium.jpg",
@@ -656,11 +678,13 @@
       "inat_taxon": "Dianella revoluta"
     },
     "Dianella tasmanica": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/463291239/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "Michael McBain",
-      "photo_id": 463291239,
-      "inat_taxon": "Dianella tasmanica"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/340093364/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 340093364,
+      "inat_taxon": "Dianella tasmanica",
+      "observation_id": 193590491,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Dichelachne rara": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/62225177/medium.jpg",
@@ -677,11 +701,13 @@
       "inat_taxon": "Dichondra repens"
     },
     "Dicksonia antarctica": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/206009487/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/564567581/medium.jpg",
       "license": "cc-by",
-      "attribution": "Zara",
-      "photo_id": 206009487,
-      "inat_taxon": "Dicksonia antarctica"
+      "attribution": "(c) Hugo Innes, some rights reserved (CC BY)",
+      "photo_id": 564567581,
+      "inat_taxon": "Dicksonia antarctica",
+      "observation_id": 312676242,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Dillwynia cinerascens s.l.": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/96419357/medium.jpeg",
@@ -796,11 +822,13 @@
       "inat_taxon": "Epilobium billardiereanum"
     },
     "Eucalyptus baxteri": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267278242/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "Peter Crowcroft",
-      "photo_id": 267278242,
-      "inat_taxon": "Eucalyptus baxteri"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/125760628/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 125760628,
+      "inat_taxon": "Eucalyptus baxteri",
+      "observation_id": 76895585,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus baxteri s.s.": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267278242/medium.jpeg",
@@ -810,11 +838,13 @@
       "inat_taxon": "Eucalyptus baxteri"
     },
     "Eucalyptus camaldulensis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/479780458/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/220111699/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Dylan Wishart",
-      "photo_id": 479780458,
-      "inat_taxon": "Eucalyptus camaldulensis"
+      "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
+      "photo_id": 220111699,
+      "inat_taxon": "Eucalyptus camaldulensis",
+      "observation_id": 129516237,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus cephalocarpa s.l.": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/110083763/medium.jpeg",
@@ -866,18 +896,22 @@
       "inat_taxon": "Eucalyptus leucoxylon"
     },
     "Eucalyptus macrorhyncha": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/743146176/medium.jpg",
-      "license": "cc-by",
-      "attribution": "Eamonn Culhane",
-      "photo_id": 743146176,
-      "inat_taxon": "Eucalyptus macrorhyncha"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/256460321/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 256460321,
+      "inat_taxon": "Eucalyptus macrorhyncha",
+      "observation_id": 148879995,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus melliodora": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/567716356/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/77430036/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Peter Crowcroft",
-      "photo_id": 567716356,
-      "inat_taxon": "Eucalyptus melliodora"
+      "attribution": "(c) Matthew Fainman, some rights reserved (CC BY)",
+      "photo_id": 77430036,
+      "inat_taxon": "Eucalyptus melliodora",
+      "observation_id": 48792599,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus microcarpa": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/320349556/medium.jpeg",
@@ -887,11 +921,13 @@
       "inat_taxon": "Eucalyptus microcarpa"
     },
     "Eucalyptus obliqua": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476186428/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/253344879/medium.jpg",
       "license": "cc-by",
-      "attribution": "ttsquid",
-      "photo_id": 476186428,
-      "inat_taxon": "Eucalyptus obliqua"
+      "attribution": "(c) krumpianking, some rights reserved (CC BY)",
+      "photo_id": 253344879,
+      "inat_taxon": "Eucalyptus obliqua",
+      "observation_id": 147249747,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus ovata": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74325982/medium.jpeg",
@@ -908,11 +944,13 @@
       "inat_taxon": "Eucalyptus polyanthemos"
     },
     "Eucalyptus radiata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484421251/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/740256319/medium.jpg",
       "license": "cc-by",
-      "attribution": "ttsquid",
-      "photo_id": 484421251,
-      "inat_taxon": "Eucalyptus radiata"
+      "attribution": "(c) Ian Rainbow, some rights reserved (CC BY)",
+      "photo_id": 740256319,
+      "inat_taxon": "Eucalyptus radiata",
+      "observation_id": 403192144,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus radiata s.l.": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484421251/medium.jpeg",
@@ -936,11 +974,13 @@
       "inat_taxon": "Eucalyptus regnans"
     },
     "Eucalyptus rubida": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/484422387/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75748452/medium.jpeg",
       "license": "cc-by",
-      "attribution": "ttsquid",
-      "photo_id": 484422387,
-      "inat_taxon": "Eucalyptus rubida"
+      "attribution": "(c) Russell Best, some rights reserved (CC BY)",
+      "photo_id": 75748452,
+      "inat_taxon": "Eucalyptus rubida",
+      "observation_id": 47752709,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus tereticornis ssp. mediana": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/248611150/medium.jpeg",
@@ -957,11 +997,13 @@
       "inat_taxon": "Eucalyptus tricarpa"
     },
     "Eucalyptus viminalis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/413288174/medium.jpeg",
-      "license": "cc0",
-      "attribution": "iNaturalist contributor",
-      "photo_id": 413288174,
-      "inat_taxon": "Eucalyptus viminalis"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/205783480/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) ronavery, some rights reserved (CC BY)",
+      "photo_id": 205783480,
+      "inat_taxon": "Eucalyptus viminalis",
+      "observation_id": 121597271,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus viminalis ssp. pryoriana": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/736161342/medium.jpg",
@@ -1089,11 +1131,13 @@
       "inat_taxon": "Goodenia lanata"
     },
     "Goodenia ovata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/315707290/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/349400205/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Ian Rainbow",
-      "photo_id": 315707290,
-      "inat_taxon": "Goodenia ovata"
+      "attribution": "(c) yatesy, some rights reserved (CC BY)",
+      "photo_id": 349400205,
+      "inat_taxon": "Goodenia ovata",
+      "observation_id": 198262395,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Gratiola peruviana": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/343652025/medium.jpeg",
@@ -1257,11 +1301,13 @@
       "inat_taxon": "Imperata cylindrica"
     },
     "Indigofera australis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460137285/medium.jpg",
-      "license": "cc-by",
-      "attribution": "Bryce Watts-Parker",
-      "photo_id": 460137285,
-      "inat_taxon": "Indigofera australis"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/164823837/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 164823837,
+      "inat_taxon": "Indigofera australis",
+      "observation_id": 98931787,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Isolepis inundata": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75679587/medium.jpeg",
@@ -1355,11 +1401,13 @@
       "inat_taxon": "Lachnagrostis filiformis"
     },
     "Lagenophora stipitata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/615695772/medium.jpg",
-      "license": "cc-by",
-      "attribution": "grampianshiker",
-      "photo_id": 615695772,
-      "inat_taxon": "Lagenophora stipitata"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/604178652/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Karl Tattersall, some rights reserved (CC BY-SA)",
+      "photo_id": 604178652,
+      "inat_taxon": "Lagenophora stipitata",
+      "observation_id": 332862399,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Lemna disperma": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/216682634/medium.jpg",
@@ -1434,11 +1482,13 @@
       "inat_taxon": "Leptinella reptans"
     },
     "Leptorhynchos squamatus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74912423/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/448563281/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Chris Clarke",
-      "photo_id": 74912423,
-      "inat_taxon": "Leptorhynchos squamatus"
+      "attribution": "(c) Luke Cooper, some rights reserved (CC BY)",
+      "photo_id": 448563281,
+      "inat_taxon": "Leptorhynchos squamatus",
+      "observation_id": 250766640,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Leptorhynchos tenuifolius": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/682678165/medium.jpg",
@@ -1546,11 +1596,13 @@
       "inat_taxon": "Lomandra filiformis"
     },
     "Lomandra longifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/757842942/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257856701/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Bryce Watts-Parker",
-      "photo_id": 757842942,
-      "inat_taxon": "Lomandra longifolia"
+      "attribution": "(c) Rafael Medina, some rights reserved (CC BY)",
+      "photo_id": 257856701,
+      "inat_taxon": "Lomandra longifolia",
+      "observation_id": 149629201,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Lomandra nana": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/751089334/medium.jpg",
@@ -1574,11 +1626,13 @@
       "inat_taxon": "Lycopodium deuterodensum"
     },
     "Lycopus australis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74920285/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "Chris Clarke",
-      "photo_id": 74920285,
-      "inat_taxon": "Lycopus australis"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109522520/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 109522520,
+      "inat_taxon": "Lycopus australis",
+      "observation_id": 67739087,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Lythrum salicaria": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/256300273/medium.jpeg",
@@ -1609,11 +1663,13 @@
       "inat_taxon": "Melaleuca squarrosa"
     },
     "Mentha australis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254539047/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "Josh",
-      "photo_id": 254539047,
-      "inat_taxon": "Mentha australis"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/430163030/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 430163030,
+      "inat_taxon": "Mentha australis",
+      "observation_id": 241368479,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Microlaena stipoides": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75312161/medium.jpeg",
@@ -1686,11 +1742,13 @@
       "inat_taxon": "Olearia argophylla"
     },
     "Olearia lirata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/301075317/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/588011152/medium.jpg",
       "license": "cc-by",
-      "attribution": "Elspeth Swan",
-      "photo_id": 301075317,
-      "inat_taxon": "Olearia lirata"
+      "attribution": "(c) krumpianking, some rights reserved (CC BY)",
+      "photo_id": 588011152,
+      "inat_taxon": "Olearia lirata",
+      "observation_id": 324826336,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Olearia teretifolia": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75704957/medium.jpeg",
@@ -1721,11 +1779,13 @@
       "inat_taxon": "Oxalis perennans"
     },
     "Ozothamnus ferrugineus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/97854918/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/466904476/medium.jpg",
       "license": "cc-by",
-      "attribution": "Rod Lowther",
-      "photo_id": 97854918,
-      "inat_taxon": "Ozothamnus ferrugineus"
+      "attribution": "(c) porkytama, some rights reserved (CC BY)",
+      "photo_id": 466904476,
+      "inat_taxon": "Ozothamnus ferrugineus",
+      "observation_id": 260034889,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Ozothamnus turbinatus": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/358411016/medium.jpg",
@@ -1777,18 +1837,22 @@
       "inat_taxon": "Phyllanthus hirtellus"
     },
     "Pimelea humilis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/97855311/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754778427/medium.jpg",
       "license": "cc-by",
-      "attribution": "Rod Lowther",
-      "photo_id": 97855311,
-      "inat_taxon": "Pimelea humilis"
+      "attribution": "(c) Emily Turteltaub Nelson, some rights reserved (CC BY)",
+      "photo_id": 754778427,
+      "inat_taxon": "Pimelea humilis",
+      "observation_id": 410399642,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Platylobium obtusangulum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/51596687/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/105358865/medium.jpg",
       "license": "cc-by",
-      "attribution": "Rod Lowther",
-      "photo_id": 51596687,
-      "inat_taxon": "Platylobium obtusangulum"
+      "attribution": "(c) Kym Nicolson, some rights reserved (CC BY)",
+      "photo_id": 105358865,
+      "inat_taxon": "Platylobium obtusangulum",
+      "observation_id": 65456458,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Poa australis spp. agg.": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/613834793/medium.jpg",
@@ -1818,18 +1882,22 @@
       "ala_id": "9b1210db-4584-46c5-a667-9198ed28ddb3"
     },
     "Poa labillardierei": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/309498525/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456650572/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Ayesha Burdett",
-      "photo_id": 309498525,
-      "inat_taxon": "Poa labillardierei"
+      "attribution": "(c) Kerry Ford, some rights reserved (CC BY)",
+      "photo_id": 456650572,
+      "inat_taxon": "Poa labillardierei",
+      "observation_id": 254884672,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Poa morrisii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/585102344/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106376976/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Josh",
-      "photo_id": 585102344,
-      "inat_taxon": "Poa morrisii"
+      "attribution": "(c) Ben Fisher, some rights reserved (CC BY)",
+      "photo_id": 106376976,
+      "inat_taxon": "Poa morrisii",
+      "observation_id": 66040474,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Poa poiformis": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/171377484/medium.jpg",
@@ -1839,11 +1907,13 @@
       "inat_taxon": "Poa poiformis"
     },
     "Poa sieberiana": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/755243364/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460879516/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Jacob Moore",
-      "photo_id": 755243364,
-      "inat_taxon": "Poa sieberiana"
+      "attribution": "(c) Shelomi Doyle, some rights reserved (CC BY)",
+      "photo_id": 460879516,
+      "inat_taxon": "Poa sieberiana",
+      "observation_id": 256975718,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Poa sieberiana var. sieberiana": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/460879516/medium.jpeg",
@@ -1890,11 +1960,13 @@
       "inat_taxon": "Poranthera microphylla"
     },
     "Prostanthera lasianthos": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/240254130/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456494900/medium.jpg",
       "license": "cc-by",
-      "attribution": "Guy Taseski",
-      "photo_id": 240254130,
-      "inat_taxon": "Prostanthera lasianthos"
+      "attribution": "(c) grampianshiker, some rights reserved (CC BY)",
+      "photo_id": 456494900,
+      "inat_taxon": "Prostanthera lasianthos",
+      "observation_id": 254809738,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Pteridium esculentum": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/452392932/medium.jpeg",
@@ -1946,11 +2018,13 @@
       "inat_taxon": "Rhagodia candolleana candolleana"
     },
     "Rubus parvifolius": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112652378/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/150864446/medium.jpg",
       "license": "cc-by",
-      "attribution": "Ian Rainbow",
-      "photo_id": 112652378,
-      "inat_taxon": "Rubus parvifolius"
+      "attribution": "(c) Andrew Allen, some rights reserved (CC BY)",
+      "photo_id": 150864446,
+      "inat_taxon": "Rubus parvifolius",
+      "observation_id": 91226435,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Rumex brownii": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/73938335/medium.jpeg",
@@ -1981,11 +2055,13 @@
       "inat_taxon": "Salicornia quinqueflora"
     },
     "Schoenoplectus tabernaemontani": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/470182392/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "Rod Lowther",
-      "photo_id": 470182392,
-      "inat_taxon": "Schoenoplectus tabernaemontani"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/536510900/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 536510900,
+      "inat_taxon": "Schoenoplectus tabernaemontani",
+      "observation_id": 297882807,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Schoenus apogon": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162845182/medium.jpg",
@@ -2095,11 +2171,13 @@
       "inat_taxon": "Solenogyne dominii"
     },
     "Spinifex sericeus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/692449844/medium.jpg",
-      "license": "cc-by",
-      "attribution": "Bryce Watts-Parker",
-      "photo_id": 692449844,
-      "inat_taxon": "Spinifex sericeus"
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2713446/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 2713446,
+      "inat_taxon": "Spinifex sericeus",
+      "observation_id": 2434570,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Sporobolus virginicus": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/135062504/medium.jpeg",
@@ -2144,11 +2222,13 @@
       "inat_taxon": "Stellaria pungens"
     },
     "Stylidium graminifolium": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165286233/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/724429234/medium.jpg",
       "license": "cc-by",
-      "attribution": "Jane Canaway",
-      "photo_id": 165286233,
-      "inat_taxon": "Stylidium graminifolium"
+      "attribution": "(c) Scott W. Gavins, some rights reserved (CC BY)",
+      "photo_id": 724429234,
+      "inat_taxon": "Stylidium graminifolium",
+      "observation_id": 395108015,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Stylidium graminifolium s.l.": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/165286233/medium.jpeg",
@@ -2298,18 +2378,22 @@
       "inat_taxon": "Viola cleistogamoides"
     },
     "Viola hederacea": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544879628/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/471511567/medium.jpg",
       "license": "cc-by",
-      "attribution": "grampianshiker",
-      "photo_id": 544879628,
-      "inat_taxon": "Viola hederacea"
+      "attribution": "(c) Tom Fletcher, some rights reserved (CC BY)",
+      "photo_id": 471511567,
+      "inat_taxon": "Viola hederacea",
+      "observation_id": 262476910,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Vittadinia cervicularis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74008671/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74008674/medium.jpeg",
       "license": "cc-by",
-      "attribution": "Chris Lindorff",
-      "photo_id": 74008671,
-      "inat_taxon": "Vittadinia cervicularis"
+      "attribution": "(c) Chris Lindorff, some rights reserved (CC BY)",
+      "photo_id": 74008674,
+      "inat_taxon": "Vittadinia cervicularis",
+      "observation_id": 46663692,
+      "note": "Botanical reference, not current nursery stock."
     },
     "Wahlenbergia gracilis s.l.": {
       "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/768443813/medium.jpg",
@@ -2426,12 +2510,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Acacia genistifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/471972793/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Bryce Watts-Parker, some rights reserved (CC BY)",
-      "photo_id": 471972793,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/88830847/medium.jpeg",
+      "license": "cc-by-sa",
+      "attribution": "(c) James (Jim) Duggan, some rights reserved (CC BY-SA)",
+      "photo_id": 88830847,
       "inat_taxon": "Acacia genistifolia",
-      "observation_id": 262789693,
+      "observation_id": 55772128,
       "note": "Botanical reference, not current nursery stock."
     },
     "Acacia iteaphylla": {
@@ -2480,12 +2564,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Acronychia acidula": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/47905973/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/255909680/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Andrew Thornhill, some rights reserved (CC BY)",
-      "photo_id": 47905973,
+      "attribution": "(c) Matt B, some rights reserved (CC BY)",
+      "photo_id": 255909680,
       "inat_taxon": "Acronychia acidula",
-      "observation_id": 30656786,
+      "observation_id": 148587057,
       "note": "Botanical reference, not current nursery stock."
     },
     "Actinodium cunninghamii": {
@@ -2507,12 +2591,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Alisma plantago-aquatica": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/30516704/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/398067097/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Terra Occ, some rights reserved (CC BY)",
-      "photo_id": 30516704,
+      "attribution": "(c) Benjámin Gábor Balog, some rights reserved (CC BY)",
+      "photo_id": 398067097,
       "inat_taxon": "Alisma plantago-aquatica",
-      "observation_id": 19799028,
+      "observation_id": 224583086,
       "note": "Botanical reference, not current nursery stock."
     },
     "Allocasuarina paludosa": {
@@ -2525,21 +2609,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Allocasuarina torulosa": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/508640877/medium.jpg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 508640877,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/675754524/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Toby Jin, some rights reserved (CC BY)",
+      "photo_id": 675754524,
       "inat_taxon": "Allocasuarina torulosa",
-      "observation_id": 283083385,
+      "observation_id": 369922613,
       "note": "Botanical reference, not current nursery stock."
     },
     "Alyogyne huegelii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/745719216/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Hayden Jones, some rights reserved (CC BY)",
-      "photo_id": 745719216,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/771364212/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) James K. Douch, some rights reserved (CC BY-SA)",
+      "photo_id": 771364212,
       "inat_taxon": "Alyogyne huegelii",
-      "observation_id": 405938412,
+      "observation_id": 418648043,
       "note": "Botanical reference, not current nursery stock."
     },
     "Androcalva loxophylla": {
@@ -2552,28 +2636,28 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Angophora costata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/391793991/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/194239601/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) ian_mcallan, some rights reserved (CC BY)",
-      "photo_id": 391793991,
+      "attribution": "(c) Tim, some rights reserved (CC BY)",
+      "photo_id": 194239601,
       "inat_taxon": "Angophora costata",
-      "observation_id": 221241713,
+      "observation_id": 115065513,
       "note": "Botanical reference, not current nursery stock."
     },
     "Aphanopetalum resinosum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152676720/medium.jpg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 152676720,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/568448669/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Martin Hannan-Jones, some rights reserved (CC BY)",
+      "photo_id": 568448669,
       "inat_taxon": "Aphanopetalum resinosum",
-      "observation_id": 92228977,
+      "observation_id": 314714403,
       "note": "Botanical reference, not current nursery stock."
     },
     "Araucaria cunninghamii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254807121/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254807119/medium.jpeg",
       "license": "cc-by",
       "attribution": "(c) chiuluan, some rights reserved (CC BY)",
-      "photo_id": 254807121,
+      "photo_id": 254807119,
       "inat_taxon": "Araucaria cunninghamii",
       "observation_id": 148006329,
       "note": "Botanical reference, not current nursery stock."
@@ -2642,48 +2726,48 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Atriplex nummularia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/552876313/medium.jpg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Tony Rebelo, some rights reserved (CC BY-SA)",
-      "photo_id": 552876313,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/77384194/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) Jeremy Gilmore, some rights reserved (CC BY)",
+      "photo_id": 77384194,
       "inat_taxon": "Atriplex nummularia",
-      "observation_id": 306586315,
+      "observation_id": 48762341,
       "note": "Botanical reference, not current nursery stock."
     },
     "Auranticarpa rhombifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/186802913/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 186802913,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/264403355/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 264403355,
       "inat_taxon": "Auranticarpa rhombifolia",
-      "observation_id": 110718533,
+      "observation_id": 153111360,
       "note": "Botanical reference, not current nursery stock."
     },
     "Austromyrtus dulcis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462183895/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "(c) Lucas Christofides, some rights reserved (CC BY)",
-      "photo_id": 462183895,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12616456/medium.jpeg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Colin Meurk, some rights reserved (CC BY-SA)",
+      "photo_id": 12616456,
       "inat_taxon": "Austromyrtus dulcis",
-      "observation_id": 257629732,
+      "observation_id": 9303475,
       "note": "Botanical reference, not current nursery stock."
     },
     "Backhousia citriodora": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/239953767/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 239953767,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/644264733/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Petra Holland, some rights reserved (CC BY)",
+      "photo_id": 644264733,
       "inat_taxon": "Backhousia citriodora",
-      "observation_id": 140207494,
+      "observation_id": 353084562,
       "note": "Botanical reference, not current nursery stock."
     },
     "Backhousia myrtifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/393217904/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 393217904,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/590905048/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Petra Holland, some rights reserved (CC BY)",
+      "photo_id": 590905048,
       "inat_taxon": "Backhousia myrtifolia",
-      "observation_id": 222013239,
+      "observation_id": 326291382,
       "note": "Botanical reference, not current nursery stock."
     },
     "Baloskion tetraphyllum": {
@@ -2714,12 +2798,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Banksia foliosissima": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/602718709/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/613772806/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Em Lamond, some rights reserved (CC BY)",
-      "photo_id": 602718709,
+      "attribution": "(c) Tyler Anthony, some rights reserved (CC BY)",
+      "photo_id": 613772806,
       "inat_taxon": "Banksia foliosissima",
-      "observation_id": 332152763,
+      "observation_id": 337609357,
       "note": "Botanical reference, not current nursery stock."
     },
     "Banksia nivea": {
@@ -2732,21 +2816,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Banksia plagiocarpa": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/93017060/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/509120475/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Yves Bas, some rights reserved (CC BY)",
-      "photo_id": 93017060,
+      "attribution": "(c) Matt B, some rights reserved (CC BY)",
+      "photo_id": 509120475,
       "inat_taxon": "Banksia plagiocarpa",
-      "observation_id": 58272795,
+      "observation_id": 283343312,
       "note": "Botanical reference, not current nursery stock."
     },
     "Banksia robur": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9076351/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/512758214/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) John Barkla, some rights reserved (CC BY)",
-      "photo_id": 9076351,
+      "attribution": "(c) Lucas Christofides, some rights reserved (CC BY)",
+      "photo_id": 512758214,
       "inat_taxon": "Banksia robur",
-      "observation_id": 7068725,
+      "observation_id": 285272236,
       "note": "Botanical reference, not current nursery stock."
     },
     "Bauera sessiliflora": {
@@ -2768,12 +2852,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Blechnum minus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/765185881/medium.jpg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 765185881,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/699731605/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) krumpianking, some rights reserved (CC BY)",
+      "photo_id": 699731605,
       "inat_taxon": "Blechnum minus",
-      "observation_id": 415541755,
+      "observation_id": 382365430,
       "note": "Botanical reference, not current nursery stock."
     },
     "Blechnum parrisiae": {
@@ -2786,12 +2870,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Bolboschoenus caldwellii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/651117173/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Mel Whiting, some rights reserved (CC BY)",
-      "photo_id": 651117173,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/7596571/medium.jpeg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Colin Meurk, some rights reserved (CC BY-SA)",
+      "photo_id": 7596571,
       "inat_taxon": "Bolboschoenus caldwellii",
-      "observation_id": 357024802,
+      "observation_id": 6066740,
       "note": "Botanical reference, not current nursery stock."
     },
     "Boronia citriodora": {
@@ -2804,12 +2888,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Boronia filifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/742090701/medium.jpg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 742090701,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/480048038/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) T. Hammer, some rights reserved (CC BY)",
+      "photo_id": 480048038,
       "inat_taxon": "Boronia filifolia",
-      "observation_id": 404129294,
+      "observation_id": 267146378,
       "note": "Botanical reference, not current nursery stock."
     },
     "Boronia megastigma": {
@@ -2822,12 +2906,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Boronia muelleri": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/413774930/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75671896/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Bryce Watts-Parker, some rights reserved (CC BY)",
-      "photo_id": 413774930,
+      "attribution": "(c) Russell Best, some rights reserved (CC BY)",
+      "photo_id": 75671896,
       "inat_taxon": "Boronia muelleri",
-      "observation_id": 232867128,
+      "observation_id": 47704207,
       "note": "Botanical reference, not current nursery stock."
     },
     "Boronia pinnata": {
@@ -2849,12 +2933,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Brachychiton rupestris": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/427407431/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/88164889/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Bryce Watts-Parker, some rights reserved (CC BY)",
-      "photo_id": 427407431,
+      "attribution": "(c) dhfischer, some rights reserved (CC BY)",
+      "photo_id": 88164889,
       "inat_taxon": "Brachychiton rupestris",
-      "observation_id": 239937035,
+      "observation_id": 55371027,
       "note": "Botanical reference, not current nursery stock."
     },
     "Brunonia australis": {
@@ -2876,21 +2960,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Calystegia sepium": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44958146/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/44113004/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Andrew Garn, some rights reserved (CC BY)",
-      "photo_id": 44958146,
+      "attribution": "(c) Yurii Basov, some rights reserved (CC BY)",
+      "photo_id": 44113004,
       "inat_taxon": "Calystegia sepium",
-      "observation_id": 28825147,
+      "observation_id": 28305413,
       "note": "Botanical reference, not current nursery stock."
     },
     "Calytrix tetragona": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/435681968/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "(c) pimelea, some rights reserved (CC BY)",
-      "photo_id": 435681968,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/256081451/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 256081451,
       "inat_taxon": "Calytrix tetragona",
-      "observation_id": 244254928,
+      "observation_id": 148679835,
       "note": "Botanical reference, not current nursery stock."
     },
     "Carex fascicularis": {
@@ -2903,12 +2987,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Carex tereticaulis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/580477438/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/739160672/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Josh, some rights reserved (CC BY)",
-      "photo_id": 580477438,
+      "attribution": "(c) Carmen, some rights reserved (CC BY)",
+      "photo_id": 739160672,
       "inat_taxon": "Carex tereticaulis",
-      "observation_id": 321003662,
+      "observation_id": 402629815,
       "note": "Botanical reference, not current nursery stock."
     },
     "Carpobrotus glaucescens": {
@@ -2957,21 +3041,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Chorilaena quercifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112697095/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) pimelea, some rights reserved (CC BY)",
-      "photo_id": 112697095,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/452289565/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 452289565,
       "inat_taxon": "Chorilaena quercifolia",
-      "observation_id": 69454900,
+      "observation_id": 252640379,
       "note": "Botanical reference, not current nursery stock."
     },
     "Chorizema cordatum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219379586/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/453214644/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
-      "photo_id": 219379586,
+      "attribution": "(c) Belinda Forbes, some rights reserved (CC BY)",
+      "photo_id": 453214644,
       "inat_taxon": "Chorizema cordatum",
-      "observation_id": 129115422,
+      "observation_id": 253142051,
       "note": "Botanical reference, not current nursery stock."
     },
     "Chrysocephalum baxteri": {
@@ -2984,12 +3068,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Citrus australasica": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/112218427/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 112218427,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/441274991/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) Samuel Frankel, some rights reserved (CC BY)",
+      "photo_id": 441274991,
       "inat_taxon": "Citrus australasica",
-      "observation_id": 69192444,
+      "observation_id": 247110141,
       "note": "Botanical reference, not current nursery stock."
     },
     "Conostylis aculeata": {
@@ -3002,21 +3086,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Cordyline congesta": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/217046346/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 217046346,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/457551794/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Caleb Catto, some rights reserved (CC BY)",
+      "photo_id": 457551794,
       "inat_taxon": "Cordyline congesta",
-      "observation_id": 127821575,
+      "observation_id": 255329219,
       "note": "Botanical reference, not current nursery stock."
     },
     "Cordyline obtecta": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/264990146/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/263843990/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) naturewatchwidow, some rights reserved (CC BY)",
-      "photo_id": 264990146,
+      "attribution": "(c) Leon Perrie, some rights reserved (CC BY)",
+      "photo_id": 263843990,
       "inat_taxon": "Cordyline obtecta",
-      "observation_id": 153425403,
+      "observation_id": 152811312,
       "note": "Botanical reference, not current nursery stock."
     },
     "Coronidium scorpioides": {
@@ -3029,12 +3113,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Correa decumbens": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/450494377/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/462676785/medium.jpeg",
       "license": "cc-by",
       "attribution": "(c) rBirdy, some rights reserved (CC BY)",
-      "photo_id": 450494377,
+      "photo_id": 462676785,
       "inat_taxon": "Correa decumbens",
-      "observation_id": 251738261,
+      "observation_id": 257909617,
       "note": "Botanical reference, not current nursery stock."
     },
     "Correa glabra": {
@@ -3074,12 +3158,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Cryptandra amara": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/729465156/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/374969643/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Luke Cooper, some rights reserved (CC BY)",
-      "photo_id": 729465156,
+      "attribution": "(c) Todd Huang, some rights reserved (CC BY)",
+      "photo_id": 374969643,
       "inat_taxon": "Cryptandra amara",
-      "observation_id": 397699201,
+      "observation_id": 212177732,
       "note": "Botanical reference, not current nursery stock."
     },
     "Cuttsia viburnea": {
@@ -3110,12 +3194,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Dampiera linearis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/218138858/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/660003440/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
-      "photo_id": 218138858,
+      "attribution": "(c) James (Jim) Duggan, some rights reserved (CC BY)",
+      "photo_id": 660003440,
       "inat_taxon": "Dampiera linearis",
-      "observation_id": 128437539,
+      "observation_id": 361634667,
       "note": "Botanical reference, not current nursery stock."
     },
     "Dampiera purpurea": {
@@ -3209,12 +3293,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Eleocharis sphacelata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/615163628/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/1645542/medium.JPG",
       "license": "cc-by",
-      "attribution": "(c) Hannah Rogers, some rights reserved (CC BY)",
-      "photo_id": 615163628,
+      "attribution": "(c) Alice Shanks, some rights reserved (CC BY)",
+      "photo_id": 1645542,
       "inat_taxon": "Eleocharis sphacelata",
-      "observation_id": 338289009,
+      "observation_id": 1311155,
       "note": "Botanical reference, not current nursery stock."
     },
     "Epacris barbata": {
@@ -3236,12 +3320,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Epacris reclinata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/566515281/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/634175001/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Brett Sandford, some rights reserved (CC BY)",
-      "photo_id": 566515281,
+      "attribution": "(c) Geoff Shuetrim, some rights reserved (CC BY)",
+      "photo_id": 634175001,
       "inat_taxon": "Epacris reclinata",
-      "observation_id": 313696657,
+      "observation_id": 347781184,
       "note": "Botanical reference, not current nursery stock."
     },
     "Eremophila glabra": {
@@ -3326,12 +3410,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus goniocalyx": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/278560731/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/276508611/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Eamonn Culhane, some rights reserved (CC BY)",
-      "photo_id": 278560731,
+      "attribution": "(c) Elspeth Swan, some rights reserved (CC BY)",
+      "photo_id": 276508611,
       "inat_taxon": "Eucalyptus goniocalyx",
-      "observation_id": 161168276,
+      "observation_id": 160023421,
       "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus macrocarpa": {
@@ -3344,12 +3428,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus mannifera": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328070581/medium.jpeg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 328070581,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/205090137/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) ronavery, some rights reserved (CC BY)",
+      "photo_id": 205090137,
       "inat_taxon": "Eucalyptus mannifera",
-      "observation_id": 187579597,
+      "observation_id": 121210059,
       "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus melanophloia": {
@@ -3371,12 +3455,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus olida": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/557529150/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
-      "photo_id": 557529150,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/575657492/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
+      "photo_id": 575657492,
       "inat_taxon": "Eucalyptus olida",
-      "observation_id": 308991583,
+      "observation_id": 318509845,
       "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus pauciflora": {
@@ -3398,10 +3482,10 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Eucalyptus viridis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/550629304/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/550629307/medium.jpg",
       "license": "cc-by",
       "attribution": "(c) krumpianking, some rights reserved (CC BY)",
-      "photo_id": 550629304,
+      "photo_id": 550629307,
       "inat_taxon": "Eucalyptus viridis",
       "observation_id": 305393159,
       "note": "Botanical reference, not current nursery stock."
@@ -3434,21 +3518,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Gastrolobium celsianum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/431121534/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/431121551/medium.jpeg",
       "license": "cc-by",
       "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
-      "photo_id": 431121534,
+      "photo_id": 431121551,
       "inat_taxon": "Gastrolobium celsianum",
       "observation_id": 241866551,
       "note": "Botanical reference, not current nursery stock."
     },
     "Gleichenia microphylla": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/756133897/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Petra Holland, some rights reserved (CC BY)",
-      "photo_id": 756133897,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/497245917/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 497245917,
       "inat_taxon": "Gleichenia microphylla",
-      "observation_id": 411069596,
+      "observation_id": 276914340,
       "note": "Botanical reference, not current nursery stock."
     },
     "Glischrocaryon flavescens": {
@@ -3497,12 +3581,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Grevillea bipinnatifida": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/422576945/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "(c) Leon Perrie, some rights reserved (CC BY)",
-      "photo_id": 422576945,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/745765815/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 745765815,
       "inat_taxon": "Grevillea bipinnatifida",
-      "observation_id": 237441776,
+      "observation_id": 406010968,
       "note": "Botanical reference, not current nursery stock."
     },
     "Grevillea jephcottii": {
@@ -3542,12 +3626,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Grevillea patulifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/602214715/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/342521573/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Bryce Watts-Parker, some rights reserved (CC BY)",
-      "photo_id": 602214715,
+      "attribution": "(c) Proteros, some rights reserved (CC BY)",
+      "photo_id": 342521573,
       "inat_taxon": "Grevillea patulifolia",
-      "observation_id": 331904349,
+      "observation_id": 194702781,
       "note": "Botanical reference, not current nursery stock."
     },
     "Grevillea rosmarinifolia": {
@@ -3605,12 +3689,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Hakea decurrens": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/451238999/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/367469/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
-      "photo_id": 451238999,
+      "attribution": "(c) Donald Hobern, some rights reserved (CC BY)",
+      "photo_id": 367469,
       "inat_taxon": "Hakea decurrens",
-      "observation_id": 252110034,
+      "observation_id": 296992,
       "note": "Botanical reference, not current nursery stock."
     },
     "Hakea laurina": {
@@ -3632,12 +3716,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Hakea ulicina": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/341825178/medium.jpg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 341825178,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75692616/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) Russell Best, some rights reserved (CC BY)",
+      "photo_id": 75692616,
       "inat_taxon": "Hakea ulicina",
-      "observation_id": 194460555,
+      "observation_id": 47717013,
       "note": "Botanical reference, not current nursery stock."
     },
     "Hardenbergia comptoniana": {
@@ -3668,30 +3752,30 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Hibbertia empetrifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/178650956/medium.jpeg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 178650956,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/563452000/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Paul Whitington, some rights reserved (CC BY)",
+      "photo_id": 563452000,
       "inat_taxon": "Hibbertia empetrifolia",
-      "observation_id": 106356732,
+      "observation_id": 312098856,
       "note": "Botanical reference, not current nursery stock."
     },
     "Hibbertia microphylla": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/745919913/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/442983960/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Tyler Anthony, some rights reserved (CC BY)",
-      "photo_id": 745919913,
+      "attribution": "(c) pimelea, some rights reserved (CC BY)",
+      "photo_id": 442983960,
       "inat_taxon": "Hibbertia microphylla",
-      "observation_id": 406035583,
+      "observation_id": 247972286,
       "note": "Botanical reference, not current nursery stock."
     },
     "Hibbertia pedunculata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/101858532/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/97246782/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Lukas Clews, some rights reserved (CC BY)",
-      "photo_id": 101858532,
+      "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
+      "photo_id": 97246782,
       "inat_taxon": "Hibbertia pedunculata",
-      "observation_id": 63466205,
+      "observation_id": 60802846,
       "note": "Botanical reference, not current nursery stock."
     },
     "Hovea acutifolia": {
@@ -3722,21 +3806,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Hypocalymma xanthopetalum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/731925974/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) James (Jim) Duggan, some rights reserved (CC BY)",
-      "photo_id": 731925974,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28716751/medium.jpeg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Tony Rebelo, some rights reserved (CC BY-SA)",
+      "photo_id": 28716751,
       "inat_taxon": "Hypocalymma xanthopetalum",
-      "observation_id": 398962478,
+      "observation_id": 18753635,
       "note": "Botanical reference, not current nursery stock."
     },
     "Isopogon latifolius": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/605612019/medium.jpg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 605612019,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/762323991/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Em Lamond, some rights reserved (CC BY)",
+      "photo_id": 762323991,
       "inat_taxon": "Isopogon latifolius",
-      "observation_id": 333539366,
+      "observation_id": 414131165,
       "note": "Botanical reference, not current nursery stock."
     },
     "Isotoma fluviatilis": {
@@ -3749,21 +3833,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Juncus gregiflorus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/75729505/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/188190142/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Russell Best, some rights reserved (CC BY)",
-      "photo_id": 75729505,
+      "attribution": "(c) Joe Potter Butler, some rights reserved (CC BY)",
+      "photo_id": 188190142,
       "inat_taxon": "Juncus gregiflorus",
-      "observation_id": 47740405,
+      "observation_id": 111476795,
       "note": "Botanical reference, not current nursery stock."
     },
     "Juncus pauciflorus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/754859557/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601397315/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Luke Cooper, some rights reserved (CC BY)",
-      "photo_id": 754859557,
+      "attribution": "(c) Elspeth Swan, some rights reserved (CC BY)",
+      "photo_id": 601397315,
       "inat_taxon": "Juncus pauciflorus",
-      "observation_id": 410438516,
+      "observation_id": 331503250,
       "note": "Botanical reference, not current nursery stock."
     },
     "Juncus planifolius": {
@@ -3812,21 +3896,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Kennedia rubicunda": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/659467066/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Bryce Watts-Parker, some rights reserved (CC BY)",
-      "photo_id": 659467066,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584243065/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) James K. Douch, some rights reserved (CC BY-SA)",
+      "photo_id": 584243065,
       "inat_taxon": "Kennedia rubicunda",
-      "observation_id": 361353752,
+      "observation_id": 322915015,
       "note": "Botanical reference, not current nursery stock."
     },
     "Kunzea leptospermoides": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/210712562/medium.jpeg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 210712562,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/169565568/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) James K. Douch, some rights reserved (CC BY-SA)",
+      "photo_id": 169565568,
       "inat_taxon": "Kunzea leptospermoides",
-      "observation_id": 124323444,
+      "observation_id": 101522202,
       "note": "Botanical reference, not current nursery stock."
     },
     "Kunzea pomifera": {
@@ -3866,12 +3950,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Lasiopetalum floribundum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/486638565/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/312129658/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Jay-Jay Werny, some rights reserved (CC BY)",
-      "photo_id": 486638565,
+      "attribution": "(c) Malcolm Simard, some rights reserved (CC BY)",
+      "photo_id": 312129658,
       "inat_taxon": "Lasiopetalum floribundum",
-      "observation_id": 270584120,
+      "observation_id": 179299931,
       "note": "Botanical reference, not current nursery stock."
     },
     "Leionema ambiens": {
@@ -3902,21 +3986,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Leptospermum petersonii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/589655899/medium.jpg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 589655899,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/249055695/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) Bronte-Maye, some rights reserved (CC BY)",
+      "photo_id": 249055695,
       "inat_taxon": "Leptospermum petersonii",
-      "observation_id": 325654438,
+      "observation_id": 145031324,
       "note": "Botanical reference, not current nursery stock."
     },
     "Leptospermum polygalifolium": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/508645823/medium.jpg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 508645823,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/447467084/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) T. Hammer, some rights reserved (CC BY)",
+      "photo_id": 447467084,
       "inat_taxon": "Leptospermum polygalifolium",
-      "observation_id": 283086246,
+      "observation_id": 250226902,
       "note": "Botanical reference, not current nursery stock."
     },
     "Leptospermum rotundifolium": {
@@ -3947,12 +4031,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Linum marginale": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/246659504/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Dylan Wishart, some rights reserved (CC BY)",
-      "photo_id": 246659504,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456470335/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 456470335,
       "inat_taxon": "Linum marginale",
-      "observation_id": 143787555,
+      "observation_id": 254796546,
       "note": "Botanical reference, not current nursery stock."
     },
     "Lobelia pedunculata": {
@@ -3965,21 +4049,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Lomandra confertifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/204085407/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 204085407,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/196954798/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) Petra Holland, some rights reserved (CC BY)",
+      "photo_id": 196954798,
       "inat_taxon": "Lomandra confertifolia",
-      "observation_id": 120650327,
+      "observation_id": 116664051,
       "note": "Botanical reference, not current nursery stock."
     },
     "Lomandra fluviatilis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/328040751/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259217799/medium.jpg",
       "license": "cc-by",
       "attribution": "(c) Petra Holland, some rights reserved (CC BY)",
-      "photo_id": 328040751,
+      "photo_id": 259217799,
       "inat_taxon": "Lomandra fluviatilis",
-      "observation_id": 187570640,
+      "observation_id": 150344428,
       "note": "Botanical reference, not current nursery stock."
     },
     "Lomandra patens": {
@@ -4010,10 +4094,10 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Maireana oppositifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/702520629/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/702520613/medium.jpg",
       "license": "cc-by-sa",
       "attribution": "(c) Carmy, some rights reserved (CC BY-SA)",
-      "photo_id": 702520629,
+      "photo_id": 702520613,
       "inat_taxon": "Maireana oppositifolia",
       "observation_id": 383823358,
       "note": "Botanical reference, not current nursery stock."
@@ -4028,12 +4112,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Marsilea drummondii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31724377/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Terra Occ, some rights reserved (CC BY)",
-      "photo_id": 31724377,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/570485933/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 570485933,
       "inat_taxon": "Marsilea drummondii",
-      "observation_id": 20549922,
+      "observation_id": 315780525,
       "note": "Botanical reference, not current nursery stock."
     },
     "Melaleuca fulgens": {
@@ -4055,10 +4139,10 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Melaleuca incana": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/562485905/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/562485785/medium.jpg",
       "license": "cc-by",
       "attribution": "(c) Khands, some rights reserved (CC BY)",
-      "photo_id": 562485905,
+      "photo_id": 562485785,
       "inat_taxon": "Melaleuca incana",
       "observation_id": 311585723,
       "note": "Botanical reference, not current nursery stock."
@@ -4073,21 +4157,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Melaleuca leucadendra": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/28976619/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351626162/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) coenobita, some rights reserved (CC BY)",
-      "photo_id": 28976619,
+      "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
+      "photo_id": 351626162,
       "inat_taxon": "Melaleuca leucadendra",
-      "observation_id": 18906697,
+      "observation_id": 199394762,
       "note": "Botanical reference, not current nursery stock."
     },
     "Melaleuca parvistaminea": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/667075077/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/161205865/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) grampianshiker, some rights reserved (CC BY)",
-      "photo_id": 667075077,
+      "attribution": "(c) Andrew Allen, some rights reserved (CC BY)",
+      "photo_id": 161205865,
       "inat_taxon": "Melaleuca parvistaminea",
-      "observation_id": 365419374,
+      "observation_id": 96987325,
       "note": "Botanical reference, not current nursery stock."
     },
     "Melicytus dentatus": {
@@ -4118,21 +4202,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Microseris walteri": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/54511059/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/602137691/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Andrew Thornhill, some rights reserved (CC BY)",
-      "photo_id": 54511059,
+      "attribution": "(c) rBirdy, some rights reserved (CC BY)",
+      "photo_id": 602137691,
       "inat_taxon": "Microseris walteri",
-      "observation_id": 34624213,
+      "observation_id": 331867072,
       "note": "Botanical reference, not current nursery stock."
     },
     "Montia australasica": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/345309320/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/120915334/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Nina Kerr, some rights reserved (CC BY)",
-      "photo_id": 345309320,
+      "attribution": "(c) Max Campbell, some rights reserved (CC BY)",
+      "photo_id": 120915334,
       "inat_taxon": "Montia australasica",
-      "observation_id": 196178762,
+      "observation_id": 74012895,
       "note": "Botanical reference, not current nursery stock."
     },
     "Myoporum acuminatum": {
@@ -4181,12 +4265,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Olearia ramulosa": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/480093091/medium.jpeg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 480093091,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/294599458/medium.jpeg",
+      "license": "cc-by",
+      "attribution": "(c) Max Campbell, some rights reserved (CC BY)",
+      "photo_id": 294599458,
       "inat_taxon": "Olearia ramulosa",
-      "observation_id": 267166312,
+      "observation_id": 169897371,
       "note": "Botanical reference, not current nursery stock."
     },
     "Olearia viscosa": {
@@ -4262,39 +4346,39 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Phebalium whitei": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584240793/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) Martin Rady, some rights reserved (CC BY)",
-      "photo_id": 584240793,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/40846808/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Tony Eales, some rights reserved (CC BY-SA)",
+      "photo_id": 40846808,
       "inat_taxon": "Phebalium whitei",
-      "observation_id": 322913777,
+      "observation_id": 26310712,
       "note": "Botanical reference, not current nursery stock."
     },
     "Philotheca difformis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/117074951/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/261897314/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Guy Taseski, some rights reserved (CC BY)",
-      "photo_id": 117074951,
+      "attribution": "(c) Jesse de Vries, some rights reserved (CC BY)",
+      "photo_id": 261897314,
       "inat_taxon": "Philotheca difformis",
-      "observation_id": 71865678,
+      "observation_id": 151761878,
       "note": "Botanical reference, not current nursery stock."
     },
     "Philotheca myoporoides": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12493046/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/154291765/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) ronavery, some rights reserved (CC BY)",
-      "photo_id": 12493046,
+      "attribution": "(c) Lukas Clews, some rights reserved (CC BY)",
+      "photo_id": 154291765,
       "inat_taxon": "Philotheca myoporoides",
-      "observation_id": 9231028,
+      "observation_id": 93119905,
       "note": "Botanical reference, not current nursery stock."
     },
     "Philotheca salsolifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/433328273/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/230107782/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Richard Dimon, some rights reserved (CC BY)",
-      "photo_id": 433328273,
+      "attribution": "(c) Shelomi Doyle, some rights reserved (CC BY)",
+      "photo_id": 230107782,
       "inat_taxon": "Philotheca salsolifolia",
-      "observation_id": 243036478,
+      "observation_id": 134948595,
       "note": "Botanical reference, not current nursery stock."
     },
     "Pimelea nivea": {
@@ -4307,10 +4391,10 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Pittosporum angustifolium": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584670625/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/584670653/medium.jpg",
       "license": "cc-by",
       "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
-      "photo_id": 584670625,
+      "photo_id": 584670653,
       "inat_taxon": "Pittosporum angustifolium",
       "observation_id": 323135314,
       "note": "Botanical reference, not current nursery stock."
@@ -4406,39 +4490,39 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Prostanthera melissifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/152391771/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/74918552/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Peter Crowcroft, some rights reserved (CC BY)",
-      "photo_id": 152391771,
+      "attribution": "(c) Chris Clarke, some rights reserved (CC BY)",
+      "photo_id": 74918552,
       "inat_taxon": "Prostanthera melissifolia",
-      "observation_id": 92073054,
+      "observation_id": 47237775,
       "note": "Botanical reference, not current nursery stock."
     },
     "Prostanthera ovalifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/166233331/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
-      "photo_id": 166233331,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/574584442/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Corey Koala, some rights reserved (CC BY)",
+      "photo_id": 574584442,
       "inat_taxon": "Prostanthera ovalifolia",
-      "observation_id": 99695168,
+      "observation_id": 317948494,
       "note": "Botanical reference, not current nursery stock."
     },
     "Prostanthera rotundifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/500887251/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/436883247/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Luke Cooper, some rights reserved (CC BY)",
-      "photo_id": 500887251,
+      "attribution": "(c) grampianshiker, some rights reserved (CC BY)",
+      "photo_id": 436883247,
       "inat_taxon": "Prostanthera rotundifolia",
-      "observation_id": 278944781,
+      "observation_id": 244882348,
       "note": "Botanical reference, not current nursery stock."
     },
     "Pseudanthus pimeleoides": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/691089394/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/434347526/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Matt B, some rights reserved (CC BY)",
-      "photo_id": 691089394,
+      "attribution": "(c) Daniel Stephan, some rights reserved (CC BY)",
+      "photo_id": 434347526,
       "inat_taxon": "Pseudanthus pimeleoides",
-      "observation_id": 377892174,
+      "observation_id": 243573788,
       "note": "Botanical reference, not current nursery stock."
     },
     "Pterostylis curta": {
@@ -4460,21 +4544,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Ptilotus macrocephalus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/446927785/medium.jpeg",
-      "license": "cc-by-sa",
-      "attribution": "(c) Ruth Palsson, some rights reserved (CC BY-SA)",
-      "photo_id": 446927785,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/594168930/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Elspeth Swan, some rights reserved (CC BY)",
+      "photo_id": 594168930,
       "inat_taxon": "Ptilotus macrocephalus",
-      "observation_id": 249957538,
+      "observation_id": 327942104,
       "note": "Botanical reference, not current nursery stock."
     },
     "Ptilotus manglesii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/456250455/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/548827439/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Kim Lapere, some rights reserved (CC BY)",
-      "photo_id": 456250455,
+      "attribution": "(c) John Tann, some rights reserved (CC BY)",
+      "photo_id": 548827439,
       "inat_taxon": "Ptilotus manglesii",
-      "observation_id": 254691382,
+      "observation_id": 304438396,
       "note": "Botanical reference, not current nursery stock."
     },
     "Ptilotus nobilis": {
@@ -4487,12 +4571,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Ptilotus spathulatus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/333879645/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/243343927/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Jacob Moore, some rights reserved (CC BY)",
-      "photo_id": 333879645,
+      "attribution": "(c) Em Lamond, some rights reserved (CC BY)",
+      "photo_id": 243343927,
       "inat_taxon": "Ptilotus spathulatus",
-      "observation_id": 190446984,
+      "observation_id": 141980379,
       "note": "Botanical reference, not current nursery stock."
     },
     "Pultenaea pedunculata": {
@@ -4505,12 +4589,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Ranunculus inundatus": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/254436277/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "(c) Josh, some rights reserved (CC BY)",
-      "photo_id": 254436277,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/613619922/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) James K. Douch, some rights reserved (CC BY-SA)",
+      "photo_id": 613619922,
       "inat_taxon": "Ranunculus inundatus",
-      "observation_id": 147824177,
+      "observation_id": 337536266,
       "note": "Botanical reference, not current nursery stock."
     },
     "Rhodanthe anthemoides": {
@@ -4523,21 +4607,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Richea dracophylla": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/248423619/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "(c) Matt Berger, some rights reserved (CC BY)",
-      "photo_id": 248423619,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/734297984/medium.jpg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 734297984,
       "inat_taxon": "Richea dracophylla",
-      "observation_id": 144713574,
+      "observation_id": 400177170,
       "note": "Botanical reference, not current nursery stock."
     },
     "Richea pandanifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/766181387/medium.jpg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 766181387,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162232/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) J Brew, some rights reserved (CC BY-SA)",
+      "photo_id": 162232,
       "inat_taxon": "Richea pandanifolia",
-      "observation_id": 416059693,
+      "observation_id": 113546,
       "note": "Botanical reference, not current nursery stock."
     },
     "Rubus rosifolius": {
@@ -4559,21 +4643,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Rytidosperma fulvum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/591463344/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/109143981/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Joe Potter Butler, some rights reserved (CC BY)",
-      "photo_id": 591463344,
+      "attribution": "(c) Nina Kerr, some rights reserved (CC BY)",
+      "photo_id": 109143981,
       "inat_taxon": "Rytidosperma fulvum",
-      "observation_id": 326560713,
+      "observation_id": 67539782,
       "note": "Botanical reference, not current nursery stock."
     },
     "Rytidosperma geniculatum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/32165034/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "(c) Michael D. Pirie, some rights reserved (CC BY)",
-      "photo_id": 32165034,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/12280840/medium.jpg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Miguel de Salas, some rights reserved (CC BY-SA)",
+      "photo_id": 12280840,
       "inat_taxon": "Rytidosperma geniculatum",
-      "observation_id": 20849605,
+      "observation_id": 9092218,
       "note": "Botanical reference, not current nursery stock."
     },
     "Rytidosperma pallidum": {
@@ -4586,12 +4670,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Rytidosperma racemosum": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/477730993/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/98659271/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) plantlookymagee, some rights reserved (CC BY)",
-      "photo_id": 477730993,
+      "attribution": "(c) Kym Nicolson, some rights reserved (CC BY)",
+      "photo_id": 98659271,
       "inat_taxon": "Rytidosperma racemosum",
-      "observation_id": 265919345,
+      "observation_id": 61641645,
       "note": "Botanical reference, not current nursery stock."
     },
     "Rytidosperma setaceum": {
@@ -4604,12 +4688,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Rytidosperma tenuius": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/403549104/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/581981222/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Tom Fletcher, some rights reserved (CC BY)",
-      "photo_id": 403549104,
+      "attribution": "(c) Petra Holland, some rights reserved (CC BY)",
+      "photo_id": 581981222,
       "inat_taxon": "Rytidosperma tenuius",
-      "observation_id": 227473457,
+      "observation_id": 321783101,
       "note": "Botanical reference, not current nursery stock."
     },
     "Scaevola aemula": {
@@ -4622,12 +4706,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Scaevola calendulacea": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/51186427/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/9055443/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Thomas Mesaglio, some rights reserved (CC BY)",
-      "photo_id": 51186427,
+      "attribution": "(c) John Barkla, some rights reserved (CC BY)",
+      "photo_id": 9055443,
       "inat_taxon": "Scaevola calendulacea",
-      "observation_id": 32626239,
+      "observation_id": 7054915,
       "note": "Botanical reference, not current nursery stock."
     },
     "Scaevola crassifolia": {
@@ -4676,12 +4760,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Solenogyne gunnii": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/106002235/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/259638887/medium.jpeg",
       "license": "cc-by",
-      "attribution": "(c) Ben Fisher, some rights reserved (CC BY)",
-      "photo_id": 106002235,
+      "attribution": "(c) Alice Shanks, some rights reserved (CC BY)",
+      "photo_id": 259638887,
       "inat_taxon": "Solenogyne gunnii",
-      "observation_id": 65820037,
+      "observation_id": 150558928,
       "note": "Botanical reference, not current nursery stock."
     },
     "Stylidium armeria": {
@@ -4712,19 +4796,19 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Telopea aspera": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/234657957/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/586084598/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Jesse de Vries, some rights reserved (CC BY)",
-      "photo_id": 234657957,
+      "attribution": "(c) John Tann, some rights reserved (CC BY)",
+      "photo_id": 586084598,
       "inat_taxon": "Telopea aspera",
-      "observation_id": 137398354,
+      "observation_id": 323868414,
       "note": "Botanical reference, not current nursery stock."
     },
     "Tetratheca ericifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/575372223/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/575372226/medium.jpg",
       "license": "cc-by",
       "attribution": "(c) Petra Holland, some rights reserved (CC BY)",
-      "photo_id": 575372223,
+      "photo_id": 575372226,
       "inat_taxon": "Tetratheca ericifolia",
       "observation_id": 318361312,
       "note": "Botanical reference, not current nursery stock."
@@ -4739,12 +4823,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Thomasia quercifolia": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/703910811/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/591157774/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Em Lamond, some rights reserved (CC BY)",
-      "photo_id": 703910811,
+      "attribution": "(c) Matt Berger, some rights reserved (CC BY)",
+      "photo_id": 591157774,
       "inat_taxon": "Thomasia quercifolia",
-      "observation_id": 384532808,
+      "observation_id": 326409123,
       "note": "Botanical reference, not current nursery stock."
     },
     "Thomasia solanacea": {
@@ -4757,21 +4841,21 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Thryptomene calycina": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/378168182/medium.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/548820780/medium.jpg",
       "license": "cc-by",
       "attribution": "(c) grampianshiker, some rights reserved (CC BY)",
-      "photo_id": 378168182,
+      "photo_id": 548820780,
       "inat_taxon": "Thryptomene calycina",
-      "observation_id": 213975809,
+      "observation_id": 304440765,
       "note": "Botanical reference, not current nursery stock."
     },
     "Tricoryne anceps": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/501305191/medium.jpeg",
-      "license": "cc-by",
-      "attribution": "(c) Lucas Christofides, some rights reserved (CC BY)",
-      "photo_id": 501305191,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/194879951/medium.jpeg",
+      "license": "cc-by-sa",
+      "attribution": "(c) Greg Tasney, some rights reserved (CC BY-SA)",
+      "photo_id": 194879951,
       "inat_taxon": "Tricoryne anceps",
-      "observation_id": 279182192,
+      "observation_id": 115474713,
       "note": "Botanical reference, not current nursery stock."
     },
     "Veronica arenaria": {
@@ -4784,12 +4868,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Veronica perfoliata": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/453718139/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/505562791/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Zara, some rights reserved (CC BY)",
-      "photo_id": 453718139,
+      "attribution": "(c) Vicki Archer, some rights reserved (CC BY)",
+      "photo_id": 505562791,
       "inat_taxon": "Veronica perfoliata",
-      "observation_id": 253401337,
+      "observation_id": 281435530,
       "note": "Botanical reference, not current nursery stock."
     },
     "Viola betonicifolia": {
@@ -4802,12 +4886,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Vittadinia muelleri": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/153627325/medium.jpg",
-      "license": "cc-by",
-      "attribution": "(c) krumpianking, some rights reserved (CC BY)",
-      "photo_id": 153627325,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/329156499/medium.jpeg",
+      "license": "cc0",
+      "attribution": "no rights reserved",
+      "photo_id": 329156499,
       "inat_taxon": "Vittadinia muelleri",
-      "observation_id": 92752979,
+      "observation_id": 188119426,
       "note": "Botanical reference, not current nursery stock."
     },
     "Wahlenbergia capillaris": {
@@ -4820,12 +4904,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Wahlenbergia gracilis": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476210713/medium.jpeg",
-      "license": "cc0",
-      "attribution": "no rights reserved",
-      "photo_id": 476210713,
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/577832432/medium.jpg",
+      "license": "cc-by",
+      "attribution": "(c) Paul Whitington, some rights reserved (CC BY)",
+      "photo_id": 577832432,
       "inat_taxon": "Wahlenbergia gracilis",
-      "observation_id": 265146473,
+      "observation_id": 319648427,
       "note": "Botanical reference, not current nursery stock."
     },
     "Wahlenbergia multicaulis": {
@@ -4838,12 +4922,12 @@
       "note": "Botanical reference, not current nursery stock."
     },
     "Xanthorrhoea minor": {
-      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/229381011/medium.jpeg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/741466083/medium.jpg",
       "license": "cc-by",
-      "attribution": "(c) Sofia Zvolanek, some rights reserved (CC BY)",
-      "photo_id": 229381011,
+      "attribution": "(c) graeme lunt, some rights reserved (CC BY)",
+      "photo_id": 741466083,
       "inat_taxon": "Xanthorrhoea minor",
-      "observation_id": 134559875,
+      "observation_id": 403804054,
       "note": "Botanical reference, not current nursery stock."
     },
     "Xerochrysum viscosum": {
@@ -4918,5 +5002,6 @@
       "note": "Botanical reference, not current nursery stock."
     }
   },
-  "updated": "2026-12-28"
+  "updated": "2026-12-28",
+  "reviewed": "2026-12-28"
 }

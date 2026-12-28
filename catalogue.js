@@ -339,7 +339,7 @@
     selectFromURL(true);
   });
   root.addEventListener('popstate', () => selectFromURL(false));
-  root.fetch('data/plant-images.json?v=c82cf392191e', { credentials: 'omit' }).then(r => r.ok ? r.json() : {}).then(d => {
+  root.fetch('data/plant-images.json?v=0de77d894f0e', { credentials: 'omit' }).then(r => r.ok ? r.json() : {}).then(d => {
     photos = (d && d.photos) || {};
     selectedReference();
     byId('plant-list').querySelectorAll('.plant-card').forEach(cardReference);

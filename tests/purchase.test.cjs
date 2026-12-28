@@ -86,17 +86,17 @@ test('successful Add to cart reveals the rendered cart without a focus jump, res
   }
 });
 
-test('all 270 real backend offers match the exact catalogue taxa and approved prices', async () => {
+test('all 661 real backend offers match the exact catalogue taxa and approved prices', async () => {
   const ui = controller();
   const accepted = [];
-  assert.equal(taxa.length, 227); assert.equal(productionOffers.length, 270);
+  assert.equal(taxa.length, 618); assert.equal(productionOffers.length, 661);
   for (const plant of taxa) {
     await ui.selectPlant(plant);
     assert.equal(ui.state.status, 'ready', plant.scientificName);
     assert.equal(ui.state.offers.length, plant.retailOffers.length, plant.scientificName);
     accepted.push(...ui.state.offers.map(offer => offer.itemId));
   }
-  assert.equal(new Set(accepted).size, 270);
+  assert.equal(new Set(accepted).size, 661);
   assert.deepEqual(PRICES, { tubestock: 440, '14cm': 2200 });
   assert.equal(POSTAGE_CENTS, 1395);
   for (const offer of productionOffers) {

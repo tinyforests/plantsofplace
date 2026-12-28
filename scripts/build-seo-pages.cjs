@@ -78,6 +78,7 @@ const plants = catalogue.taxa.map(t => {
     evcs: t.evcs,
     slug: slugify(t.scientificName),
     guide: growingGuides[t.scientificName],
+    supplierPhotoUrl: t.supplierPhotoUrl && /^https:\/\/www\.kuranga\.com\.au\/(?:plant\/|plant-finder\/all-plants\/)/.test(t.supplierPhotoUrl) ? t.supplierPhotoUrl : null,
     img: (img => img && LICENCES[img.license] ? img : null)(images[t.scientificName]),
     offers: (offersBy.get(nameKey(t.scientificName)) || []).sort((a, b) => a.priceCents - b.priceCents)
   };
@@ -281,8 +282,8 @@ for (const p of plants) {
   const title = (p.common === p.sci ? p.sci : `${p.common} (${p.sci})`) + ' | Plants of Place';
   const tube = p.offers.find(o => o.size === 'tubestock');
   const pot = p.offers.find(o => o.size === '14cm');
-  let description = `${nameFull}: an indigenous ${noun} of Victoria, ${n ? 'listed in ' + (n === 1 ? evcNames[0] : n + ' plant communities') : 'in our supplier preorder range'}. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn, Melbourne.`;
-  if (description.length > 160) description = `${nameFull}: indigenous ${noun} of Victoria. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, posted or collected in Hawthorn.`;
+  let description = `${nameFull}: an Australian native ${noun}, ${n ? 'listed in ' + (n === 1 ? evcNames[0] : n + ' plant communities') : 'in our supplier preorder range'}. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, ${tube ? 'posted or collected' : 'for collection'} in Hawthorn, Melbourne.`;
+  if (description.length > 160) description = `${nameFull}: Australian native ${noun}. Preorder ${tube ? 'tubestock from ' + money(tube.priceCents) : 'online'}, ${tube ? 'posted or collected' : 'for collection'} in Hawthorn.`;
   if (p.guide) description = `${nameFull}: growing guide, size, light, soil and care. Preorder for collection in Hawthorn, Melbourne.`;
 
   // Companions: plants sharing the most communities.
@@ -295,11 +296,12 @@ for (const p of plants) {
     pot && `<div class="offer"><b>14 cm pot</b><div class="price">${money(pot.priceCents)}</div><small>Collect from our Auburn studio, 140 Auburn Road, Hawthorn.</small></div>`
   ].filter(Boolean).join('');
 
-  const heroText = `<span class="eyebrow">${esc(p.layers.map(l => l.label).join(' · '))} · Victorian native and indigenous range</span>
+  const heroText = `<span class="eyebrow">${esc(p.layers.map(l => l.label).join(' · '))} · Australian native and indigenous range</span>
 <h1>${esc(p.common)}</h1>
 ${p.common !== p.sci ? `<p class="sci">${esc(p.sci)}</p>` : ''}
 ${p.commons.length > 1 ? `<p class="aka">Also known as ${esc(listJoin(p.commons.slice(1)))}.</p>` : ''}
-<p class="lede">${p.guide ? esc(p.guide.summary) : esc(nameFull) + ' is listed in our supplier-backed preorder range. ' + (n ? 'Reference palettes map this plant to ' + n + (n === 1 ? ' ecological vegetation class.' : ' ecological vegetation classes.') : 'No EVC association has been confirmed here yet.') + ' Check suitability and local provenance for your site.'}</p>`;
+<p class="lede">${p.guide ? esc(p.guide.summary) : esc(nameFull) + ' is listed in our supplier-backed preorder range. ' + (n ? 'Reference palettes map this plant to ' + n + (n === 1 ? ' ecological vegetation class.' : ' ecological vegetation classes.') : 'No EVC association has been confirmed here yet.') + ' Check suitability and local provenance for your site.'}</p>
+${p.supplierPhotoUrl && !p.img ? `<p><a href="${esc(p.supplierPhotoUrl)}" target="_blank" rel="noopener noreferrer">View plant photos at Kuranga ↗</a></p>` : ''}`;
   const reference = p.img
     ? `<img src="${p.img.url}" alt="${esc(p.common)} (${esc(p.sci)})" width="500" height="625"${p.img.ala_id ? ' style="aspect-ratio:auto;height:auto"' : ''}><figcaption>${credit(p.img)}</figcaption>`
     : '';
@@ -328,7 +330,7 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
       name: p.common === p.sci ? p.sci : `${p.common} (${p.sci})`,
       alternateName: [p.sci, ...p.commons.slice(1)].filter(x => x !== p.common),
       description,
-      category: 'Indigenous plants',
+      category: 'Australian native plants',
       ...(p.img ? { image: p.img.url } : {}),
       url: SITE + plantURL(p),
       brand: { '@type': 'Brand', name: 'Plants of Place' },
@@ -350,13 +352,13 @@ ${companions.length ? `<section aria-labelledby="with"><h2 id="with">Grows along
   const groups = new Map();
   for (const p of plants) { const L = p.sci[0].toUpperCase(); if (!groups.has(L)) groups.set(L, []); groups.get(L).push(p); }
   const hero = crumbs([['Plants of Place', '/'], ['Plants', null]]) +
-    `<span class="eyebrow">Plants A–Z</span><h1>Indigenous plants of Victoria</h1>
+    `<span class="eyebrow">Plants A–Z</span><h1>Australian native and indigenous plants</h1>
 <p class="lede">Browse ${plants.length} native and indigenous plant names in our supplier-backed preorder range. Eligible sizes and prices vary by plant. Sourcing and local provenance are subject to confirmation.</p>`;
   const body = `<nav class="letters" aria-label="Jump to letter">${[...groups.keys()].map(L => `<a href="#${L}">${L}</a>`).join('')}</nav>` +
     [...groups.entries()].map(([L, ps]) => `<section aria-labelledby="${L}"><h3 id="${L}">${L}</h3><ul class="links">${ps.map(plantLi).join('')}</ul></section>`).join('');
   write('plants/index.html', page({
-    title: 'Indigenous plants of Victoria A–Z | Plants of Place',
-    description: `Browse ${plants.length} indigenous Victorian plants by botanical and common name — trees, shrubs, grasses and lilies, with ecological community references where available. Preorder online or collect in Hawthorn.`,
+    title: 'Australian native and indigenous plants A–Z | Plants of Place',
+    description: `Browse ${plants.length} Australian native plants by botanical and common name — trees, shrubs, grasses and lilies, with ecological community references where available. Preorder online or collect in Hawthorn.`,
     canonical: '/plants/', hero, body,
     schema: [crumbSchema([['Plants of Place', '/'], ['Plants', null]])]
   }));

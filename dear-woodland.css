@@ -28,6 +28,10 @@
 .dw-hand{font:400 1.95rem/1.05 'DW Hand',cursive}
 .dw-ask{display:inline-block;margin-top:16px;background:var(--ink);color:#ffefdc!important;text-decoration:none;padding:15px 22px 11px}
 .dw-ask:hover{background:#465040}
+.dw-rec{background:#ffefdc;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 36px;align-items:center;padding:26px clamp(20px,5vw,60px) 24px}
+.dw-rec h3{font:400 1.9rem/1 'DW Marker',cursive;letter-spacing:0;text-transform:none;margin:0;color:inherit}
+.dw-rec p{margin:0;max-width:60ch;font-size:1rem}
+.dw-rec a{color:inherit;text-underline-offset:4px;white-space:nowrap;padding:10px 0}
 .dw a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @media(max-width:1040px){.dw-card .s{width:100%;font-size:.8rem}}
-@media(max-width:760px){.dw-in,.dw-foot{grid-template-columns:minmax(0,1fr)}.dw-box{margin-top:18px}.dw-box img{max-width:330px}.dw-card .n,.dw-sum,.dw-hand{font-size:1.8rem}}
+@media(max-width:760px){.dw-in,.dw-foot,.dw-rec{grid-template-columns:minmax(0,1fr)}.dw-box{margin-top:18px}.dw-box img{max-width:330px}.dw-card .n,.dw-sum,.dw-hand{font-size:1.8rem}}

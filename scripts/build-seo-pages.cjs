@@ -386,7 +386,8 @@ function packSection(e) {
 <div class="dw-card"><ul>${pack.plants.map(row).join('')}</ul><p class="dw-sum">= ${total} little plants</p></div>
 <div class="dw-box"><img src="/media/dear-woodland/box.webp" width="975" height="1020" loading="lazy" alt="A drawing of the pack: a white box with a pink heart on it, full of grasses and flowers"><p class="dw-price"><strong>${money(pack.priceCents)}</strong> inc GST</p></div>
 <div class="dw-foot"><p>${esc(pack.planting)} Enough for ${esc(pack.area)}.</p>
-<div><p class="dw-hand">in the courtyard at 140 auburn road, hawthorn</p>${button}</div></div></div></section>`;
+<div><p class="dw-hand">in the courtyard at 140 auburn road, hawthorn</p>${button}</div></div></div>
+<div class="dw-rec"><h3>Planted it?</h3><p>Start its record on the Ecological Registry. Any size counts, balconies too. Take a photo when it goes in, then from the same spot at three, six and twelve months, and watch it fill in.</p><a href="https://ecologicalregistry.org/enrol/?src=dear-woodland">Start its record</a></div></section>`;
 }
 for (const e of evcs) {
   const byLayer = new Map();

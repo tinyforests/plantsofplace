@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { taxa } = require('../data/email-species.json');
-const { nameKey, catalogueURL, plantParameter, findPlant, filterPlants } = require('../catalogue.js');
+const { nameKey, catalogueURL, communityURL, plantParameter, findPlant, filterPlants } = require('../catalogue.js');
 
 test('every production taxon has an exact unique route that round-trips', () => {
   assert.equal(taxa.length, 619);
@@ -42,4 +42,19 @@ test('common names, botanical names and EVCs can be searched', () => {
   assert.ok(filterPlants(taxa, 'Plains Grassy Woodland').length);
   assert.equal(filterPlants(taxa, '').length, 619);
   assert.equal(filterPlants(taxa, 'zzzz-no-such-plant').length, 0);
+});
+
+test('every mapped EVC links to its exact published community page', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const index = fs.readFileSync(path.join(__dirname, '../communities/index.html'), 'utf8');
+  const routes = new Set([...index.matchAll(/href="(\/communities\/[^"]+)"/g)].map(match => match[1]));
+  for (const taxon of taxa) {
+    for (const evc of taxon.evcs) {
+      assert.ok(routes.has(communityURL(evc)), evc.code + ' ' + evc.name);
+    }
+  }
+  assert.equal(communityURL({ code: '55', name: 'Plains Grassy Woodland' }), '/communities/plains-grassy-woodland-evc-55/');
+  assert.equal(communityURL({ code: '897', name: 'Plains Grassland / Plains Grassy Woodland Mosaic' }), '/communities/plains-grassland-plains-grassy-woodland-mosaic-evc-897/');
+  assert.equal(communityURL({ code: '../index.html', name: 'Bad code' }), null);
 });

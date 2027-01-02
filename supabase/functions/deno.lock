@@ -1,0 +1,11 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:stripe@23.2.0": "23.2.0"
+  },
+  "npm": {
+    "stripe@23.2.0": {
+      "integrity": "sha512-0W0J4yA9qFO2rnF61v8Y62OiO2SmAR+Cv04VJaFUMpCxiq8lG5bxEYbeSMSpMDR9ofFZGd+Z/iUIgSFbOolmUw=="
+    }
+  }
+}

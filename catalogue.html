@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="plants-of-place-release" content="plant-cart-20261221">
+  <title>Preorder native and indigenous plants — plant catalogue | Plants of Place</title>
+  <meta name="description" content="Browse Australian native and indigenous plants for preorder, subject to sourcing confirmation.">
+  <link rel="canonical" href="https://plantsofplace.com/catalogue.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plants of Place">
+  <meta property="og:title" content="Preorder native and indigenous plants — Plants of Place">
+  <meta property="og:description" content="Browse Australian native and indigenous plants for preorder, subject to sourcing confirmation.">
+  <meta property="og:url" content="https://plantsofplace.com/catalogue.html">
+  <meta property="og:image" content="https://plantsofplace.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Refresh these asset hashes with node scripts/version-catalogue-assets.cjs after edits. -->
+  <link rel="stylesheet" href="catalogue.css?v=972e28217e5a">
+  <link rel="stylesheet" href="purchase.css?v=c396bbd91339">
+  <link rel="stylesheet" href="plant-gallery.css?v=4cabe223e234">
+  <link rel="stylesheet" href="site-menu.css?v=9620f5b7447a">
+  <script src="commerce-config.js?v=be5bde4d30a6" defer></script>
+  <script src="purchase.js?v=19eda00b2186" defer></script>
+  <script src="plant-gallery.js?v=16a2fd287024" defer></script>
+  <script src="plant-order.js?v=9fc1a6527b3a" defer></script>
+  <script src="catalogue.js?v=51b17a031066" defer></script>
+  <script src="site-menu.js?v=5451ddafce70" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogue">Skip to plant catalogue</a>
+  <header class="site-menu has-cart"><a class="brand" href="/" aria-label="Plants of Place home"><img src="/brand/header-beige.svg" alt="" width="240" height="35"></a><nav class="nav-links" aria-label="Site"><a href="/plants/">Plants A–Z</a><a href="/communities/">Plant communities</a><a href="/catalogue.html">Plant catalogue</a></nav><a class="patch-btn list-link" href="/#plant-list">Your plant list <span class="patch-count" id="list-count">0</span></a><a class="patch-btn cart-link" id="cart-link" href="#cart">Cart <span class="patch-count" id="cart-count">0</span></a></header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-inner">
+        <p class="eyebrow">Plants for your ecological garden</p>
+        <h1 id="page-title">A place to begin.</h1>
+        <p class="intro-copy">Find the plants from your list. Get to know the community they belong to, then begin with a few that suit your garden.</p>
+      </div>
+      <svg class="rings" viewBox="0 0 400 400" fill="none" aria-hidden="true"><circle cx="200" cy="200" r="65"/><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="155"/><circle cx="200" cy="200" r="199"/></svg>
+    </section>
+
+    <section id="selected-plant" class="selected-section" aria-labelledby="selected-name" hidden>
+      <div class="selected-inner">
+        <div class="plant-heading">
+          <p class="eyebrow">From your plant list</p>
+          <h2 id="selected-name" tabindex="-1"></h2>
+          <p id="selected-common" class="common-name"></p>
+          <p id="selected-layer" class="plant-layer"></p>
+          <div id="selected-photo"></div>
+          <p id="supplier-photo-reference" hidden><a id="supplier-photo-link" target="_blank" rel="noopener noreferrer">View plant photos at Kuranga ↗</a></p>
+        </div>
+        <div class="plant-detail">
+          <div id="plant-studio" class="availability" hidden>
+            <h3>Auburn studio</h3>
+            <p class="purchase-note">Email the studio to check availability and arrange collection. Prices are in AUD, including GST.</p>
+            <fieldset id="studio-sizes" class="size-options"></fieldset>
+            <a id="studio-enquiry" class="purchase-button">Enquire about this plant</a>
+          </div>
+          <div id="plant-purchase" class="availability">
+            <h3>Preorder for your garden.</h3>
+            <p class="purchase-note">Choose a size and add it to your cart. You can keep browsing and order your plants together.</p>
+            <form id="purchase-form">
+              <fieldset class="size-options"><legend>Choose your size</legend>
+                <label class="size-option"><input type="radio" name="plant-size" value="tubestock" checked><span><strong>Tubestock</strong><small>Collection or postage</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>—</b></label>
+                <label class="size-option"><input type="radio" name="plant-size" value="14cm"><span><strong>14 cm pot</strong><small>Auburn collection only</small><small class="auburn-stock" hidden>In stock at Auburn</small></span><b>—</b></label>
+              </fieldset>
+              <div class="add-fields"><label for="plant-quantity">Quantity<input id="plant-quantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="1" required></label><button id="add-to-cart" class="purchase-button" type="submit" disabled>Add to cart</button></div>
+              <p id="purchase-status" class="purchase-status" role="status">Online preorders are being prepared.</p>
+              <p id="purchase-error" class="purchase-error" role="alert" hidden></p>
+              <button id="availability-retry" class="availability-retry" type="button" hidden>Check availability again</button>
+              <p class="purchase-note currency-note">Prices in AUD, including GST. Tubestock postage is $13.95 for the whole order. 14 cm pots are for Auburn collection.</p>
+            </form>
+          </div>
+          <details class="communities">
+            <summary>In these plant communities</summary>
+            <p class="detail-note">Listed in the Find My Ecological Garden palettes for:</p>
+            <ul id="selected-evcs"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="plant-not-found" class="not-found content-width" role="status" hidden>
+      <h2>We couldn’t find that exact plant.</h2>
+      <p id="missing-name"></p>
+      <p>Search the catalogue below using the botanical or common name from your email.</p>
+    </section>
+
+    <section id="cart" class="cart-section content-width" aria-labelledby="cart-title">
+      <div class="cart-heading"><div><p class="eyebrow">For your garden</p><h2 id="cart-title" tabindex="-1">Your cart.</h2></div><a href="#catalogue" class="continue-browsing">Keep choosing plants <span aria-hidden="true">↓</span></a></div>
+      <p id="checkout-return" class="checkout-return" role="status" aria-atomic="true" hidden></p>
+      <p id="cart-status" class="cart-status" role="status" aria-atomic="true"></p>
+      <p id="cart-storage-note" class="cart-storage-note" role="status" hidden></p>
+      <p id="cart-empty" class="cart-empty">A garden begins with a few plants. Choose one from the catalogue and add it here.</p>
+      <div id="cart-filled" class="cart-layout" hidden>
+        <div><ul id="cart-lines" class="cart-lines" aria-label="Plants in your cart"></ul><button id="clear-cart" type="button" class="clear-cart" hidden>Clear cart</button></div>
+        <form id="cart-form" class="cart-summary">
+          <h3>Your preorder</h3>
+          <label for="cart-fulfilment">Getting your plants</label>
+          <select id="cart-fulfilment"><option value="post">Post tubestock</option><option value="pickup">Collect from Auburn</option></select>
+          <p id="cart-fulfilment-note" class="cart-note">Flat postage for your whole tubestock order.</p>
+          <dl class="cart-totals"><div><dt>Plants</dt><dd id="cart-subtotal">$0.00</dd></div><div><dt id="cart-delivery-label">Postage</dt><dd id="cart-delivery">$13.95</dd></div><div class="cart-grand-total"><dt>Total <small>Includes GST</small></dt><dd id="cart-total">$0.00</dd></div></dl>
+          <p id="cart-error" class="purchase-error" role="alert" hidden></p>
+          <button id="cart-checkout" class="purchase-button" type="submit" disabled>Continue to payment</button>
+          <p class="cart-note preorder-note">Preorders are paid in full. We’ll confirm sourcing, size and timing after you order. If a plant cannot be supplied, we’ll contact you about alternatives or a refund; we won’t increase the price without your agreement. Once tubestock is ready, we dispatch posted orders within 2–5 business days. Delivery timing is confirmed separately. <a href="/ordering/">Delivery, collection &amp; returns</a>.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="catalogue" class="catalogue content-width" aria-labelledby="catalogue-title">
+      <div class="catalogue-heading">
+        <div><p class="eyebrow">The plant catalogue</p><h2 id="catalogue-title">Find your plants.</h2></div>
+        <p id="catalogue-count" class="count" aria-live="polite">Loading plants…</p>
+      </div>
+      <div class="catalogue-tools">
+        <form id="search-form" role="search" class="search-form">
+          <label for="plant-search">Search by botanical name, common name or plant community</label>
+          <div class="search-row"><input id="plant-search" name="search" type="search" placeholder="Try Kangaroo Grass or Themeda" autocomplete="off" disabled><button type="button" id="clear-search" hidden>Clear</button></div>
+        </form>
+        <label id="plant-order-control" for="plant-order" hidden>Sort by
+          <select id="plant-order">
+            <option value="recent">Recently updated</option>
+            <option value="name">Botanical name A–Z</option>
+          </select>
+        </label>
+      </div>
+      <div id="catalogue-error" class="load-error" role="alert" hidden><h3>The plant catalogue couldn’t load.</h3><p>Please refresh this page to try again.</p></div>
+      <p id="no-results" class="no-results" hidden>No plants match this search. Try a shorter botanical or common name.</p>
+      <div id="plant-list" class="plant-list"></div>
+      <noscript><p class="load-error">Please enable JavaScript to browse the plant catalogue.</p></noscript>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="content-width footer-inner"><div><a class="footer-brand" href="./"><img src="/brand/logo-beige.svg" alt="Plants of Place" width="180" height="130"></a><p>An ecological studio project by Gardener &amp; Son</p></div><p><strong>Visit our Hawthorn nursery</strong><br>140 Auburn Road, Hawthorn VIC 3122<br><a href="tel:+61406059866">0406 059 866</a><br>Tue–Fri 10am–3pm · Sat 9am–1pm<br><a href="/#visit">Visiting and collection details</a><br><a href="/ordering/">Delivery, collection &amp; returns</a><br><a href="/plants/">All plants A–Z</a> · <a href="/communities/">Plant communities</a> · <a href="/credits/">Photo credits</a></p></div>
+  </footer>
+</body>
+</html>

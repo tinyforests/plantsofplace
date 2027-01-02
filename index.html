@@ -1,13 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
+<meta name="google-site-verification" content="OWk6YW1i5FkvF4-v_q3RlsVgJnrR0aAG2XtPy1LfLfc" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Plants of Place — the plants that belong here</title>
-<meta name="description" content="Plants of Place — an indigenous micro-nursery by Gardener &amp; Son. Plants grown from local seed, matched to Country.">
+<title>Plants of Place — Indigenous plant nursery, Hawthorn Melbourne | Gardener &amp; Son</title>
+<meta name="description" content="Native and indigenous plant nursery at 140 Auburn Road, Hawthorn, Melbourne. Explore local plant communities, preorder online or visit Plants of Place.">
+<link rel="canonical" href="https://plantsofplace.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plants of Place">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Plants of Place — the plants that belong here">
+<meta property="og:description" content="Native and indigenous plant nursery at 140 Auburn Road, Hawthorn, Melbourne. Explore local plant communities, preorder online or visit Plants of Place.">
+<meta property="og:url" content="https://plantsofplace.com/">
+<meta property="og:image" content="https://plantsofplace.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2C3526">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"GardenStore","@id":"https://plantsofplace.com/#nursery","name":"Plants of Place","description":"Indigenous plant micro-nursery by Gardener & Son, matching plants to the ecological vegetation class (EVC) of your address.","url":"https://plantsofplace.com/","image":"https://plantsofplace.com/og-image.png","logo":"https://plantsofplace.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Gardener & Son","url":"https://gardenerandson.com"},"address":{"@type":"PostalAddress","streetAddress":"140 Auburn Road","addressLocality":"Hawthorn","addressRegion":"VIC","addressCountry":"AU","postalCode":"3122"},"areaServed":{"@type":"Country","name":"Australia"},"priceRange":"$4.40–$33.00","telephone":"+61406059866","geo":{"@type":"GeoCoordinates","latitude":-37.8229131,"longitude":145.0448035},"hasMap":"https://www.google.com/maps/place/Plants+of+Place+-+Native+and+Indigenous+Plant+Nursery/data=!4m2!3m1!1s0x0:0x68a8e68800bc540a","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"09:00","closes":"13:00"}],"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","merchantReturnLink":"https://plantsofplace.com/ordering/#returns"}},{"@type":"WebSite","@id":"https://plantsofplace.com/#website","name":"Plants of Place","url":"https://plantsofplace.com/","publisher":{"@id":"https://plantsofplace.com/#nursery"},"inLanguage":"en-AU"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --soil:#2C3526;        /* Plants of Place deep soil-forest green */
@@ -34,12 +50,6 @@
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  /* grain overlay */
-  body::before{
-    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
-    opacity:.035;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
   ::selection{background:var(--growth);color:var(--paper)}
   a{color:inherit}
   button{font-family:inherit;cursor:pointer;border:none;background:none}
@@ -56,17 +66,24 @@
     position:fixed;top:0;left:0;right:0;z-index:100;
     display:flex;align-items:center;justify-content:space-between;
     padding:20px clamp(20px,5vw,56px);
-    transition:background .35s ease,padding .35s ease,box-shadow .35s ease;
+    transition:padding .35s ease;
   }
   nav.scrolled{
     background:var(--paper);padding:13px clamp(20px,5vw,56px);
     box-shadow:0 1px 0 var(--soil-15);
   }
   .brand{display:flex;align-items:baseline;gap:11px;text-decoration:none}
-  .brand .mark{font-family:'Abril Fatface',serif;font-size:1.32rem;letter-spacing:-.01em}
-  .brand .sub{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--growth)}
+  .brand img{display:block;width:240px;height:auto}
+  @media(max-width:640px){.brand img{width:min(190px,50vw)}}
+  .brand .icon-beige,nav.on-dark .brand .icon-green{display:none}
+  nav.on-dark .brand .icon-beige{display:block}
+  .nav-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto;margin-right:24px}
+  .nav-links a{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-underline-offset:5px;color:var(--soil);white-space:nowrap}
+  nav.on-dark .nav-links a{color:var(--paper)}
+  @media(max-width:1060px){nav{flex-wrap:wrap;gap:14px}.nav-links{order:3;width:100%;margin:0}}
+  @media(max-width:640px){.nav-links{gap:10px 16px}.nav-links a{font-size:.66rem;letter-spacing:.03em}nav .brand img{width:min(180px,calc(100vw - 218px))}nav .patch-btn{letter-spacing:.06em;padding:9px 10px 8px;font-size:.66rem;gap:8px;white-space:nowrap}}
+  @media(max-width:358px){.nav-links{gap:10px}.nav-links a{font-size:.6rem}nav .brand img{width:calc(100vw - 200px)}nav .patch-btn{font-size:.6rem;letter-spacing:.02em}}
   nav.on-dark .brand{color:var(--paper)}
-  nav.on-dark .brand .sub{color:var(--leaf)}
   .patch-btn{
     display:flex;align-items:center;gap:10px;
     font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;
@@ -91,18 +108,22 @@
     min-height:100svh;display:flex;align-items:center;
     padding:120px clamp(20px,5vw,56px) 70px;position:relative;overflow:hidden;
   }
+  /* hero film */
+  .hero-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;z-index:0}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(44,53,38,.94) 0%,rgba(44,53,38,.78) 42%,rgba(44,53,38,.38) 100%),
+               linear-gradient(0deg,rgba(44,53,38,.85) 0%,rgba(44,53,38,0) 35%)}
   /* concentric geometry */
   .hero .rings{position:absolute;right:-14vw;top:50%;transform:translateY(-50%);
-    width:min(80vh,780px);height:min(80vh,780px);opacity:.5;pointer-events:none}
+    width:min(80vh,780px);height:min(80vh,780px);opacity:.5;pointer-events:none;z-index:1}
   .hero .rings circle{fill:none;stroke:var(--paper-15);stroke-width:1}
   .hero-inner{max-width:var(--maxw);margin:0 auto;width:100%;position:relative;z-index:2}
-  .hero .eyebrow{color:var(--leaf);margin-bottom:26px;opacity:0;animation:rise .9s .1s forwards}
+  .hero .eyebrow{display:block;color:var(--leaf);margin-bottom:28px;opacity:0;animation:rise .9s .1s forwards}
   .hero h1{
     font-family:'Abril Fatface',serif;font-weight:400;
     font-size:clamp(2.7rem,7vw,5.6rem);line-height:.98;max-width:15ch;
     margin-bottom:8px;opacity:0;animation:rise 1s .22s forwards;
   }
-  .hero h1 em{font-family:'Fraunces',serif;font-style:italic;font-weight:400;color:var(--leaf)}
   .hero .lede{
     font-size:clamp(1rem,1.5vw,1.18rem);color:var(--paper-70);
     max-width:46ch;margin:24px 0 40px;opacity:0;animation:rise 1s .4s forwards;
@@ -112,9 +133,9 @@
   /* place finder */
   .finder{opacity:0;animation:rise 1s .55s forwards;max-width:560px}
   .finder-label{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px;display:block}
-  .finder-row{display:flex;border:1px solid var(--paper-45);background:rgba(255,240,220,.05)}
+  .finder-row{display:flex;gap:10px}
   .finder-row input{
-    flex:1;background:transparent;border:none;outline:none;color:var(--paper);
+    flex:1;min-width:0;background:rgba(255,240,220,.06);border:1px solid var(--paper-45);outline:none;color:var(--paper);
     font-family:'IBM Plex Sans';font-size:1rem;padding:17px 18px;
   }
   .finder-row input::placeholder{color:var(--paper-45)}
@@ -124,14 +145,16 @@
     text-transform:uppercase;padding:0 26px;transition:background .2s;white-space:nowrap;
   }
   .finder-row button:hover{background:var(--leaf);color:var(--soil)}
-  .chips{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
-  .chip{
-    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.05em;
-    color:var(--paper-70);border:1px solid var(--paper-15);padding:7px 13px;
-    transition:border-color .2s,color .2s;
-  }
-  .chip:hover{border-color:var(--leaf);color:var(--paper)}
-  .chip span{color:var(--leaf)}
+  .finder-row input:focus{border-color:var(--leaf)}
+  .finder-row button:disabled{opacity:.6;cursor:progress}
+  .locate-btn{margin-top:14px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--paper-45);color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:13px 18px;background:rgba(44,53,38,.35);transition:border-color .2s,background .2s}
+  .locate-btn:hover{border-color:var(--leaf);background:rgba(44,53,38,.6)}
+  .locate-btn:disabled{opacity:.6;cursor:progress}
+  .locate-btn svg{width:15px;height:15px;stroke:var(--leaf)}
+  .finder-status{margin-top:14px;font-size:.92rem;color:var(--paper-70);min-height:1.4em}
+  .finder-status a{color:var(--leaf)}
+  @media(max-width:480px){.finder-row{flex-direction:column}.finder-row button{padding:16px 18px}.finder-row input{font-size:16px}.locate-btn{width:100%;justify-content:center}}
 
   /* ---------- PLACE BANNER ---------- */
   .place{
@@ -170,16 +193,19 @@
   .band-head .h{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.1em;color:var(--growth);padding:3px 9px;border:1px solid var(--growth)}
   .band-head .role{font-size:.92rem;color:var(--soil-45);max-width:46ch}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--soil-15)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:1px;background:transparent}
+  .grid>.card{outline:1px solid var(--soil-15);outline-offset:-1px}
   .card{
     background:var(--card);padding:24px 22px 22px;position:relative;
     display:flex;flex-direction:column;min-height:340px;
     opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;
   }
   .card.in{opacity:1;transform:none}
-  .card::before{content:"";position:absolute;top:0;left:0;width:44px;height:3px;background:var(--growth)}
+  .card::before{content:"";position:absolute;top:0;left:0;width:44px;height:3px;background:var(--growth);z-index:1}
   .card .glyph{width:52px;height:52px;margin-bottom:18px;color:var(--growth)}
   .card .glyph svg{width:100%;height:100%}
+  .card .card-photo{margin:-24px -22px 18px;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
+  .card .card-photo img{width:100%;height:100%;object-fit:cover;display:block}
   .card .bot{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.02em;color:var(--soil-45);font-style:normal;margin-bottom:3px}
   .card .com{font-family:'Abril Fatface',serif;font-size:1.32rem;line-height:1.08;margin-bottom:12px}
   .card .note{font-size:.86rem;color:var(--soil-70);line-height:1.5;margin-bottom:auto}
@@ -206,38 +232,66 @@
   .price-line{display:flex;flex-direction:column}
   .price-line .per{font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soil-45)}
 
+  /* ---------- VISIT THE NURSERY ---------- */
+  .visit{padding:80px clamp(20px,5vw,56px) 90px;background:var(--card);scroll-margin-top:130px;border-top:1px solid var(--soil-15)}
+  .visit-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+  .visit .eyebrow{display:block;color:var(--growth);margin-bottom:18px}
+  .visit h2{font-family:'Literata',Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3.1rem);max-width:18ch;line-height:1.12;margin-bottom:24px}
+  .visit-copy p{max-width:48ch;color:var(--soil-70)}
+  .visit-copy p+p{margin-top:16px}
+  .visit-details{border-top:2px solid var(--brass);padding-top:24px}
+  .visit address{font-style:normal;font-size:1.12rem;line-height:1.6;margin-bottom:16px}
+  .visit-phone{display:inline-block;font-size:1.15rem;text-underline-offset:4px;margin-bottom:24px}
+  .visit-hours{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:20px 0;border-block:1px solid var(--soil-15);margin-bottom:24px}
+  .visit-hours dt{font-weight:500}.visit-hours dd{text-align:right;font-variant-numeric:tabular-nums}
+  .visit-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .visit-actions a{display:inline-block;padding:12px 18px;border:1px solid var(--soil);text-decoration:none;font-weight:500}
+  .visit-actions a:first-child{background:var(--soil);color:var(--paper)}
+  .visit-actions a:hover{background:var(--growth);color:var(--paper);border-color:var(--growth)}
+  .hero-visit{margin-top:18px;font-size:.92rem;color:var(--paper-70)}
+  .hero-visit a{color:var(--paper);text-underline-offset:5px}
+  @media(max-width:720px){.visit{padding-block:54px 60px}.visit-inner{grid-template-columns:1fr}}
+
   /* ---------- ETHOS STRIP ---------- */
+  /* field photos */
+  .field{background:var(--paper);padding:80px 0 90px}
+  .field-head{max-width:var(--maxw);margin:0 auto 30px;padding:0 clamp(20px,5vw,56px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .field-head .eyebrow{color:var(--growth);display:block;margin-bottom:12px}
+  .field-head h2{font-family:'Literata',Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3.6vw,2.6rem);max-width:20ch}
+  .field-head p{max-width:38ch;color:var(--soil-70)}
+  .field-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:0 clamp(20px,5vw,56px);max-width:1500px;margin:0 auto}
+  .field-strip figure{margin:0;position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--card)}
+  .field-strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s ease}
+  .field-strip figure:hover img{transform:scale(1.04)}
+  .field-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);background:linear-gradient(0deg,rgba(44,53,38,.75),rgba(44,53,38,0))}
+  @media(max-width:900px){.field-strip{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.field-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.field-strip figure{flex:0 0 72%;scroll-snap-align:start;aspect-ratio:3/4!important}}
   .ethos{background:var(--soil);color:var(--paper);padding:90px clamp(20px,5vw,56px);text-align:center}
   .ethos .eyebrow{color:var(--leaf);margin-bottom:24px}
-  .ethos p{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(1.4rem,3.4vw,2.3rem);line-height:1.25;max-width:22ch;margin:0 auto;color:var(--paper)}
+  .ethos p{font-family:'Literata',Georgia,serif;font-weight:400;font-size:clamp(1.4rem,3.4vw,2.3rem);line-height:1.25;max-width:22ch;margin:0 auto;color:var(--paper)}
   .ethos p b{font-style:normal;font-weight:400;color:var(--leaf)}
 
-  /* marquee */
-  .marquee{background:var(--growth);color:var(--soil);overflow:hidden;white-space:nowrap;padding:11px 0;border-top:1px solid var(--soil);border-bottom:1px solid var(--soil)}
-  .marquee div{display:inline-block;animation:scroll 32s linear infinite;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
-  .marquee span{padding:0 26px}
-  .marquee span::after{content:"✦";margin-left:52px;color:var(--soil-45)}
   @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ---------- ACKNOWLEDGEMENT OF COUNTRY ---------- */
   .aoc{background:var(--soil);color:var(--paper);padding:80px clamp(20px,5vw,56px)}
   .aoc-inner{max-width:760px;margin:0 auto}
   .aoc .eyebrow{color:var(--brass);display:block;margin-bottom:22px}
-  .aoc p{font-family:'Fraunces',serif;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.5;letter-spacing:-.01em;color:var(--paper-70)}
+  .aoc p{font-family:'Literata',Georgia,serif;font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.5;letter-spacing:-.01em;color:var(--paper-70)}
   .aoc p+p{margin-top:16px}
   .aoc .last{font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin-top:26px}
 
   /* ---------- FOOTER ---------- */
   footer{background:var(--paper);padding:74px clamp(20px,5vw,56px) 50px}
   .foot-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-  footer .mark{font-family:'Abril Fatface',serif;font-size:1.6rem;margin-bottom:12px}
+  footer .mark{display:block;width:190px;height:auto;margin-bottom:20px}
   footer .by{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soil-45);margin-bottom:18px}
   footer .blurb{font-size:.92rem;color:var(--soil-70);max-width:38ch}
   footer h4{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--growth);margin-bottom:16px}
   footer ul{list-style:none}
-  footer li{font-size:.9rem;color:var(--soil-70);margin-bottom:9px}
+  footer li{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.7;color:var(--soil-70);margin-bottom:10px}
   footer li b{font-weight:500;color:var(--soil)}
-  .foot-rule{max-width:var(--maxw);margin:52px auto 0;padding-top:22px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.06em;color:var(--soil-45)}
+  .foot-rule{max-width:var(--maxw);margin:52px auto 0;padding-top:22px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soil-45)}
 
   /* ---------- PATCH DRAWER ---------- */
   .scrim{position:fixed;inset:0;background:rgba(44,53,38,.5);z-index:200;opacity:0;pointer-events:none;transition:opacity .35s}
@@ -276,7 +330,7 @@
   .subtotal .l{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soil-45)}
   .subtotal .v{font-family:'Abril Fatface',serif;font-size:1.7rem}
   .foot-note{font-size:.78rem;color:var(--soil-45);margin-bottom:18px;line-height:1.5}
-  .checkout{width:100%;background:var(--soil);color:var(--paper);padding:16px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
+  .checkout{display:block;text-align:center;text-decoration:none;width:100%;background:var(--soil);color:var(--paper);padding:16px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transition:background .2s}
   .checkout:hover{background:var(--growth)}
   .checkout:disabled{background:var(--soil-15);color:var(--soil-45);cursor:not-allowed}
 
@@ -307,31 +361,40 @@
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;scroll-behavior:auto}
     .reveal,.card{opacity:1;transform:none}
-    .marquee div{animation:none}
   }
 </style>
+<script src="plant-gallery.js?v=16a2fd287024" defer></script>
+<script src="plant-order.js?v=9fc1a6527b3a" defer></script>
 </head>
 <body>
 
 <nav id="nav" class="on-dark">
-  <a class="brand" href="#top">
-    <span class="mark">Plants of Place</span>
-    <span class="sub">Gardener &amp; Son</span>
+  <a class="brand" href="#top" aria-label="Plants of Place, back to top">
+    <img class="icon-green" src="/brand/header-green.svg" alt="" width="240" height="35">
+    <img class="icon-beige" src="/brand/header-beige.svg" alt="" width="240" height="35">
   </a>
+  <div class="nav-links">
+    <a href="/plants/">Plants A–Z</a>
+    <a href="/communities/">Plant communities</a>
+    <a href="catalogue.html">Plant catalogue</a>
+  </div>
   <button class="patch-btn" onclick="openDrawer()">
-    Your Patch <span class="patch-count" id="navCount">0</span>
+    Your plant list <span class="patch-count" id="navCount">0</span>
   </button>
 </nav>
 
 <!-- HERO -->
 <header class="hero" id="top">
+  <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="media/hero-orchid-grassland.webp" aria-hidden="true">
+    <source src="media/hero-orchid-grassland.mp4" type="video/mp4">
+  </video>
   <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
     <circle cx="200" cy="200" r="60"/><circle cx="200" cy="200" r="110"/>
     <circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="198"/>
   </svg>
   <div class="hero-inner">
-    <span class="eyebrow">Indigenous micro-nursery · propagated to Country</span>
-    <h1>The plants that <em>belong</em> here.</h1>
+    <span class="eyebrow">Native / indigenous micro-nursery</span>
+    <h1>The plants that belong here.</h1>
     <p class="lede">Every garden begins with a place. Tell us where yours is, and we'll show you the plant community that grew there before the streets did — ready to plant, layer by layer.</p>
 
     <div class="finder">
@@ -339,12 +402,14 @@
       <div class="finder-row">
         <input id="addr" type="text" placeholder="Enter your street address or suburb" autocomplete="off"
                onkeydown="if(event.key==='Enter')findPlace()">
-        <button onclick="findPlace()">Find my palette</button>
+        <button id="findBtn" onclick="findPlace()">Find my palette</button>
       </div>
-      <div class="chips">
-        <button class="chip" onclick="findPlace('Mont Albert')">Mont Albert <span>→ Valley Grassy Forest</span></button>
-        <button class="chip" onclick="findPlace('Sunbury')">Sunbury <span>→ Plains Grassy Woodland</span></button>
-      </div>
+      <button class="locate-btn" id="locateBtn" type="button" onclick="useMyLocation()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>
+        Use my location
+      </button>
+      <p class="finder-status" id="finderStatus" role="status" aria-live="polite"></p>
+      <p class="hero-visit"><a href="#visit">Visit our Hawthorn nursery</a> · 140 Auburn Road</p>
     </div>
   </div>
 </header>
@@ -377,13 +442,53 @@
   </div>
 </main>
 
+<!-- FIELD -->
+<section class="field" aria-labelledby="fieldTitle">
+  <div class="field-head">
+    <div><span class="eyebrow">Where these plants live</span><h2 id="fieldTitle">Grassland, gully and creekline.</h2></div>
+    <p>Every plant we grow comes from a community like these: walked, watched and propagated from local seed.</p>
+  </div>
+  <div class="field-strip">
+    <figure><img src="media/orchid.jpg" srcset="media/orchid-480.webp 480w, media/orchid-640.webp 640w, media/orchid-900.webp 900w" sizes="(max-width: 400px) calc(72vw - 28.8px), (max-width: 560px) 64.8vw, (max-width: 900px) calc(30vw - 7px), (max-width: 1120px) calc(15vw - 9px), (max-width: 1500px) calc(16.667vw - 27px), 223px" width="900" height="1195" loading="lazy" decoding="async" alt="A pink orchid spike rising from a grassy woodland floor"><figcaption>The grassy floor</figcaption></figure>
+    <figure><img src="media/fern-gully.jpg" srcset="media/fern-gully-480.webp 480w, media/fern-gully-640.webp 640w, media/fern-gully.jpg 900w" sizes="(max-width: 400px) calc(72vw - 28.8px), (max-width: 560px) 64.8vw, (max-width: 900px) calc(30vw - 7px), (max-width: 1120px) calc(15vw - 9px), (max-width: 1500px) calc(16.667vw - 27px), 223px" width="900" height="1195" loading="lazy" decoding="async" alt="Tree ferns and a pale eucalypt trunk against a rock wall in a gully"><figcaption>Fern gully</figcaption></figure>
+    <figure><img src="media/creek.jpg" srcset="media/creek-480.webp 480w, media/creek-640.webp 640w, media/creek.jpg 900w" sizes="(max-width: 400px) calc(72vw - 28.8px), (max-width: 560px) 64.8vw, (max-width: 900px) calc(30vw - 7px), (max-width: 1120px) calc(15vw - 9px), (max-width: 1500px) calc(16.667vw - 27px), 223px" width="900" height="1195" loading="lazy" decoding="async" alt="A rocky creek running through a forested gully"><figcaption>Creekline</figcaption></figure>
+    <figure><img src="media/in-the-grass.jpg" srcset="media/in-the-grass-480.webp 480w, media/in-the-grass-640.webp 640w, media/in-the-grass-900.webp 900w" sizes="(max-width: 400px) calc(72vw - 28.8px), (max-width: 560px) 64.8vw, (max-width: 900px) calc(30vw - 7px), (max-width: 1120px) calc(15vw - 9px), (max-width: 1500px) calc(16.667vw - 27px), 223px" width="900" height="1195" loading="lazy" decoding="async" alt="Someone bending low to look closely at plants in a grassy woodland"><figcaption>Looking closely</figcaption></figure>
+    <figure><img src="media/path.jpg" srcset="media/path-480.webp 480w, media/path-640.webp 640w, media/path.jpg 900w" sizes="(max-width: 400px) calc(72vw - 28.8px), (max-width: 560px) 64.8vw, (max-width: 900px) calc(30vw - 7px), (max-width: 1120px) calc(15vw - 9px), (max-width: 1500px) calc(16.667vw - 27px), 223px" width="900" height="1195" loading="lazy" decoding="async" alt="A narrow track through dense forest understorey"><figcaption>Understorey</figcaption></figure>
+    <figure><img src="media/everlasting.jpg" srcset="media/everlasting-480.webp 480w, media/everlasting-640.webp 640w, media/everlasting-900.webp 900w" sizes="(max-width: 400px) calc(72vw - 28.8px), (max-width: 560px) 64.8vw, (max-width: 900px) calc(30vw - 7px), (max-width: 1120px) calc(15vw - 9px), (max-width: 1500px) calc(16.667vw - 27px), 223px" width="900" height="1195" loading="lazy" decoding="async" alt="A cream everlasting daisy among leaf litter"><figcaption>In the leaf litter</figcaption></figure>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit" aria-labelledby="visitTitle">
+  <div class="visit-inner">
+    <div class="visit-copy">
+      <span class="eyebrow">Hawthorn · Melbourne</span>
+      <h2 id="visitTitle">Visit our native and indigenous plant nursery.</h2>
+      <p>Find Plants of Place at the Gardener &amp; Son Auburn studio. Explore the plants and ecological communities of Melbourne, and choose plants suited to your place.</p>
+      <p>Visit during our opening hours, or call ahead if you are looking for a particular species or pot size. For online preorders, we confirm availability and collection timing after reviewing your order.</p>
+    </div>
+    <div class="visit-details">
+      <address><strong>Plants of Place</strong><br>140 Auburn Road<br>Hawthorn VIC 3122</address>
+      <a class="visit-phone" href="tel:+61406059866">0406 059 866</a>
+      <dl class="visit-hours" aria-label="Regular opening hours">
+        <dt>Tuesday–Friday</dt><dd>10am–3pm</dd>
+        <dt>Saturday</dt><dd>9am–1pm</dd>
+        <dt>Sunday–Monday</dt><dd>Closed</dd>
+      </dl>
+      <div class="visit-actions">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=140+Auburn+Road%2C+Hawthorn+VIC+3122">Get directions</a>
+        <a href="/plants/">Explore our plants</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ETHOS -->
 <section class="ethos">
   <span class="eyebrow">The Gardener &amp; Son way</span>
   <p>We don't sell plants. We return a <b>community</b> to the ground it came from — grown from local seed, planted in its layers.</p>
 </section>
 
-<div class="marquee" aria-hidden="true"><div id="marq"></div></div>
 
 <!-- ACKNOWLEDGEMENT OF COUNTRY -->
 <section class="aoc">
@@ -399,24 +504,38 @@
 <footer>
   <div class="foot-inner">
     <div>
-      <div class="mark">Plants of Place</div>
+      <img class="mark" src="/brand/logo-green.svg" alt="Plants of Place" width="190" height="138">
       <div class="by">An ecological studio project by Gardener &amp; Son</div>
       <p class="blurb">A micro-nursery of indigenous plants, propagated from local provenance and offered by the community they belong to — not the aisle they'd sit in.</p>
     </div>
     <div>
-      <h4>Collect from</h4>
+      <h4>Visit the nursery</h4>
       <ul>
-        <li><b>Mont Albert studio</b><br>2 Churchill Street</li>
-        <li><b>Hawthorn studio</b><br>140 Auburn Road</li>
+        <li><b>Auburn studio · Hawthorn</b><br>140 Auburn Road, Hawthorn VIC 3122</li>
+        <li><a href="tel:+61406059866">0406 059 866</a></li>
+        <li>Tue–Fri 10am–3pm<br>Sat 9am–1pm</li>
+        <li><a href="#visit">Visiting and collection details</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Browse plants</h4>
+      <ul>
+        <li><a href="/plants/">All plants A–Z</a></li>
+        <li><a href="/communities/">Plant communities</a></li>
+        <li><a href="/communities/valley-grassy-forest-evc-47/">Valley Grassy Forest</a></li>
+        <li><a href="/communities/plains-grassy-woodland-evc-55/">Plains Grassy Woodland</a></li>
+        <li><a href="catalogue.html">Preorder catalogue</a></li>
+        <li><a href="/credits/">Photo credits</a></li>
+        <li><a href="/ordering/">Delivery, collection &amp; returns</a></li>
       </ul>
     </div>
     <div>
       <h4>The ecosystem</h4>
       <ul>
-        <li>findmyevc.com</li>
-        <li>ecologicalregistry.org</li>
-        <li>plantsofplace.com</li>
-        <li>guide.gardenerandson.com</li>
+        <li><a href="https://gardenerandson.com">Gardener &amp; Son</a></li>
+        <li><a href="https://findmyevc.com">findmyevc.com</a></li>
+        <li><a href="https://ecologicalregistry.org">ecologicalregistry.org</a></li>
+        <li><a href="https://guide.gardenerandson.com">guide.gardenerandson.com</a></li>
       </ul>
     </div>
   </div>
@@ -428,10 +547,10 @@
 
 <!-- PATCH DRAWER -->
 <div class="scrim" id="scrim" onclick="closeDrawer()"></div>
-<aside class="drawer" id="drawer" aria-label="Your patch">
+<aside class="drawer" id="drawer" aria-label="Your plant list">
   <div class="drawer-head">
     <div>
-      <div class="t">Your Patch</div>
+      <div class="t">Your plant list</div>
       <div class="s" id="drawerPlace">No place chosen yet</div>
     </div>
     <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">×</button>
@@ -471,62 +590,152 @@ const EVCS = {
     name:'Valley Grassy Forest',
     desc:'The moist, fertile forest of the eastern gully slopes — Hawthorn, Kew, Surrey Hills. A peppermint-and-stringybark canopy over a grassy, lily-rich floor. One of the leafiest communities Melbourne ever grew.',
     plants:[
-      {l:'canopy',bot:'Eucalyptus radiata',com:'Narrow-leaf Peppermint',note:'Fine-leaved, fragrant canopy tree — the backbone of the valley forest.',prov:'Local seed · Boroondara',t:4.5,a:16},
-      {l:'canopy',bot:'Eucalyptus obliqua',com:'Messmate Stringybark',note:'Rough-barked and long-lived; hollows for gliders and owls in time.',prov:'Local seed · Boroondara',t:4.5,a:16},
-      {l:'understorey',bot:'Acacia melanoxylon',com:'Blackwood',note:'Fast, shade-giving wattle that fixes nitrogen and lifts the soil.',prov:'Local seed · Yarra catchment',t:4.5,a:14},
-      {l:'understorey',bot:'Acacia mearnsii',com:'Black Wattle',note:'Feathery pioneer — cover and forage while the slow trees establish.',prov:'Local seed · Yarra catchment',t:4.5,a:14},
-      {l:'shrub',bot:'Bursaria spinosa',com:'Sweet Bursaria',note:'Cream summer flower, thorny shelter; host to the eltham copper butterfly.',prov:'Local seed',t:4,a:12},
-      {l:'shrub',bot:'Goodenia ovata',com:'Hop Goodenia',note:'Bright yellow, quick to fill gaps and soften a new planting.',prov:'Cutting-grown',t:4,a:12},
-      {l:'ground',bot:'Poa labillardierei',com:'Common Tussock-grass',note:'Big soft tussock for creek lines and shade — the meadow\'s workhorse.',prov:'Local seed',t:3.5,a:9},
-      {l:'ground',bot:'Microlaena stipoides',com:'Weeping Grass',note:'Soft, shade-tolerant lawn alternative that stays green through summer.',prov:'Local seed',t:3.5,a:9},
-      {l:'herb',bot:'Dianella admixta',com:'Black-anther Flax-lily',note:'Strappy, tough, blue-flowered; edible violet berries by late summer.',prov:'Division-grown',t:4,a:9},
-      {l:'herb',bot:'Arthropodium strictum',com:'Chocolate Lily',note:'Slender spring spike that genuinely smells of chocolate.',prov:'Local seed',t:4,a:9},
-      {l:'herb',bot:'Viola hederacea',com:'Ivy-leaf Violet',note:'Spreading groundcover for damp shade, flecked purple-and-white.',prov:'Division-grown',t:4,a:9}
+      {l:'canopy',bot:'Eucalyptus radiata',com:'Narrow-leaf Peppermint',note:'Fine-leaved, fragrant canopy tree — the backbone of the valley forest.',prov:'Local seed · Boroondara'},
+      {l:'canopy',bot:'Eucalyptus obliqua',com:'Messmate Stringybark',note:'Rough-barked and long-lived; hollows for gliders and owls in time.',prov:'Local seed · Boroondara'},
+      {l:'understorey',bot:'Acacia melanoxylon',com:'Blackwood',note:'Fast, shade-giving wattle that fixes nitrogen and lifts the soil.',prov:'Local seed · Yarra catchment'},
+      {l:'understorey',bot:'Acacia mearnsii',com:'Black Wattle',note:'Feathery pioneer — cover and forage while the slow trees establish.',prov:'Local seed · Yarra catchment'},
+      {l:'shrub',bot:'Bursaria spinosa',com:'Sweet Bursaria',note:'Cream summer flower, thorny shelter; host to the eltham copper butterfly.',prov:'Local seed'},
+      {l:'shrub',bot:'Goodenia ovata',com:'Hop Goodenia',note:'Bright yellow, quick to fill gaps and soften a new planting.',prov:'Cutting-grown'},
+      {l:'ground',bot:'Poa labillardierei',com:'Common Tussock-grass',note:'Big soft tussock for creek lines and shade — the meadow\'s workhorse.',prov:'Local seed'},
+      {l:'ground',bot:'Microlaena stipoides',com:'Weeping Grass',note:'Soft, shade-tolerant lawn alternative that stays green through summer.',prov:'Local seed'},
+      {l:'herb',bot:'Dianella admixta',com:'Black-anther Flax-lily',note:'Strappy, tough, blue-flowered; edible violet berries by late summer.',prov:'Division-grown'},
+      {l:'herb',bot:'Arthropodium strictum',com:'Chocolate Lily',note:'Slender spring spike that genuinely smells of chocolate.',prov:'Local seed'},
+      {l:'herb',bot:'Viola hederacea',com:'Ivy-leaf Violet',note:'Spreading groundcover for damp shade, flecked purple-and-white.',prov:'Division-grown'}
     ]
   },
   55:{
     name:'Plains Grassy Woodland',
     desc:'The open woodland of the volcanic plains — widely spaced Yellow Box and Grey Box over a sea of Kangaroo Grass and lilies. Drier, sunnier, and one of the most cleared communities in the state.',
     plants:[
-      {l:'canopy',bot:'Eucalyptus melliodora',com:'Yellow Box',note:'Golden-barked, drought-hardy and the finest of honey trees.',prov:'Local seed · Volcanic plains',t:4.5,a:16},
-      {l:'canopy',bot:'Eucalyptus microcarpa',com:'Grey Box',note:'Dense, slow, and long-lived — the plains woodland\'s anchor tree.',prov:'Local seed · Volcanic plains',t:4.5,a:16},
-      {l:'understorey',bot:'Allocasuarina verticillata',com:'Drooping Sheoak',note:'Weeping she-oak; the whispering canopy black cockatoos feed in.',prov:'Local seed',t:4.5,a:14},
-      {l:'understorey',bot:'Acacia implexa',com:'Lightwood',note:'Sickle-leaved wattle, tough and upright on dry open ground.',prov:'Local seed',t:4.5,a:14},
-      {l:'shrub',bot:'Acacia paradoxa',com:'Hedge Wattle',note:'Prickly, dense refuge for small birds; blazing gold in late winter.',prov:'Local seed',t:4,a:12},
-      {l:'shrub',bot:'Dodonaea viscosa',com:'Sticky Hop-bush',note:'Papery pink seed-capsules; fast, hardy screening in full sun.',prov:'Local seed',t:4,a:12},
-      {l:'ground',bot:'Themeda triandra',com:'Kangaroo Grass',note:'The signature grass of the plains — bronze in summer, deeply rooted.',prov:'Local seed',t:3.5,a:9},
-      {l:'ground',bot:'Rytidosperma caespitosum',com:'Common Wallaby-grass',note:'Fine fluffy-seeded tussock that self-sows through the meadow.',prov:'Local seed',t:3.5,a:9},
-      {l:'herb',bot:'Bulbine bulbosa',com:'Bulbine Lily',note:'Starry yellow spring lily from an edible corm — plains classic.',prov:'Local seed',t:4,a:9},
-      {l:'herb',bot:'Chrysocephalum apiculatum',com:'Common Everlasting',note:'Silver foliage, gold buttons all summer — a pollinator magnet.',prov:'Cutting-grown',t:4,a:9},
-      {l:'herb',bot:'Wahlenbergia stricta',com:'Tall Bluebell',note:'Nodding pale-blue bells on wiry stems through the warm months.',prov:'Local seed',t:4,a:9}
+      {l:'canopy',bot:'Eucalyptus melliodora',com:'Yellow Box',note:'Golden-barked, drought-hardy and the finest of honey trees.',prov:'Local seed · Volcanic plains'},
+      {l:'canopy',bot:'Eucalyptus microcarpa',com:'Grey Box',note:'Dense, slow, and long-lived — the plains woodland\'s anchor tree.',prov:'Local seed · Volcanic plains'},
+      {l:'understorey',bot:'Allocasuarina verticillata',com:'Drooping Sheoak',note:'Weeping she-oak; the whispering canopy black cockatoos feed in.',prov:'Local seed'},
+      {l:'understorey',bot:'Acacia implexa',com:'Lightwood',note:'Sickle-leaved wattle, tough and upright on dry open ground.',prov:'Local seed'},
+      {l:'shrub',bot:'Acacia paradoxa',com:'Hedge Wattle',note:'Prickly, dense refuge for small birds; blazing gold in late winter.',prov:'Local seed'},
+      {l:'shrub',bot:'Dodonaea viscosa',com:'Sticky Hop-bush',note:'Papery pink seed-capsules; fast, hardy screening in full sun.',prov:'Local seed'},
+      {l:'ground',bot:'Themeda triandra',com:'Kangaroo Grass',note:'The signature grass of the plains — bronze in summer, deeply rooted.',prov:'Local seed'},
+      {l:'ground',bot:'Rytidosperma caespitosum',com:'Common Wallaby-grass',note:'Fine fluffy-seeded tussock that self-sows through the meadow.',prov:'Local seed'},
+      {l:'herb',bot:'Bulbine bulbosa',com:'Bulbine Lily',note:'Starry yellow spring lily from an edible corm — plains classic.',prov:'Local seed'},
+      {l:'herb',bot:'Chrysocephalum apiculatum',com:'Common Everlasting',note:'Silver foliage, gold buttons all summer — a pollinator magnet.',prov:'Cutting-grown'},
+      {l:'herb',bot:'Wahlenbergia stricta',com:'Tall Bluebell',note:'Nodding pale-blue bells on wiry stems through the warm months.',prov:'Local seed'}
     ]
   }
 };
 
-/* address → EVC (mock resolver; real build wires the fmevc geospatial lookup) */
-function resolveEVC(q){
-  const s=(q||'').toLowerCase();
-  const plains=['sunbury','melton','werribee','craigieburn','plains','deer park','tarneit'];
-  if(plains.some(p=>s.includes(p))) return 55;
-  return 47; // leafy east default
+/* ---------------- PLACE → EVC (same sources as findmyevc) ---------------- */
+// Address → coordinates via OpenStreetMap Nominatim; coordinates → pre-1750 EVC via the
+// Victorian Government open data WFS (NV1750_EVCBCS). Nothing is stored.
+const WFS='https://opendata.maps.vic.gov.au/geoserver/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=open-data-platform:nv1750_evcbcs&srsName=EPSG:4326&outputFormat=application/json&bbox=';
+function inRing(x,y,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function inPoly(lon,lat,g){const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+  return polys.some(p=>inRing(lon,lat,p[0])&&!p.slice(1).some(h=>inRing(lon,lat,h)));}
+function centroidDist(lon,lat,g){const pts=(g.type==='Polygon'?[g.coordinates]:g.coordinates).flatMap(p=>p[0]);
+  let x=0,y=0;pts.forEach(p=>{x+=p[0];y+=p[1];});x/=pts.length;y/=pts.length;return (x-lon)**2+(y-lat)**2;}
+async function wfsFeatures(lat,lon,buf){
+  for(const bbox of [`${lat-buf},${lon-buf},${lat+buf},${lon+buf}`,`${lon-buf},${lat-buf},${lon+buf},${lat+buf}`]){
+    const r=await fetch(WFS+bbox);if(!r.ok)throw new Error('The vegetation map service did not respond.');
+    const t=await r.text();if(t.trim().startsWith('<'))throw new Error('The vegetation map service is busy. Please try again.');
+    const d=JSON.parse(t);if(d.features&&d.features.length)return d.features;
+  }
+  return [];
 }
+async function evcAt(lat,lon){
+  let fs=await wfsFeatures(lat,lon,0.01);
+  if(!fs.length)fs=await wfsFeatures(lat,lon,0.05);
+  if(!fs.length)throw new Error('We couldn\'t find a mapped plant community there. Is it in Victoria?');
+  const hit=fs.find(f=>f.geometry&&inPoly(lon,lat,f.geometry))||fs.filter(f=>f.geometry).sort((a,b)=>centroidDist(lon,lat,a.geometry)-centroidDist(lon,lat,b.geometry))[0];
+  const p=hit.properties||{};
+  return {code:String(p.evc||p.EVC),name:p.x_evcname||p.evc_name||p.EVC_NAME||''};
+}
+async function geocode(q){
+  const url='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=au&q='+encodeURIComponent(/victoria|vic\b/i.test(q)?q:q+', Victoria, Australia');
+  const r=await fetch(url,{headers:{'Accept-Language':'en-AU'}});const d=await r.json();
+  if(!d.length)throw new Error('We couldn\'t find that address. Try adding the suburb.');
+  return {lat:+d[0].lat,lon:+d[0].lon};
+}
+/* Palettes: curated ones above; any other EVC is built from the production catalogue. */
+let CATALOGUE=null;
+const LAYER_FROM={canopy:'canopy','sub-canopy':'understorey','mid-storey':'understorey',shrub:'shrub',ground:'ground',herb:'herb'};
+function layerKey(raw){const k=String(raw).toLowerCase();for(const n of Object.keys(LAYER_FROM))if(k.startsWith(n))return LAYER_FROM[n];return 'herb';}
+function evcSlug(name,code){return String(name).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-evc-'+code;}
+async function paletteFor(code,name){
+  if(!CATALOGUE){const r=await fetch('data/email-species.json');CATALOGUE=(await r.json()).taxa;}
+  const taxa=CATALOGUE.filter(t=>t.evcs.some(e=>String(e.code)===String(code)));
+  if(!taxa.length)return null;
+  const evcName=taxa[0].evcs.find(e=>String(e.code)===String(code)).name||name;
+  EVCS[code]={name:evcName,generated:true,
+    desc:taxa.length+' preorder plants mapped to '+evcName+' reference palettes. Sourcing and local provenance are subject to confirmation.',
+    plants:taxa.map(t=>({l:layerKey(t.layers[0]),bot:t.scientificName,com:t.commonNames[0]||t.scientificName,note:t.commonNames.slice(1).join(' · '),prov:t.layers.join(' · ')}))};
+  return EVCS[code];
+}
+function setBusy(on,msg){['findBtn','locateBtn'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=on;});
+  const s=document.getElementById('finderStatus');if(s)s.innerHTML=msg||'';}
+async function showPlaceAt(lat,lon){
+  const found=await evcAt(lat,lon);
+  const evc=await paletteFor(found.code,found.name);
+  if(!evc){setBusy(false,'Your place is <b>'+(found.name||'EVC '+found.code)+'</b> (EVC '+found.code+'). We don\'t grow that palette yet. <a href="https://findmyevc.com">See it on Find My EVC</a>.');return;}
+  setBusy(false,'');
+  showPalette(found.code);
+}
+async function findPlace(){
+  const q=document.getElementById('addr').value.trim();
+  if(!q){document.getElementById('addr').focus();return;}
+  setBusy(true,'Finding your place…');
+  try{const {lat,lon}=await geocode(q);await showPlaceAt(lat,lon);}catch(e){setBusy(false,e.message);}
+}
+function useMyLocation(){
+  if(!navigator.geolocation){setBusy(false,'Location isn\'t available in this browser. Enter your address instead.');return;}
+  setBusy(true,'Finding your location…');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{await showPlaceAt(pos.coords.latitude,pos.coords.longitude);}catch(e){setBusy(false,e.message);}
+  },()=>setBusy(false,'We couldn\'t get your location. Enter your address instead.'),{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+}
+
+/* Plant photos (CC0 / CC BY / CC BY-SA via iNaturalist; credits at /credits/) */
+function referencePhotoURL(url,size){
+  return String(url||'').replace(/^(https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/\d+\/)(?:small|medium|large)\.(jpe?g|png)$/i,'$1'+size+'.$2');
+}
+function referencePhotoSet(photo){
+  const medium=referencePhotoURL(photo.url,'medium'),large=referencePhotoURL(photo.url,'large');
+  return medium===large?'':medium+' 1x, '+large+' 2x';
+}
+let PHOTOS={};
+if(typeof fetch==='function') fetch('data/plant-images.json?v=0de77d894f0e').then(r=>r.ok?r.json():{photos:{}}).then(d=>{
+  PHOTOS=d.photos||{};
+  // Populate botanical photographs before considering a studio fallback.
+  document.querySelectorAll('#strata .card .glyph').forEach(glyph=>{
+    const card=glyph.closest('.card'), photo=PHOTOS[card.querySelector('.bot').textContent];
+    if(!photo) return;
+    const img=document.createElement('img');
+    img.loading='lazy';img.decoding='async';img.alt=card.querySelector('.com').textContent;img.src=referencePhotoURL(photo.url,'medium');const srcset=referencePhotoSet(photo);if(srcset)img.srcset=srcset;
+    glyph.className='card-photo';glyph.replaceChildren(img);
+  });
+}).catch(()=>{}).finally(()=>{
+  document.getElementById('strata').setAttribute('data-references-ready','');
+  window.PlantGallery?.refresh();
+});
 
 /* ---------------- STATE ---------------- */
 let currentEVC=null;
-let patch={}; // key -> {evc,l,bot,com,size,price,qty}
-let drawerView='cart'; // cart | reserve | confirm
+let patch=loadPatch(); // Planning list kept in this browser only; no orders or reservations.
+function loadPatch(){
+  try{
+    const plain=v=>typeof v==='string'&&!/[<>]/.test(v);
+    return Object.fromEntries(Object.entries(JSON.parse(localStorage.getItem('pop-plant-list'))||{}).filter(([id,i])=>
+      /^[a-z0-9]+$/i.test(id)&&i&&GLYPH[i.l]&&plain(i.bot)&&plain(i.com)&&Number.isInteger(i.qty)&&i.qty>0));
+  }catch{return {};}
+}
+function savePatch(){try{localStorage.setItem('pop-plant-list',JSON.stringify(patch));}catch{/* the list still works on this page */}}
 
 /* ---------------- PLACE + PALETTE ---------------- */
-function findPlace(preset){
-  const q = preset || document.getElementById('addr').value;
-  if(preset) document.getElementById('addr').value=preset;
-  const code = resolveEVC(q);
+function showPalette(code){
   currentEVC = code;
   const evc = EVCS[code];
 
   document.getElementById('placeCode').textContent='EVC '+code;
   document.getElementById('placeName').textContent=evc.name;
   document.getElementById('placeDesc').textContent=evc.desc;
+  if(evc.generated){const a=document.createElement('a');a.href='/communities/'+evcSlug(evc.name,code)+'/';a.textContent=' More about this community →';document.getElementById('placeDesc').append(a);}
   document.getElementById('paletteTitle').textContent=evc.name;
   document.getElementById('paletteCount').textContent=evc.plants.length+' plants · '+LAYERS.filter(L=>evc.plants.some(p=>p.l===L.key)).length+' layers';
   document.getElementById('drawerPlace').textContent='EVC '+code+' · '+evc.name;
@@ -537,6 +746,13 @@ function findPlace(preset){
   setTimeout(()=>{document.getElementById('place').scrollIntoView({behavior:'smooth'});},260);
 }
 
+// Preserve the ecological layers when a visitor opens a palette before
+// the recently updated plant order arrives.
+window.addEventListener('DOMContentLoaded',()=>{
+  window.PlantOrder?.ready.then(available=>{
+    if(available)document.querySelectorAll('#strata .grid').forEach(window.PlantOrder.apply);
+  });
+});
 function buildPalette(evc){
   const strata=document.getElementById('strata');
   strata.querySelectorAll('.band').forEach(b=>b.remove());
@@ -553,58 +769,39 @@ function buildPalette(evc){
       </div>
       <div class="grid">${ps.map(p=>cardHTML(p)).join('')}</div>`;
     strata.appendChild(band);
+    window.PlantOrder?.apply(band.querySelector('.grid'));
   });
   observeCards();
+  window.PlantGallery?.refresh();
 }
 
 function cardHTML(p){
   const key=cardKey(p);
   return `<article class="card" data-key="${key}">
-    <div class="glyph">${GLYPH[p.l]}</div>
+    ${PHOTOS[p.bot]?`<div class="card-photo"><img src="${referencePhotoURL(PHOTOS[p.bot].url,'medium')}"${referencePhotoSet(PHOTOS[p.bot])?' srcset="'+referencePhotoSet(PHOTOS[p.bot])+'"':''} alt="${p.com}" loading="lazy" decoding="async"></div>`:`<div class="glyph">${GLYPH[p.l]}</div>`}
     <div class="bot mono">${p.bot}</div>
     <div class="com">${p.com}</div>
     <p class="note">${p.note}</p>
     <div class="prov">${p.prov}</div>
-    <div class="buy">
-      <div class="size-sel">
-        <select onchange="onSize('${key}',this.value)">
-          <option value="t">Tube · forestry</option>
-          <option value="a">Advanced · 140mm</option>
-        </select>
-      </div>
-      <div class="price-line">
-        <span class="per" id="per-${key}">per tube</span>
-        <span class="price" id="price-${key}">$${p.t.toFixed(2)}</span>
-      </div>
-    </div>
     <div class="cardfoot">
-      <span class="per mono" style="color:var(--soil-45)">Plant 4–6 per m² in drifts</span>
-      <button class="add" onclick="addToPatch('${key}')" aria-label="Add ${p.com} to patch">+</button>
+      <a class="per mono" href="${plantCatalogueURL(p.bot)}">View in catalogue</a>
+      <button class="add" onclick="addToPatch('${key}')" aria-label="Add ${p.com} to plant list">+</button>
     </div>
   </article>`;
 }
 
-const sizeState={}; // key -> 't'|'a'
+function plantCatalogueURL(name){return 'catalogue.html?plant='+encodeURIComponent(name);}
 function cardKey(p){return (currentEVC+'-'+p.bot).replace(/[^a-z0-9]/gi,'');}
 function findPlantByKey(key){
   const evc=EVCS[currentEVC];
   return evc.plants.find(p=>cardKey(p)===key);
 }
-function onSize(key,val){
-  sizeState[key]=val;
-  const p=findPlantByKey(key);
-  document.getElementById('price-'+key).textContent='$'+(val==='a'?p.a:p.t).toFixed(2);
-  document.getElementById('per-'+key).textContent=(val==='a'?'per pot':'per tube');
-}
-
-/* ---------------- CART ---------------- */
+/* ---------------- LOCAL PLANNING LIST ---------------- */
 function addToPatch(key){
   const p=findPlantByKey(key);
-  const size=sizeState[key]||'t';
-  const price=size==='a'?p.a:p.t;
-  const id=key+'-'+size;
+  const id=key;
   if(patch[id]) patch[id].qty++;
-  else patch[id]={evc:currentEVC,l:p.l,bot:p.bot,com:p.com,size,price,qty:1};
+  else patch[id]={evc:currentEVC,l:p.l,bot:p.bot,com:p.com,qty:1};
   renderPatch();
   bumpCount();
 }
@@ -614,25 +811,21 @@ function bumpCount(){
   setTimeout(()=>el.classList.remove('bump'),260);
 }
 function patchCount(){return Object.values(patch).reduce((n,i)=>n+i.qty,0);}
-function patchTotal(){return Object.values(patch).reduce((s,i)=>s+i.price*i.qty,0);}
 
 function renderPatch(){
+  savePatch();
   document.getElementById('navCount').textContent=patchCount();
   const items=Object.entries(patch);
   const body=document.getElementById('drawerBody');
   const foot=document.getElementById('drawerFoot');
 
-  if(drawerView==='confirm'){return;} // confirm view keeps its own markup
-
   if(!items.length){
     body.innerHTML=`<div class="empty">
       ${GLYPH.ground}
-      <p>Your patch is empty. Find your place, then add the plants that belong to it — layer by layer.</p></div>`;
+      <p>Your plant list is empty. Add plants from a palette to plan your garden.</p></div>`;
     foot.innerHTML='';
     return;
   }
-
-  if(drawerView==='reserve'){ renderReserve(); return; }
 
   body.innerHTML=items.map(([id,i])=>`
     <div class="line">
@@ -640,7 +833,7 @@ function renderPatch(){
       <div class="linfo">
         <div class="lcom">${i.com}</div>
         <div class="lbot mono">${i.bot}</div>
-        <div class="lsize">${i.size==='a'?'Advanced · 140mm':'Tube · forestry'}</div>
+        <a class="lsize" href="${plantCatalogueURL(i.bot)}">View in catalogue</a>
         <div class="qty">
           <button onclick="setQty('${id}',-1)" aria-label="Fewer">−</button>
           <span>${i.qty}</span>
@@ -648,15 +841,14 @@ function renderPatch(){
         </div>
       </div>
       <div class="lright">
-        <div class="lprice mono">$${(i.price*i.qty).toFixed(2)}</div>
         <button class="lremove" onclick="removeLine('${id}')">Remove</button>
       </div>
     </div>`).join('');
 
   foot.innerHTML=`
-    <div class="subtotal"><span class="l">${patchCount()} plants</span><span class="v mono">$${patchTotal().toFixed(2)}</span></div>
-    <p class="foot-note">Reserve your patch and pay on collection from Mont Albert or Hawthorn. We grow to order — larger drifts may take a season to raise.</p>
-    <button class="checkout" onclick="goReserve()">Reserve your patch →</button>`;
+    <div class="subtotal"><span class="l">${patchCount()} plants in your list</span></div>
+    <p class="foot-note">This is a planning list, saved in this browser only. To preorder, open each plant in the catalogue.</p>
+    <a class="checkout" href="catalogue.html">Open preorder catalogue</a>`;
 }
 function setQty(id,d){
   if(!patch[id])return;
@@ -666,54 +858,10 @@ function setQty(id,d){
 }
 function removeLine(id){delete patch[id];renderPatch();}
 
-/* ---------------- RESERVE + CONFIRM ---------------- */
-function goReserve(){drawerView='reserve';renderPatch();}
-function backToCart(){drawerView='cart';renderPatch();}
-function renderReserve(){
-  const body=document.getElementById('drawerBody');
-  const foot=document.getElementById('drawerFoot');
-  body.innerHTML=`
-    <div class="reserve">
-      <button class="back" onclick="backToCart()">← Back to patch</button>
-      <label>Your name</label><input id="rName" type="text" placeholder="Full name">
-      <label>Email</label><input id="rEmail" type="email" placeholder="you@email.com">
-      <label>Collect from</label>
-      <select id="rStudio">
-        <option>Mont Albert studio — 2 Churchill Street</option>
-        <option>Hawthorn studio — 140 Auburn Road</option>
-      </select>
-    </div>`;
-  foot.innerHTML=`
-    <div class="subtotal"><span class="l">${patchCount()} plants</span><span class="v mono">$${patchTotal().toFixed(2)}</span></div>
-    <p class="foot-note">No payment now — we'll confirm availability and a collection week by email.</p>
-    <button class="checkout" onclick="confirmReserve()">Confirm reservation</button>`;
-}
-function confirmReserve(){
-  const name=(document.getElementById('rName')||{}).value||'';
-  const email=(document.getElementById('rEmail')||{}).value||'';
-  if(!name.trim()||!email.trim()){
-    alert('Please add your name and email so we can confirm your patch.');return;
-  }
-  const ref='POP-'+currentEVC+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  drawerView='confirm';
-  document.getElementById('drawerBody').innerHTML=`
-    <div class="confirm">
-      <div class="ok">✓</div>
-      <h3>Your patch is reserved</h3>
-      <p>Thanks ${name.split(' ')[0]||''} — we've noted your ${patchCount()}-plant patch for ${EVCS[currentEVC].name}.</p>
-      <p>We'll email you at ${email} to confirm availability and a collection week.</p>
-      <div class="ref mono">${ref}</div>
-    </div>`;
-  document.getElementById('drawerFoot').innerHTML=`<button class="checkout" onclick="resetPatch()">Start a new patch</button>`;
-  patch={};
-  document.getElementById('navCount').textContent='0';
-}
-function resetPatch(){drawerView='cart';renderPatch();closeDrawer();}
-
 /* ---------------- DRAWER ---------------- */
 function openDrawer(){
-  if(drawerView!=='confirm')drawerView='cart';
   renderPatch();
+  if(!currentEVC&&patchCount())document.getElementById('drawerPlace').textContent='Your saved plants';
   document.getElementById('drawer').classList.add('open');
   document.getElementById('scrim').classList.add('open');
   document.body.style.overflow='hidden';
@@ -723,16 +871,26 @@ function closeDrawer(){
   document.getElementById('scrim').classList.remove('open');
   document.body.style.overflow='';
 }
+// The menu on every other page links here to open the list.
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('navCount').textContent=patchCount();
+  if(location.hash==='#plant-list'){history.replaceState(null,'',location.pathname);openDrawer();}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){patch=loadPatch();document.getElementById('navCount').textContent=patchCount();}});
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ---------------- HERO FILM ---------------- */
+(function(){const v=document.querySelector('.hero-media');if(!v)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause&&v.pause();}})();
 
 /* ---------------- SCROLL EFFECTS ---------------- */
 const nav=document.getElementById('nav');
 const hero=document.querySelector('.hero');
 window.addEventListener('scroll',()=>{
   const y=window.scrollY;
-  if(y>40)nav.classList.add('scrolled');else nav.classList.remove('scrolled');
-  // nav is on-dark only while over the hero
-  if(y < hero.offsetHeight-90)nav.classList.add('on-dark');else nav.classList.remove('on-dark');
+  // the beige bar and its dark logo and links always switch together
+  const past=y>40;
+  nav.classList.toggle('scrolled',past);nav.classList.toggle('on-dark',!past);
 });
 function observeCards(){
   const io=new IntersectionObserver((entries)=>{
@@ -741,9 +899,6 @@ function observeCards(){
   document.querySelectorAll('.card:not(.in)').forEach(c=>io.observe(c));
 }
 
-/* marquee content */
-document.getElementById('marq').innerHTML=
-  '<span>Grown from local seed</span><span>Planted in its layers</span><span>Provenance, not product</span><span>Canopy to ground</span>'.repeat(2);
 </script>
 </body>
 </html>

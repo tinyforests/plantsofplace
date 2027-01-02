@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+tests/node_modules/
+functions/node_modules/
+.temp/
